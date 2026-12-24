@@ -12,14 +12,14 @@ test('content validates metadata, publication dates, duplicate identities and se
   const dir = writeTree(tempDir(), { 'en/blog/example.mdx': frontmatter() });
   const file = path.join(dir, 'en/blog/example.mdx');
   expect(parseContent(file, dir).article.minutes).toBe(1);
-  for (const source of [
-    frontmatter().replace('2026-10-01', '2026-02-30'),
-    frontmatter().replace('status: published', 'status: unknown'),
-    frontmatter().replace('[devlog]', '[missing]'),
-    frontmatter() + '\nimport X from "./private.mdx";\n',
-  ]) {
+  for (const [source, message] of [
+    [frontmatter().replace('2026-10-01', '2026-02-30'), /date must be YYYY-MM-DD/],
+    [frontmatter().replace('status: published', 'status: unknown'), /status must be/],
+    [frontmatter().replace('[devlog]', '[missing]'), /invalid categories/],
+    [frontmatter() + '\nimport X from "./private.mdx";\n', /instead of imports or exports/],
+  ] as const) {
     writeFileSync(file, source);
-    expect(() => parseContent(file, dir)).toThrow();
+    expect(() => parseContent(file, dir)).toThrow(message);
   }
   writeFileSync(file, frontmatter('series: {id: test, title: Test, part: 1}\n'));
   writeFileSync(path.join(dir, 'en/blog/another.mdx'), frontmatter());

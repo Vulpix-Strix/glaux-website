@@ -16,7 +16,7 @@ test('calendar handles offsets, injection characters and UTF-8 folding', () => {
   for (const line of value.split('\r\n')) expect(Buffer.byteLength(line) <= 75).toBeTruthy();
   expect(() =>
     calendarFile({ title: 'Test', start: '2000-01-01', end: '2000-01-02', location: 'Test' }),
-  ).toThrow();
+  ).toThrow(/explicit UTC offset/);
 });
 test('reduced motion pauses initially and on changes, never resumes and removes listeners', () => {
   class Preference extends EventTarget {
@@ -45,5 +45,5 @@ test('development media supports bounded, open and suffix byte ranges for native
   expect(assetRange('bytes=0-999', 100)).toStrictEqual({ start: 0, end: 99 });
   expect(assetRange(undefined, 100)).toBe(undefined);
   for (const value of ['bytes=100-', 'bytes=9-1', 'bytes=-0', 'bytes=0-1,5-6', 'bytes=-'])
-    expect(() => assetRange(value, 100)).toThrow();
+    expect(() => assetRange(value, 100)).toThrow(/byte range/);
 });

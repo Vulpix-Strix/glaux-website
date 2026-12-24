@@ -62,10 +62,9 @@
       "plugins": ["vitest"],
       "rules": {
         "vitest/valid-expect": ["error", { "maxArgs": 2 }],
-        // Left for the review of the test suite.
-        "vitest/expect-expect": "off",
-        "vitest/no-conditional-expect": "off",
-        "vitest/require-to-throw-message": "off"
+        "vitest/expect-expect": "error",
+        "vitest/no-conditional-expect": "error",
+        "vitest/require-to-throw-message": "error"
       }
     },
     {
