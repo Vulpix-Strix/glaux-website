@@ -6,6 +6,8 @@ import type { CompilerOptions } from '@inlang/paraglide-js';
 export const paraglideOptions = {
   project: './project.inlang',
   outdir: './src/paraglide',
+  // The Open Graph generator imports the messages with Node, which cannot load virtual modules.
+  outputStructure: 'message-modules',
   strategy: ['url', 'baseLocale'],
   urlPatterns: [
     {
