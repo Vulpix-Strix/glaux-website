@@ -29,7 +29,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -56,7 +56,7 @@ jobs:
     steps:
       - name: Look for an earlier validation of this commit
         id: checked
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .glaux-docs-checked
           key: glaux-docs-checked-${{ matrix.commit }}
@@ -101,7 +101,7 @@ jobs:
         run: echo "${{ matrix.commit }}" > .glaux-docs-checked
 
       - if: steps.checked.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .glaux-docs-checked
           key: glaux-docs-checked-${{ matrix.commit }}
