@@ -8,9 +8,9 @@ import { absoluteUrl } from '@/lib/site';
 import { root, walk } from './helpers.ts';
 
 // Reads the output of `pnpm build`, so it fails until the site is built. CI builds before testing.
-const client = path.join(root, 'dist/client');
+const client = path.join(root, '.cloudflare/output/v1/workers/default/assets');
 test('the build emits a card for every published page and each prerendered page points to its own', () => {
-  expect(existsSync(client), 'Run pnpm build before this test: dist/client does not exist').toBe(true);
+  expect(existsSync(client), 'Run pnpm build before this test: the build output does not exist').toBe(true);
   const entries = collectOgEntries({
     editorial: path.join(root, 'content/editorial'),
     docs: path.join(root, 'content/glaux'),

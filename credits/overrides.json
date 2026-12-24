@@ -51,34 +51,6 @@
         "note": "The package ships no license file. This is the MIT license at the root of the repository, at the commit of the v0.20.1 tag."
       }
     ],
-    "@cloudflare/kv-asset-handler@0.5.1": [
-      {
-        "kind": "license",
-        "title": "LICENSE-MIT",
-        "spdx": "MIT",
-        "file": "workers-sdk-LICENSE-MIT.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/5b44e5e2f9df23b38b17903d6f4194919042828e/LICENSE-MIT",
-        "retrieved": "2026-12-24"
-      },
-      {
-        "kind": "license",
-        "title": "LICENSE-APACHE",
-        "spdx": "Apache-2.0",
-        "file": "workers-sdk-LICENSE-APACHE.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/5b44e5e2f9df23b38b17903d6f4194919042828e/LICENSE-APACHE",
-        "retrieved": "2026-12-24"
-      }
-    ],
-    "@cloudflare/vite-plugin@1.72.4": [
-      {
-        "kind": "license",
-        "title": "LICENSE-MIT",
-        "spdx": "MIT",
-        "file": "workers-sdk-LICENSE-MIT.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/2e0b1f25461a403a54746483dc1a13616f159b9c/LICENSE-MIT",
-        "retrieved": "2026-12-24"
-      }
-    ],
     "@cloudflare/workers-types@5.20261217.1": [
       {
         "kind": "license",
@@ -88,24 +60,6 @@
         "source": "https://github.com/cloudflare/workerd/blob/12d79f4236ce9115700f348e7fb9dbd31246c6fc/LICENSE",
         "retrieved": "2026-12-24",
         "note": "The package declares MIT OR Apache-2.0 and ships no license file. The workerd repository, where it is built, only has the Apache-2.0 text, at the commit npm lists as gitHead."
-      }
-    ],
-    "@cloudflare/workers-utils@0.67.1": [
-      {
-        "kind": "license",
-        "title": "LICENSE-MIT",
-        "spdx": "MIT",
-        "file": "workers-sdk-LICENSE-MIT.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/d92e7ce427afbca4ec01240e6a983e4c78a615a6/LICENSE-MIT",
-        "retrieved": "2026-12-24"
-      },
-      {
-        "kind": "license",
-        "title": "LICENSE-APACHE",
-        "spdx": "Apache-2.0",
-        "file": "workers-sdk-LICENSE-APACHE.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/d92e7ce427afbca4ec01240e6a983e4c78a615a6/LICENSE-APACHE",
-        "retrieved": "2026-12-24"
       }
     ],
     "@tailwindcss/oxide-wasm32-wasi@4.3.5": [
@@ -172,16 +126,6 @@
         "retrieved": "2026-12-24"
       }
     ],
-    "miniflare@5.20261217.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE-MIT",
-        "spdx": "MIT",
-        "file": "workers-sdk-LICENSE-MIT.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/d92e7ce427afbca4ec01240e6a983e4c78a615a6/LICENSE-MIT",
-        "retrieved": "2026-12-24"
-      }
-    ],
     "miniflare@5.20261217.1": [
       {
         "kind": "license",
@@ -220,24 +164,6 @@
         "retrieved": "2026-12-24"
       }
     ],
-    "wrangler@4.177.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE-MIT",
-        "spdx": "MIT",
-        "file": "workers-sdk-LICENSE-MIT.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/5ef4788da6772ffaf71be38a9f3726126803e417/LICENSE-MIT",
-        "retrieved": "2026-12-24"
-      },
-      {
-        "kind": "license",
-        "title": "LICENSE-APACHE",
-        "spdx": "Apache-2.0",
-        "file": "workers-sdk-LICENSE-APACHE.txt",
-        "source": "https://github.com/cloudflare/workers-sdk/blob/5ef4788da6772ffaf71be38a9f3726126803e417/LICENSE-APACHE",
-        "retrieved": "2026-12-24"
-      }
-    ],
     "fumadocs-ui@17.0.5": [
       {
         "kind": "license",
@@ -245,6 +171,46 @@
         "spdx": "MIT",
         "file": "fumadocs-LICENSE.txt",
         "source": "https://github.com/fuma-nama/fumadocs/blob/789e95aef0cba017f2dbee1e92d4ae24f8f4b235/LICENSE",
+        "retrieved": "2026-12-24"
+      }
+    ],
+    "@cloudflare/build-output-utils@1.0.5": [
+      {
+        "kind": "license",
+        "title": "LICENSE-MIT",
+        "spdx": "MIT",
+        "file": "workers-sdk-LICENSE-MIT.txt",
+        "source": "https://github.com/cloudflare/workers-sdk/blob/d92e7ce427afbca4ec01240e6a983e4c78a615a6/LICENSE-MIT",
+        "retrieved": "2026-12-24"
+      }
+    ],
+    "@cloudflare/config@1.3.1": [
+      {
+        "kind": "license",
+        "title": "LICENSE-MIT",
+        "spdx": "MIT",
+        "file": "workers-sdk-LICENSE-MIT.txt",
+        "source": "https://github.com/cloudflare/workers-sdk/blob/d92e7ce427afbca4ec01240e6a983e4c78a615a6/LICENSE-MIT",
+        "retrieved": "2026-12-24"
+      }
+    ],
+    "@cloudflare/runtime-types@1.0.8": [
+      {
+        "kind": "license",
+        "title": "LICENSE-MIT",
+        "spdx": "MIT",
+        "file": "workers-sdk-LICENSE-MIT.txt",
+        "source": "https://github.com/cloudflare/workers-sdk/blob/9edc37d27941d2fc636460dcff62e56f2580cd38/LICENSE-MIT",
+        "retrieved": "2026-12-24"
+      }
+    ],
+    "@cloudflare/vite-plugin@2.2.3": [
+      {
+        "kind": "license",
+        "title": "LICENSE-MIT",
+        "spdx": "MIT",
+        "file": "workers-sdk-LICENSE-MIT.txt",
+        "source": "https://github.com/cloudflare/workers-sdk/blob/5ef4788da6772ffaf71be38a9f3726126803e417/LICENSE-MIT",
         "retrieved": "2026-12-24"
       }
     ]

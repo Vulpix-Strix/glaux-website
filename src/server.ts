@@ -6,12 +6,8 @@ import { isPublishedLanguage } from './lib/i18n';
 
 const handleRequest = createStartHandler(defaultStreamHandler);
 
-interface WorkerEnv {
-  ASSETS: { fetch(request: Request): Promise<Response> };
-}
-
 export default {
-  async fetch(request: Request, env: WorkerEnv): Promise<Response> {
+  async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     const [lang, section, ...slugs] = url.pathname.split('/').filter(Boolean);
     // Filtered listings need SSR for their query. Only canonical listings use static HTML.

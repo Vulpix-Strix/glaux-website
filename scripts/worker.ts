@@ -1,4 +1,4 @@
-// Runs a built site in Wrangler, locally and without deploying, for the smoke and integration tests.
+// Runs a built site in Vite's preview server, which uses the Workers runtime, locally and without deploying, for the smoke and integration tests.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -10,7 +10,7 @@ export interface LocalWorker {
   origin: string;
   /** Fetches `path` without following redirects and asserts its status. */
   request(path: string, status?: number, init?: RequestInit): Promise<Response>;
-  /** What Wrangler printed, to explain a failure. */
+  /** What the server printed, to explain a failure. */
   output(): string;
   stop(): Promise<void>;
 }
@@ -26,14 +26,13 @@ async function freePort(): Promise<number> {
 
 /** Starts the Worker that `pnpm build` wrote below `root` and waits until it answers. */
 export async function startWorker(root: string): Promise<LocalWorker> {
-  const config = path.join(root, 'dist/server/wrangler.json');
-  assert.ok(existsSync(config), 'run pnpm build first');
+  assert.ok(existsSync(path.join(root, '.cloudflare/output/v1/config.json')), 'run pnpm build first');
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
   const worker = spawn(
     process.execPath,
-    [path.join(root, 'node_modules/wrangler/bin/wrangler.js'), 'dev', '--config', config, '--local', '--ip', '127.0.0.1', '--port', String(port)],
-    { cwd: root, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: ['ignore', 'pipe', 'pipe'] },
+    [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] },
   );
   let output = '';
   worker.stdout.on('data', (data) => (output += data));

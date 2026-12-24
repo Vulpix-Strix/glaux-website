@@ -70,6 +70,14 @@ The sidebar has a version selector that keeps the page when the chosen version h
 
 The site is built and deployed by Cloudflare Workers Builds. A build runs `pnpm build`, whose `prebuild` syncs every version, so a new release or a change to the docs of `main` only needs a new build. Cloudflare deploys only when the build succeeds, so a failing sync or build leaves the published site as it was.
 
+`cloudflare.config.ts` configures the Worker and the build writes it to `.cloudflare/output/`. Workers Builds uses these commands:
+
+- Build: `pnpm build`
+- Deploy, on `main`: `npx cf deploy --prebuilt`
+- Deploy, on other branches: `npx cf previews deploy`
+
+`cf build`, and `cf deploy` without `--prebuilt`, run Vite directly and skip `prebuild`, so they do not sync the documentation. A preview has to be built as one, so its deploy command builds the site again, with the documentation that `pnpm build` has just synced.
+
 [`website-deploy.yml`](https://github.com/Vulpix-Strix/glaux/blob/main/.github/workflows/website-deploy.yml) in the Glaux repository starts that build through a Workers Builds deploy hook when a release is published, edited, unpublished or deleted, and when `docs/` changes on `main`. Configuring it takes two steps outside this repository:
 
 1. Create a deploy hook for the `main` branch in Cloudflare: Workers & Pages, `glaux-website`, Settings, Builds, Deploy Hooks.
@@ -92,7 +100,7 @@ pnpm types:check
 pnpm lint
 ```
 
-`pnpm test` runs Vitest and includes `test/build-output.test.ts`, which reads `dist/`, so build first. `test/versioned-build.test.ts` builds a copy of the site from a simulated Glaux with two releases and `main`, and serves it with Wrangler; it reads the credits a build generates, so it is skipped until the site has been built once.
+`pnpm test` runs Vitest and includes `test/build-output.test.ts`, which reads the build output, so build first. `test/versioned-build.test.ts` builds a copy of the site from a simulated Glaux with two releases and `main`, and serves it with `vite preview`; it reads the credits a build generates, so it is skipped until the site has been built once.
 
 Documentation-related changes should preserve compatibility with Glaux's own documentation renderer.
 

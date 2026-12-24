@@ -291,16 +291,36 @@
       ]
     },
     {
-      "name": "@cloudflare/kv-asset-handler",
-      "version": "0.5.1",
-      "license": "MIT OR Apache-2.0",
-      "author": "wrangler@cloudflare.com",
+      "name": "@cloudflare/build-output-utils",
+      "version": "1.0.5",
+      "license": "MIT",
       "repository": "https://github.com/cloudflare/workers-sdk",
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        5,
-        6
+        5
+      ]
+    },
+    {
+      "name": "@cloudflare/config",
+      "version": "1.3.1",
+      "license": "MIT",
+      "repository": "https://github.com/cloudflare/workers-sdk",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        5
+      ]
+    },
+    {
+      "name": "@cloudflare/runtime-types",
+      "version": "1.0.8",
+      "license": "MIT",
+      "repository": "https://github.com/cloudflare/workers-sdk",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        5
       ]
     },
     {
@@ -311,13 +331,13 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        7,
-        6
+        6,
+        7
       ]
     },
     {
       "name": "@cloudflare/vite-plugin",
-      "version": "1.72.4",
+      "version": "2.2.3",
       "license": "MIT",
       "repository": "https://github.com/cloudflare/workers-sdk",
       "scope": "dev",
@@ -335,20 +355,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        6
-      ]
-    },
-    {
-      "name": "@cloudflare/workers-utils",
-      "version": "0.67.1",
-      "license": "MIT OR Apache-2.0",
-      "author": "workers-devprod@cloudflare.com",
-      "repository": "https://github.com/cloudflare/workers-sdk",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        5,
-        6
+        7
       ]
     },
     {
@@ -1421,28 +1428,6 @@
       ]
     },
     {
-      "name": "@types/yargs-parser",
-      "version": "21.0.3",
-      "license": "MIT",
-      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        44
-      ]
-    },
-    {
-      "name": "@types/yargs",
-      "version": "17.0.24",
-      "license": "MIT",
-      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        44
-      ]
-    },
-    {
       "name": "@ungap/structured-clone",
       "version": "1.4.0",
       "license": "ISC",
@@ -1651,6 +1636,19 @@
       ]
     },
     {
+      "name": "cf",
+      "version": "1.4.0",
+      "license": "MIT OR Apache-2.0",
+      "author": "Cloudflare, Inc.",
+      "repository": "https://github.com/cloudflare/cf",
+      "scope": "dev",
+      "direct": true,
+      "text_ids": [
+        7,
+        5
+      ]
+    },
+    {
       "name": "chai",
       "version": "6.3.0",
       "license": "MIT",
@@ -1660,17 +1658,6 @@
       "direct": false,
       "text_ids": [
         60
-      ]
-    },
-    {
-      "name": "chalk",
-      "version": "5.3.0",
-      "license": "MIT",
-      "repository": "https://github.com/chalk/chalk",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        36
       ]
     },
     {
@@ -1971,18 +1958,6 @@
       ]
     },
     {
-      "name": "devtools-protocol",
-      "version": "0.0.1182435",
-      "license": "BSD-3-Clause",
-      "author": "The Chromium Authors",
-      "repository": "https://github.com/ChromeDevTools/devtools-protocol",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        80
-      ]
-    },
-    {
       "name": "diff",
       "version": "9.0.0",
       "license": "BSD-3-Clause",
@@ -1990,7 +1965,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        81
+        80
       ]
     },
     {
@@ -2003,18 +1978,7 @@
       "direct": false,
       "text_ids": [
         41,
-        82
-      ]
-    },
-    {
-      "name": "dotenv",
-      "version": "16.3.1",
-      "license": "BSD-2-Clause",
-      "repository": "https://github.com/motdotla/dotenv",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        83
+        81
       ]
     },
     {
@@ -2025,7 +1989,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        83
+        82
       ]
     },
     {
@@ -2037,7 +2001,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        84
+        83
       ]
     },
     {
@@ -2049,7 +2013,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        85
+        84
       ]
     },
     {
@@ -2060,7 +2024,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        86
+        85
       ]
     },
     {
@@ -2072,7 +2036,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        87
+        86
       ]
     },
     {
@@ -2084,7 +2048,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        88
+        87
       ]
     },
     {
@@ -2096,21 +2060,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
-      ]
-    },
-    {
-      "name": "esbuild",
-      "version": "0.28.2",
-      "license": "MIT",
-      "repository": "https://github.com/evanw/esbuild",
-      "scope": "runtime",
-      "direct": false,
-      "binaries": [
-        "@esbuild/<platform>"
-      ],
-      "text_ids": [
-        90
+        88
       ]
     },
     {
@@ -2146,7 +2096,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        91
+        89
       ]
     },
     {
@@ -2158,7 +2108,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2170,7 +2120,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2182,7 +2132,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2206,7 +2156,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        88
       ]
     },
     {
@@ -2218,7 +2168,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        93
+        91
       ]
     },
     {
@@ -2230,7 +2180,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        88
+        87
       ]
     },
     {
@@ -2242,7 +2192,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        94
+        92
       ]
     },
     {
@@ -2253,7 +2203,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        95
+        93
       ]
     },
     {
@@ -2264,7 +2214,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        96
+        94
       ]
     },
     {
@@ -2276,7 +2226,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        97
+        95
       ]
     },
     {
@@ -2288,7 +2238,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        98
+        96
       ]
     },
     {
@@ -2300,7 +2250,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        99
+        97
       ]
     },
     {
@@ -2312,7 +2262,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        100
+        98
       ]
     },
     {
@@ -2324,7 +2274,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        101
+        99
       ]
     },
     {
@@ -2372,7 +2322,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        102
+        100
       ]
     },
     {
@@ -2384,7 +2334,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        103
+        101
       ]
     },
     {
@@ -2396,7 +2346,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        104
+        102
       ]
     },
     {
@@ -2407,7 +2357,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        105
+        103
       ]
     },
     {
@@ -2419,7 +2369,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        106
+        104
       ]
     },
     {
@@ -2514,7 +2464,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        107
+        105
       ]
     },
     {
@@ -2585,7 +2535,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        108
+        106
       ]
     },
     {
@@ -2596,7 +2546,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        109
+        107
       ]
     },
     {
@@ -2608,7 +2558,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        110
+        108
       ]
     },
     {
@@ -2620,7 +2570,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        111
+        109
       ]
     },
     {
@@ -2632,7 +2582,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        112
+        110
       ]
     },
     {
@@ -2644,7 +2594,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        113
+        111
       ]
     },
     {
@@ -2668,7 +2618,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        114
+        112
       ]
     },
     {
@@ -2682,7 +2632,7 @@
         "lightningcss-<platform>"
       ],
       "text_ids": [
-        115
+        113
       ]
     },
     {
@@ -2694,7 +2644,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        114
       ]
     },
     {
@@ -2706,7 +2656,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        117
+        115
       ]
     },
     {
@@ -2718,7 +2668,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        118
+        116
       ]
     },
     {
@@ -2730,7 +2680,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        119
+        117
       ]
     },
     {
@@ -2742,7 +2692,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        119
+        117
       ]
     },
     {
@@ -2754,7 +2704,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        119
+        117
       ]
     },
     {
@@ -2814,7 +2764,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2850,7 +2800,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2862,7 +2812,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2886,7 +2836,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2898,7 +2848,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2910,7 +2860,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2922,7 +2872,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -2934,7 +2884,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        120
+        118
       ]
     },
     {
@@ -2994,7 +2944,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3006,7 +2956,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        88
+        87
       ]
     },
     {
@@ -3018,7 +2968,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3042,7 +2992,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3054,7 +3004,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3066,7 +3016,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3090,7 +3040,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3102,7 +3052,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3114,7 +3064,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3126,7 +3076,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        90
       ]
     },
     {
@@ -3407,18 +3357,6 @@
     },
     {
       "name": "miniflare",
-      "version": "5.20261217.0",
-      "license": "MIT",
-      "author": "MrBBot <me@mrbbot.dev>",
-      "repository": "https://github.com/cloudflare/workers-sdk",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        5
-      ]
-    },
-    {
-      "name": "miniflare",
       "version": "5.20261217.1",
       "license": "MIT",
       "author": "MrBBot <me@mrbbot.dev>",
@@ -3437,7 +3375,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        121
+        119
       ]
     },
     {
@@ -3449,7 +3387,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        122
+        120
       ]
     },
     {
@@ -3460,7 +3398,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        123
+        121
       ]
     },
     {
@@ -3472,7 +3410,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        124
+        122
       ]
     },
     {
@@ -3484,7 +3422,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        125
+        123
       ]
     },
     {
@@ -3496,7 +3434,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        126
+        124
       ]
     },
     {
@@ -3508,7 +3446,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        127
+        125
       ]
     },
     {
@@ -3520,7 +3458,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        128
+        126
       ]
     },
     {
@@ -3562,18 +3500,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        129
-      ]
-    },
-    {
-      "name": "path-to-regexp",
-      "version": "6.3.0",
-      "license": "MIT",
-      "repository": "https://github.com/pillarjs/path-to-regexp",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        130
+        127
       ]
     },
     {
@@ -3584,7 +3511,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        131
+        128
       ]
     },
     {
@@ -3596,7 +3523,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        132
+        129
       ]
     },
     {
@@ -3608,7 +3535,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        133
+        130
       ]
     },
     {
@@ -3620,7 +3547,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        134
+        131
       ]
     },
     {
@@ -3643,7 +3570,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        135
+        132
       ]
     },
     {
@@ -3655,7 +3582,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        136
+        133
       ]
     },
     {
@@ -3667,7 +3594,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        129
+        127
       ]
     },
     {
@@ -3678,7 +3605,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        137
+        134
       ]
     },
     {
@@ -3690,7 +3617,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        138
+        135
       ]
     },
     {
@@ -3702,7 +3629,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        139
+        136
       ]
     },
     {
@@ -3714,7 +3641,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        139
+        136
       ]
     },
     {
@@ -3725,7 +3652,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        137
+        134
       ]
     },
     {
@@ -3737,7 +3664,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
+        137
       ]
     },
     {
@@ -3749,7 +3676,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        141
+        138
       ]
     },
     {
@@ -3761,7 +3688,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        142
+        139
       ]
     },
     {
@@ -3773,7 +3700,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        142
+        139
       ]
     },
     {
@@ -3785,7 +3712,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        142
+        139
       ]
     },
     {
@@ -3797,7 +3724,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        142
+        139
       ]
     },
     {
@@ -3809,7 +3736,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        143
+        140
       ]
     },
     {
@@ -3821,7 +3748,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        144
+        141
       ]
     },
     {
@@ -3833,7 +3760,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        143
+        140
       ]
     },
     {
@@ -3845,7 +3772,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        142
+        139
       ]
     },
     {
@@ -3869,7 +3796,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        145
+        142
       ]
     },
     {
@@ -3881,7 +3808,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        146
+        143
       ]
     },
     {
@@ -3905,7 +3832,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        146
+        143
       ]
     },
     {
@@ -3917,7 +3844,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        146
+        143
       ]
     },
     {
@@ -3928,7 +3855,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        147
+        144
       ]
     },
     {
@@ -3942,7 +3869,7 @@
         "@rolldown/binding-<platform>"
       ],
       "text_ids": [
-        148
+        145
       ]
     },
     {
@@ -3953,7 +3880,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        134
       ]
     },
     {
@@ -3965,7 +3892,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        149
+        146
       ]
     },
     {
@@ -3977,7 +3904,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        117
+        115
       ]
     },
     {
@@ -3989,7 +3916,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        117
+        115
       ]
     },
     {
@@ -4001,7 +3928,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        150
+        147
       ]
     },
     {
@@ -4013,7 +3940,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        150
+        147
       ]
     },
     {
@@ -4028,7 +3955,7 @@
         "@img/sharp-<platform>"
       ],
       "text_ids": [
-        151
+        148
       ]
     },
     {
@@ -4052,7 +3979,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        152
+        149
       ]
     },
     {
@@ -4064,7 +3991,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        152
+        149
       ]
     },
     {
@@ -4076,7 +4003,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        152
+        149
       ]
     },
     {
@@ -4099,7 +4026,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        109
+        107
       ]
     },
     {
@@ -4110,7 +4037,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        109
+        107
       ]
     },
     {
@@ -4122,7 +4049,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        114
       ]
     },
     {
@@ -4134,7 +4061,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        153
+        150
       ]
     },
     {
@@ -4146,7 +4073,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        154
+        151
       ]
     },
     {
@@ -4194,7 +4121,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        155
+        152
       ]
     },
     {
@@ -4205,7 +4132,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        156
+        153
       ]
     },
     {
@@ -4217,7 +4144,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        157
+        154
       ]
     },
     {
@@ -4229,7 +4156,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        157
+        154
       ]
     },
     {
@@ -4241,7 +4168,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        158
+        155
       ]
     },
     {
@@ -4253,7 +4180,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        114
       ]
     },
     {
@@ -4265,7 +4192,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        159
+        156
       ]
     },
     {
@@ -4277,7 +4204,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        160
+        157
       ]
     },
     {
@@ -4292,8 +4219,8 @@
         "@typescript/typescript-<platform>"
       ],
       "text_ids": [
-        161,
-        162
+        158,
+        159
       ]
     },
     {
@@ -4304,7 +4231,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        109
+        107
       ]
     },
     {
@@ -4315,7 +4242,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        163
+        160
       ]
     },
     {
@@ -4326,7 +4253,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        163
+        160
       ]
     },
     {
@@ -4337,7 +4264,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        109
+        107
       ]
     },
     {
@@ -4349,7 +4276,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        164
+        161
       ]
     },
     {
@@ -4361,7 +4288,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        165
+        162
       ]
     },
     {
@@ -4373,7 +4300,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        88
+        87
       ]
     },
     {
@@ -4444,7 +4371,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        166
+        163
       ]
     },
     {
@@ -4455,7 +4382,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        166
+        163
       ]
     },
     {
@@ -4467,7 +4394,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        167
+        164
       ]
     },
     {
@@ -4478,7 +4405,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        168
+        165
       ]
     },
     {
@@ -4490,7 +4417,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        139
+        136
       ]
     },
     {
@@ -4502,7 +4429,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        139
+        136
       ]
     },
     {
@@ -4513,7 +4440,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        134
       ]
     },
     {
@@ -4524,7 +4451,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        169
+        166
       ]
     },
     {
@@ -4536,7 +4463,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        170
+        167
       ]
     },
     {
@@ -4560,7 +4487,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        164
+        161
       ]
     },
     {
@@ -4572,7 +4499,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        171
+        168
       ]
     },
     {
@@ -4583,7 +4510,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        172
+        169
       ]
     },
     {
@@ -4595,7 +4522,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        173
+        170
       ]
     },
     {
@@ -4619,7 +4546,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        174
+        171
       ]
     },
     {
@@ -4631,7 +4558,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        174
+        171
       ]
     },
     {
@@ -4643,7 +4570,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        175
+        172
       ]
     },
     {
@@ -4655,7 +4582,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        176
+        173
       ]
     },
     {
@@ -4669,20 +4596,7 @@
         "@cloudflare/workerd-<platform>"
       ],
       "text_ids": [
-        6
-      ]
-    },
-    {
-      "name": "wrangler",
-      "version": "4.177.0",
-      "license": "MIT OR Apache-2.0",
-      "author": "wrangler@cloudflare.com",
-      "repository": "https://github.com/cloudflare/workers-sdk",
-      "scope": "dev",
-      "direct": true,
-      "text_ids": [
-        5,
-        6
+        7
       ]
     },
     {
@@ -4694,7 +4608,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        177
+        174
       ]
     },
     {
@@ -4718,7 +4632,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        117
+        115
       ]
     },
     {
@@ -4730,7 +4644,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        178
+        175
       ]
     },
     {
@@ -4742,7 +4656,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        179
+        176
       ]
     },
     {
@@ -4766,7 +4680,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        180
+        177
       ]
     },
     {
@@ -4778,7 +4692,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        181
+        178
       ]
     },
     {
@@ -4790,7 +4704,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        181
+        178
       ]
     },
     {

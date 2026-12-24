@@ -24,7 +24,9 @@ node_modules
 /public/credits/glaux.json
 /public/credits/glaux-texts.json
 
-# Cloudflare local state and Vite build output
+# Cloudflare local state, generated types and build output
+/.cloudflare/
+# left by builds made before the Cloudflare plugin 2
 .wrangler/
 /dist/
 

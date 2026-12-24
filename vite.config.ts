@@ -65,7 +65,7 @@ const creditsEditorial = (): Plugin => {
       ...(mode === 'test'
         ? []
         : [
-            cloudflare({ viteEnvironment: { name: 'ssr' } }),
+            cloudflare(),
             tanstackStart({
               pages: [
                 ...['en', 'es'].flatMap((lang) =>

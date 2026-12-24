@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import { pngSize } from '../src/lib/og/png.ts';
 import { startWorker } from './worker.ts';
 
-assert.ok(existsSync('dist/server/wrangler.json'), 'run pnpm build first');
+assert.ok(existsSync('.cloudflare/output/v1/config.json'), 'run pnpm build first');
 const worker = await startWorker(process.cwd());
 const { origin, request } = worker;
 
