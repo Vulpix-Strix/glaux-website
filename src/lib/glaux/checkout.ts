@@ -55,22 +55,21 @@ export function localCommit(dir: string): string | undefined {
  * the path of `docs/`. A checkout that already is at that commit is reused. Nothing is
  * resolved from a branch: the commit is fetched by its hash, so the result is the same
  * whatever `main` is now.
- * Pass `docsOnly = false` with a separate cache for validators that need the full source.
  */
-export function fetchDocs(revision: Revision, cacheDir: string, docsOnly = true): string {
+export function fetchDocs(revision: Revision, cacheDir: string): string {
   const docs = path.join(cacheDir, 'docs');
   const atCommit = () =>
     existsSync(path.join(cacheDir, '.git')) && localCommit(cacheDir) === revision.commit;
   if (!(
     atCommit() &&
     statSync(docs, { throwIfNoEntry: false })?.isDirectory() &&
-    git(cacheDir, 'status', '--porcelain', '--', ...(docsOnly ? ['docs'] : [])) === ''
+    git(cacheDir, 'status', '--porcelain', '--', 'docs') === ''
   )) {
     rmSync(cacheDir, { recursive: true, force: true });
     mkdirSync(cacheDir, { recursive: true });
     git(cacheDir, 'init', '--quiet');
     git(cacheDir, 'remote', 'add', 'origin', revision.repository);
-    if (docsOnly) git(cacheDir, 'sparse-checkout', 'set', 'docs');
+    git(cacheDir, 'sparse-checkout', 'set', 'docs');
     try {
       git(
         cacheDir,

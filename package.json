@@ -15,7 +15,6 @@
     "format:check": "oxfmt --check",
     "new:post": "node scripts/new-post.ts",
     "glaux:sync": "node scripts/sync-glaux.ts",
-    "docs:check": "node scripts/check-glaux-docs.ts",
     "credits:sync": "node scripts/sync-credits.ts",
     "credits:check": "node scripts/sync-credits.ts --check",
     "predev": "pnpm glaux:sync --reuse",

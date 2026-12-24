@@ -87,7 +87,7 @@ The site is built and deployed by Cloudflare Workers Builds. A build runs `pnpm 
 
 The sync reads releases from the GitHub API anonymously. A `GITHUB_TOKEN` build variable in Workers Builds is optional and only raises the rate limit; set a token without any scope if builds start failing with a 403 or 429 from GitHub.
 
-Run `pnpm docs:check` after a sync to run Glaux's own documentation checks through `mise` on every version, each in a full checkout of its commit.
+The `Glaux docs check` workflow runs Glaux's own documentation validator every day on each version it has not validated yet.
 
 The generated documentation is not maintained manually in this repository. Changes to the original documentation should be made in [Vulpix-Strix/glaux](https://github.com/Vulpix-Strix/glaux).
 

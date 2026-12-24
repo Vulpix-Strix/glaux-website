@@ -44,6 +44,6 @@
 - Keep tests deterministic. Never weaken assertions just to make them pass.
 - Use pnpm and the existing project scripts.
 - Run relevant checks, including `pnpm test`, `pnpm types:check`, `pnpm lint`, and `pnpm build` when appropriate.
-- Run `pnpm docs:check` or `pnpm credits:check` when changes affect their respective workflows.
+- Run `pnpm credits:check` when dependencies or the credits workflow change.
 - Report failures clearly and distinguish existing problems from introduced regressions.
 - Do not commit or push unless explicitly requested.

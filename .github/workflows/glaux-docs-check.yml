@@ -20,7 +20,6 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     outputs:
-      repository: ${{ steps.catalog.outputs.repository }}
       commits: ${{ steps.catalog.outputs.commits }}
     steps:
       - uses: actions/checkout@v7
@@ -42,9 +41,7 @@ jobs:
 
       - name: Read the catalog
         id: catalog
-        run: |
-          echo "repository=$(node -p "require('./content/glaux/versions.json').repository")" >> "$GITHUB_OUTPUT"
-          echo "commits=$(node -p "JSON.stringify(require('./content/glaux/versions.json').versions.map((v) => v.commit))")" >> "$GITHUB_OUTPUT"
+        run: echo "commits=$(node -p "JSON.stringify(require('./content/glaux/versions.json').versions.map((v) => v.commit))")" >> "$GITHUB_OUTPUT"
 
   docs-check:
     needs: discover
@@ -62,26 +59,14 @@ jobs:
           key: glaux-docs-checked-${{ matrix.commit }}
           lookup-only: true
 
-      - name: Download the Glaux revision
+      - name: Check out the Glaux revision
         if: steps.checked.outputs.cache-hit != 'true'
-        env:
-          REPOSITORY: ${{ needs.discover.outputs.repository }}
-          COMMIT: ${{ matrix.commit }}
-          GIT_CONFIG_GLOBAL: /dev/null
-          GIT_CONFIG_NOSYSTEM: '1'
-          GIT_CONFIG_COUNT: '0'
-          GIT_CONFIG_PARAMETERS: ''
-          GIT_TERMINAL_PROMPT: '0'
-          GIT_ASKPASS: ''
-        run: |
-          [[ "$REPOSITORY" == https://github.com/* ]] && [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]
-          git init --quiet glaux
-          if ! git -C glaux -c credential.helper= -c core.askPass= -c http.extraHeader= fetch --quiet --depth 1 "$REPOSITORY" "$COMMIT"; then
-            echo "::error::Cannot anonymously fetch Glaux commit $COMMIT from $REPOSITORY. The repository must be public and the commit pushed"
-            exit 1
-          fi
-          git -C glaux checkout --quiet --detach FETCH_HEAD
-          test "$(git -C glaux rev-parse HEAD)" = "$COMMIT"
+        uses: actions/checkout@v7
+        with:
+          repository: Vulpix-Strix/glaux
+          ref: ${{ matrix.commit }}
+          path: glaux
+          persist-credentials: false
 
       - if: steps.checked.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@stable
