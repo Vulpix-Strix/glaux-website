@@ -8,7 +8,7 @@ import { ogHeight, ogImagePath, ogWidth } from '@/lib/og/model';
 import { pngSize } from '@/lib/og/png';
 import { absoluteUrl } from '@/lib/site';
 
-import { root, walk } from './helpers.ts';
+import { root, walk } from '../helpers.ts';
 
 // Reads the output of `pnpm build`, so it fails until the site is built. CI builds before testing.
 const client = path.join(root, '.cloudflare/output/v1/workers/default/assets');

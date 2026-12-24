@@ -70,7 +70,7 @@
     },
     {
       // Requests go to one local Worker in order, so the first failure names its URL.
-      "files": ["scripts/smoke-worker.ts", "test/versioned-build.test.ts"],
+      "files": ["test/build/worker.test.ts", "test/build/versioned-build.test.ts"],
       "rules": {
         "no-await-in-loop": "off"
       }

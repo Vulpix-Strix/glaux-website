@@ -14,17 +14,15 @@ import { afterAll, beforeAll, expect, test } from 'vitest';
 
 import { DEVELOPMENT, discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
 
-import { startWorker, type LocalWorker } from '../scripts/worker.ts';
-import { gitRepository, github, release } from './glaux-fixture.ts';
-import { fixtures, root, tempDir } from './helpers.ts';
+import { gitRepository, github, release } from '../glaux-fixture.ts';
+import { fixtures, root, tempDir } from '../helpers.ts';
+import { startWorker, type LocalWorker } from './worker.ts';
 
 // Builds the real site from a copy of this checkout whose documentation comes from a simulated Glaux
-// with two releases and main, then serves it with Wrangler. The credits the build reads are generated
-// by `pnpm build`, so this is skipped locally until the site has been built once.
+// with two releases and main, then serves it. The credits of Glaux are copied from this checkout, so sync or build it first.
 const credits = ['editorial.json', 'glaux.json', 'glaux-texts.json'].map(
   (name) => `public/credits/${name}`,
 );
-const ready = credits.every((file) => existsSync(path.join(root, file)));
 
 // Distinct bytes for each version's image, larger than what Vite inlines, so each is a served asset.
 // Data after IEND is ignored by every PNG reader.
@@ -93,7 +91,8 @@ let worker: LocalWorker;
 let commits: ReturnType<typeof glaux>['commits'];
 
 beforeAll(async () => {
-  if (!ready) return;
+  const missing = credits.filter((file) => !existsSync(path.join(root, file)));
+  if (missing.length) throw new Error(`${missing.join(', ')} not found; run pnpm build first`);
   project = path.join(tempDir(), 'site');
   copyProject(project);
   const fixture = glaux();
@@ -117,6 +116,7 @@ beforeAll(async () => {
     path.join(content, 'versions.json'),
     JSON.stringify({ ...catalog, repository: 'https://github.com/example/glaux.git' }),
   );
+  // A separate process, because the build depends on its working directory and on NODE_ENV.
   execFileSync(process.execPath, ['node_modules/vite/bin/vite.js', 'build'], {
     cwd: project,
     stdio: 'pipe',
@@ -136,27 +136,23 @@ const location = async (pathname: string) =>
 const linkedVersions = (page: string) =>
   new Set([...page.matchAll(/href="\/en\/docs\/([^"/#]*)/g)].map((match) => match[1]));
 
-test(
-  'URLs without a version, stable and version roots redirect once to the recommended release',
-  { skip: !ready },
-  async () => {
-    expect(await location('/en/docs/guide/getting-started')).toBe(
-      '/en/docs/v0.2.0/guide/getting-started',
-    );
-    expect(await location('/en/docs/stable/guide/new')).toBe('/en/docs/v0.2.0/guide/new');
-    expect(await location('/en/docs')).toBe('/en/docs/v0.2.0/guide');
-    expect(await location('/en/docs/v0.1.0')).toBe('/en/docs/v0.1.0/guide');
-    expect(await location('/en/docs/guide.md')).toBe('/en/docs/v0.2.0/guide.md');
-    for (const pathname of [
-      '/en/docs/v0.2.0/guide',
-      '/en/docs/v0.1.0/guide',
-      `/en/docs/${DEVELOPMENT}/guide`,
-    ])
-      await worker.request(pathname);
-  },
-);
+test('URLs without a version, stable and version roots redirect once to the recommended release', async () => {
+  expect(await location('/en/docs/guide/getting-started')).toBe(
+    '/en/docs/v0.2.0/guide/getting-started',
+  );
+  expect(await location('/en/docs/stable/guide/new')).toBe('/en/docs/v0.2.0/guide/new');
+  expect(await location('/en/docs')).toBe('/en/docs/v0.2.0/guide');
+  expect(await location('/en/docs/v0.1.0')).toBe('/en/docs/v0.1.0/guide');
+  expect(await location('/en/docs/guide.md')).toBe('/en/docs/v0.2.0/guide.md');
+  for (const pathname of [
+    '/en/docs/v0.2.0/guide',
+    '/en/docs/v0.1.0/guide',
+    `/en/docs/${DEVELOPMENT}/guide`,
+  ])
+    await worker.request(pathname);
+});
 
-test('pages that only some versions have exist only there', { skip: !ready }, async () => {
+test('pages that only some versions have exist only there', async () => {
   await worker.request('/en/docs/v0.1.0/guide/removed');
   await worker.request(`/en/docs/${DEVELOPMENT}/guide/only-on-main`);
   await worker.request('/en/docs/v0.2.0/guide/new');
@@ -171,7 +167,7 @@ test('pages that only some versions have exist only there', { skip: !ready }, as
     await worker.request(pathname, 404);
 });
 
-test('each version has its own navigation, links and images', { skip: !ready }, async () => {
+test('each version has its own navigation, links and images', async () => {
   const pages = {
     'v0.1.0': await html('/en/docs/v0.1.0/guide'),
     'v0.2.0': await html('/en/docs/v0.2.0/guide'),
@@ -209,76 +205,64 @@ test('each version has its own navigation, links and images', { skip: !ready }, 
   expect(new Set(images.values()).size).toBe(3);
 });
 
-test(
-  'search returns only the version it is asked for, and the recommended one by default',
-  { skip: !ready },
-  async () => {
-    const search = async (query: string): Promise<{ url: string }[]> =>
-      (await worker.request(`/api/search?query=${query}&locale=en`)).json();
-    const hits = async (word: string, version: string) => search(`${word}&tag=${version}`);
-    expect((await hits('alphaword', 'v0.1.0')).length).toBeGreaterThan(0);
-    expect(await hits('alphaword', 'v0.2.0')).toStrictEqual([]);
-    expect(await hits('devword', 'v0.1.0')).toStrictEqual([]);
-    for (const version of ['v0.1.0', 'v0.2.0', DEVELOPMENT]) {
-      for (const hit of await hits('guide', version))
-        expect(hit.url.startsWith(`/en/docs/${version}/`), hit.url).toBe(true);
-    }
-    expect((await search('betaword')).length).toBeGreaterThan(0);
-    expect(await search('alphaword')).toStrictEqual([]);
-    await worker.request('/api/search?query=guide&locale=en&tag=v9.9.9', 400);
-  },
-);
+test('search returns only the version it is asked for, and the recommended one by default', async () => {
+  const search = async (query: string): Promise<{ url: string }[]> =>
+    (await worker.request(`/api/search?query=${query}&locale=en`)).json();
+  const hits = async (word: string, version: string) => search(`${word}&tag=${version}`);
+  expect((await hits('alphaword', 'v0.1.0')).length).toBeGreaterThan(0);
+  expect(await hits('alphaword', 'v0.2.0')).toStrictEqual([]);
+  expect(await hits('devword', 'v0.1.0')).toStrictEqual([]);
+  for (const version of ['v0.1.0', 'v0.2.0', DEVELOPMENT]) {
+    for (const hit of await hits('guide', version))
+      expect(hit.url.startsWith(`/en/docs/${version}/`), hit.url).toBe(true);
+  }
+  expect((await search('betaword')).length).toBeGreaterThan(0);
+  expect(await search('alphaword')).toStrictEqual([]);
+  await worker.request('/api/search?query=guide&locale=en&tag=v9.9.9', 400);
+});
 
-test(
-  'the version selector keeps the page and the language, else opens the start of the version',
-  { skip: !ready },
-  async () => {
-    const removed = await html('/en/docs/v0.1.0/guide/removed');
-    expect(removed).toMatch(/<select id="gx-version-select"/);
-    for (const option of ['v0.2.0 · recommended', 'v0.1.0', 'Development (main)'])
-      expect(removed).toContain(option);
-    // The loader data names where each version goes from this page.
-    expect(removed).toContain('/en/docs/v0.2.0/guide"');
-    expect(removed).toContain('/en/docs/v0.1.0/guide/removed"');
-    const started = await html('/en/docs/v0.1.0/guide/getting-started');
-    for (const version of ['v0.2.0', DEVELOPMENT])
-      expect(started).toContain(`/en/docs/${version}/guide/getting-started"`);
-  },
-);
+test('the version selector keeps the page and the language, else opens the start of the version', async () => {
+  const removed = await html('/en/docs/v0.1.0/guide/removed');
+  expect(removed).toMatch(/<select id="gx-version-select"/);
+  for (const option of ['v0.2.0 · recommended', 'v0.1.0', 'Development (main)'])
+    expect(removed).toContain(option);
+  // The loader data names where each version goes from this page.
+  expect(removed).toContain('/en/docs/v0.2.0/guide"');
+  expect(removed).toContain('/en/docs/v0.1.0/guide/removed"');
+  const started = await html('/en/docs/v0.1.0/guide/getting-started');
+  for (const version of ['v0.2.0', DEVELOPMENT])
+    expect(started).toContain(`/en/docs/${version}/guide/getting-started"`);
+});
 
-test(
-  'Markdown, metadata, sitemap and source links follow the version',
-  { skip: !ready },
-  async () => {
-    expect(await (await worker.request('/en/docs/v0.1.0/guide.md')).text()).toMatch(/alphaword/);
-    expect(await (await worker.request(`/en/docs/${DEVELOPMENT}/guide.md`)).text()).toMatch(
-      /devword/,
-    );
+test('Markdown, metadata, sitemap and source links follow the version', async () => {
+  expect(await (await worker.request('/en/docs/v0.1.0/guide.md')).text()).toMatch(/alphaword/);
+  expect(await (await worker.request(`/en/docs/${DEVELOPMENT}/guide.md`)).text()).toMatch(
+    /devword/,
+  );
 
-    const old = await html('/en/docs/v0.1.0/guide');
-    expect(old).toContain('rel="canonical" href="https://glauxconsole.dev/en/docs/v0.1.0/guide"');
-    expect(old).toContain('content="https://glauxconsole.dev/og/en/docs/v0.1.0/guide.png"');
-    await worker.request('/og/en/docs/v0.1.0/guide.png');
-    expect(old).toContain(
-      `https://github.com/example/glaux/blob/${commits.v010}/docs/en/guide/index.md`,
-    );
-    expect(old).toContain('View source at v0.1.0');
-    expect(old).not.toContain('features that are not released yet');
+  const old = await html('/en/docs/v0.1.0/guide');
+  expect(old).toContain('rel="canonical" href="https://glauxconsole.dev/en/docs/v0.1.0/guide"');
+  expect(old).toContain('content="https://glauxconsole.dev/og/en/docs/v0.1.0/guide.png"');
+  await worker.request('/og/en/docs/v0.1.0/guide.png');
+  expect(old).toContain(
+    `https://github.com/example/glaux/blob/${commits.v010}/docs/en/guide/index.md`,
+  );
+  expect(old).toContain('View source at v0.1.0');
+  expect(old).not.toContain('features that are not released yet');
 
-    const development = await html(`/en/docs/${DEVELOPMENT}/guide`);
-    expect(development).toContain(
-      'https://github.com/example/glaux/blob/main/docs/en/guide/index.md',
-    );
-    expect(development).toContain('Edit on GitHub');
-    expect(development).toContain('features that are not released yet');
+  const development = await html(`/en/docs/${DEVELOPMENT}/guide`);
+  expect(development).toContain(
+    'https://github.com/example/glaux/blob/main/docs/en/guide/index.md',
+  );
+  expect(development).toContain('Edit on GitHub');
+  expect(development).toContain('features that are not released yet');
 
-    const sitemap = await (await worker.request('/sitemap.xml')).text();
-    expect(sitemap).toContain('<loc>https://glauxconsole.dev/en/docs/v0.2.0/guide</loc>');
-    expect(sitemap).toContain('<loc>https://glauxconsole.dev/en/docs/v0.2.0/guide/new</loc>');
-    expect(sitemap).not.toMatch(/docs\/(v0\.1\.0|dev|stable)\/|docs\/guide/);
+  const sitemap = await (await worker.request('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>https://glauxconsole.dev/en/docs/v0.2.0/guide</loc>');
+  expect(sitemap).toContain('<loc>https://glauxconsole.dev/en/docs/v0.2.0/guide/new</loc>');
+  expect(sitemap).not.toMatch(/docs\/(v0\.1\.0|dev|stable)\/|docs\/guide/);
 
-    const llms = await (await worker.request('/llms.txt')).text();
-    expect(llms).toContain('/en/docs/v0.2.0/guide');
-    expect(llms).not.toMatch(/\/en\/docs\/(v0\.1\.0|dev)\//);
-  },
-);
+  const llms = await (await worker.request('/llms.txt')).text();
+  expect(llms).toContain('/en/docs/v0.2.0/guide');
+  expect(llms).not.toMatch(/\/en\/docs\/(v0\.1\.0|dev)\//);
+});

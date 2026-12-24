@@ -23,7 +23,7 @@
     "prebuild": "pnpm docs:sync && pnpm credits:glaux",
     "test": "vitest run",
     "deploy": "pnpm build && cf deploy --prebuilt",
-    "test:worker": "node scripts/smoke-worker.ts"
+    "test:build": "vitest run test/build"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",

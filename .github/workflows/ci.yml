@@ -43,10 +43,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Includes `test/build`, which serves the site built above.
       - run: pnpm test
 
       - run: pnpm types:check
 
       - run: pnpm lint
-
-      - run: pnpm test:worker

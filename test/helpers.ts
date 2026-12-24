@@ -44,6 +44,10 @@ export const glauxDocs = published
 export const publishedDocs = published ? path.join(root, 'content/glaux', published.id) : missing;
 /** The Glaux credit files `pnpm credits:glaux` checked out for the default version. */
 export const glauxCredits = published ? path.join(root, '.cache/glaux-credits') : missing;
+// Locally, tests of the real manual are skipped when a directory is missing. CI must run them all.
+if (process.env.CI)
+  for (const dir of [glauxDocs, publishedDocs, glauxCredits])
+    if (!existsSync(dir)) throw new Error(`${dir} is missing; run pnpm build before the tests`);
 
 export const tempDir = () => mkdtempSync(path.join(tmpdir(), 'glaux-website-'));
 

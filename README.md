@@ -101,7 +101,7 @@ pnpm lint
 pnpm format:check
 ```
 
-`pnpm test` runs Vitest and includes `test/build-output.test.ts`, which reads the build output, so build first. `test/versioned-build.test.ts` builds a copy of the site from a simulated Glaux with two releases and `main`, and serves it with `vite preview`; it reads the credits a build generates, so it is skipped until the site has been built once.
+`pnpm test` runs every test. Those in `test/build/` need the output of `pnpm build` and fail without it. They serve the built site in the Workers runtime, and also build and serve a copy of it from a simulated Glaux with two releases and `main`. Run only those with `pnpm test:build`.
 
 Documentation-related changes should preserve compatibility with Glaux's own documentation renderer.
 
@@ -176,7 +176,7 @@ Start with `/en/blog/devlog-template` or `/es/blog/devlog-template` in developme
 The templates demonstrate all editorial components, including galleries,
 comparisons, media, events and metrics. Draft articles and their exclusive
 resources are excluded before production compilation and checked again in the
-built output and Worker smoke tests.
+built output and the tests of the built Worker.
 
 See [the editorial authoring guide](content/editorial/README.md) for metadata,
 publication, translations, assets and component examples. Never store draft
