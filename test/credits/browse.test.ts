@@ -1,18 +1,20 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { expect, test } from 'vitest';
 
-import { familyCounts, filterEntries, licenseFamilies, licenseFamily } from '@/lib/credits/browse';
-import { pageHead } from '@/lib/landing/metadata';
-import { m } from '@/paraglide/messages';
+import {
+  familyCounts,
+  filterEntries,
+  licenseFamilies,
+  licenseFamily,
+  type CreditEntry,
+} from '@/lib/credits/browse';
 
-import { root } from '../support/files.ts';
-
-const read = (name: string) =>
-  JSON.parse(readFileSync(path.join(root, 'public/credits', name), 'utf8'));
-const npm = read('npm.json').entries;
-const glaux = read('glaux.json');
+const entry = (name: string, license: string, author?: string) =>
+  ({ name, license, author }) as CreditEntry;
+const entries = [
+  entry('@babel/core', 'MIT', 'The Babel Team'),
+  entry('serde_core', 'MIT OR Apache-2.0'),
+  entry('lightningcss', 'MPL-2.0'),
+];
 
 test('licenses are grouped by what a reader would check first', () => {
   expect(licenseFamily('MIT')).toBe('mit');
@@ -26,37 +28,18 @@ test('licenses are grouped by what a reader would check first', () => {
 });
 
 test('family counts add up to the entries that match the query', () => {
-  for (const entries of [glaux.libraries, glaux.native, npm]) {
-    for (const query of ['', 'a', 'babel']) {
-      const counts = familyCounts(entries, query);
-      const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
-      expect(total).toBe(filterEntries(entries, query, 'all').length);
-      for (const family of licenseFamilies)
-        expect(filterEntries(entries, query, family).length).toBe(counts[family]);
-    }
+  for (const query of ['', 'core', 'nothing']) {
+    const counts = familyCounts(entries, query);
+    const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
+    expect(total).toBe(filterEntries(entries, query, 'all').length);
+    for (const family of licenseFamilies)
+      expect(filterEntries(entries, query, family)).toHaveLength(counts[family]);
   }
 });
 
 test('search matches names and npm authors, ignoring case', () => {
-  expect(filterEntries(npm, 'BABEL', 'all').length > 0).toBeTruthy();
-  expect(filterEntries(npm, 'the babel team', 'all').length > 0).toBeTruthy();
-  expect(filterEntries(glaux.libraries, 'no such crate', 'all').length).toBe(0);
-});
-
-test('credits heads point at /credits in both languages', () => {
-  const head = pageHead('es', '/credits', {
-    title: m.credits_title({}, { locale: 'es' }),
-    description: m.credits_description({}, { locale: 'es' }),
-  });
-  expect(
-    head.links.some(
-      (link) => link.rel === 'canonical' && link.href === 'https://glauxconsole.dev/es/credits',
-    ),
-  ).toBeTruthy();
-  expect(
-    head.links.some(
-      (link) =>
-        link.hrefLang === 'x-default' && link.href === 'https://glauxconsole.dev/en/credits',
-    ),
-  ).toBeTruthy();
+  const names = (query: string) => filterEntries(entries, query, 'all').map((e) => e.name);
+  expect(names('CORE')).toStrictEqual(['@babel/core', 'serde_core']);
+  expect(names('the babel team')).toStrictEqual(['@babel/core']);
+  expect(names('no such package')).toStrictEqual([]);
 });

@@ -13,8 +13,9 @@ import path from 'node:path';
 import { afterAll, beforeAll, expect, test } from 'vitest';
 
 import { DEVELOPMENT, discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
+import { m } from '@/paraglide/messages';
 
-import { fixtures, root, tempDir } from '../support/files.ts';
+import { fixtures, root, tempDir, writeTree } from '../support/files.ts';
 import { gitRepository, github, release } from '../support/git.ts';
 import { startWorker, type LocalWorker } from './serve.ts';
 
@@ -70,6 +71,15 @@ function glaux() {
   return { repo, commits };
 }
 
+/** Adds the only article that is certain to be published, with an asset of its own. */
+function addArticle(dir: string) {
+  writeTree(path.join(dir, 'content/editorial'), {
+    'en/news/fixture-article.mdx':
+      '---\nid: fixture-article\ntitle: Fixture article\ndescription: Build test\nstatus: published\ndate: 2026-01-01\ncategories: [announcements]\n---\n\nThe zebraword paragraph.\n\n![Fixture](asset:fixture-article/shot.png)\n',
+    'assets/fixture-article/shot.png': image('article'),
+  });
+}
+
 /** A copy of this checkout, with its dependencies linked, to build without touching its output. */
 function copyProject(dir: string) {
   const files = execFileSync(
@@ -95,6 +105,7 @@ beforeAll(async () => {
   if (missing.length) throw new Error(`${missing.join(', ')} not found; run pnpm build first`);
   project = path.join(tempDir(), 'site');
   copyProject(project);
+  addArticle(project);
   const fixture = glaux();
   ({ commits } = fixture);
   const releases = [
@@ -144,18 +155,17 @@ test('URLs without a version, stable and version roots redirect once to the reco
   expect(await location('/en/docs')).toBe('/en/docs/v0.2.0/guide');
   expect(await location('/en/docs/v0.1.0')).toBe('/en/docs/v0.1.0/guide');
   expect(await location('/en/docs/guide.md')).toBe('/en/docs/v0.2.0/guide.md');
-  for (const pathname of [
-    '/en/docs/v0.2.0/guide',
-    '/en/docs/v0.1.0/guide',
-    `/en/docs/${DEVELOPMENT}/guide`,
-  ])
-    await worker.request(pathname);
+  for (const version of ['v0.2.0', 'v0.1.0', DEVELOPMENT])
+    expect(await worker.status(`/en/docs/${version}/guide`), version).toBe(200);
 });
 
 test('pages that only some versions have exist only there', async () => {
-  await worker.request('/en/docs/v0.1.0/guide/removed');
-  await worker.request(`/en/docs/${DEVELOPMENT}/guide/only-on-main`);
-  await worker.request('/en/docs/v0.2.0/guide/new');
+  for (const pathname of [
+    '/en/docs/v0.1.0/guide/removed',
+    `/en/docs/${DEVELOPMENT}/guide/only-on-main`,
+    '/en/docs/v0.2.0/guide/new',
+  ])
+    expect(await worker.status(pathname), pathname).toBe(200);
   for (const pathname of [
     '/en/docs/v0.2.0/guide/removed',
     '/en/docs/guide/removed',
@@ -164,7 +174,7 @@ test('pages that only some versions have exist only there', async () => {
     '/en/docs/v9.9.9/guide',
     '/en/docs/v0.2.0/guide/removed.md',
   ])
-    await worker.request(pathname, 404);
+    expect(await worker.status(pathname), pathname).toBe(404);
 });
 
 test('each version has its own navigation, links and images', async () => {
@@ -223,9 +233,12 @@ test('search returns only the version it is asked for, and the recommended one b
 
 test('the version selector keeps the page and the language, else opens the start of the version', async () => {
   const removed = await html('/en/docs/v0.1.0/guide/removed');
-  expect(removed).toMatch(/<select id="gx-version-select"/);
-  for (const option of ['v0.2.0 · recommended', 'v0.1.0', 'Development (main)'])
-    expect(removed).toContain(option);
+  const options = [...removed.matchAll(/<option value="([^"]+)"[^>]*>(.*?)<\/option>/g)];
+  expect(options.map((option) => option[1])).toStrictEqual(['v0.2.0', 'v0.1.0', DEVELOPMENT]);
+  expect(options.filter((option) => option[2].includes(m.docs_version_recommended()))).toHaveLength(
+    1,
+  );
+  expect(options[0][2]).toContain(m.docs_version_recommended());
   // The loader data names where each version goes from this page.
   expect(removed).toContain('/en/docs/v0.2.0/guide"');
   expect(removed).toContain('/en/docs/v0.1.0/guide/removed"');
@@ -247,15 +260,13 @@ test('Markdown, metadata, sitemap and source links follow the version', async ()
   expect(old).toContain(
     `https://github.com/example/glaux/blob/${commits.v010}/docs/en/guide/index.md`,
   );
-  expect(old).toContain('View source at v0.1.0');
-  expect(old).not.toContain('features that are not released yet');
+  expect(old).not.toContain(m.docs_notice_development());
 
   const development = await html(`/en/docs/${DEVELOPMENT}/guide`);
   expect(development).toContain(
     'https://github.com/example/glaux/blob/main/docs/en/guide/index.md',
   );
-  expect(development).toContain('Edit on GitHub');
-  expect(development).toContain('features that are not released yet');
+  expect(development).toContain(m.docs_notice_development());
 
   const sitemap = await (await worker.request('/sitemap.xml')).text();
   expect(sitemap).toContain('<loc>https://glauxconsole.dev/en/docs/v0.2.0/guide</loc>');
@@ -265,4 +276,24 @@ test('Markdown, metadata, sitemap and source links follow the version', async ()
   const llms = await (await worker.request('/llms.txt')).text();
   expect(llms).toContain('/en/docs/v0.2.0/guide');
   expect(llms).not.toMatch(/\/en\/docs\/(v0\.1\.0|dev)\//);
+});
+
+test('a published article is served, listed, searchable and in the feed of its language', async () => {
+  const url = '/en/news/fixture-article';
+  const page = await html(url);
+  expect(page).toMatch(/id="article-body"/);
+  expect(page).toContain('zebraword');
+  expect(page).toContain('property="og:type" content="article"');
+  expect(page).toContain(`rel="canonical" href="https://glauxconsole.dev${url}"`);
+  const asset = /src="(\/editorial-assets\/[^"]+-shot\.png)"/.exec(page)?.[1];
+  expect(asset).toBeDefined();
+  expect(await worker.status(asset!)).toBe(200);
+  expect(await worker.status('/og/en/news/fixture-article.png')).toBe(200);
+
+  const link = `href="${url}"`;
+  expect(await html('/en/news')).toContain(link);
+  expect(await html('/en/news?q=zebraword')).toContain(link);
+  expect(await html('/en/news?q=nothing-matches-this')).not.toContain(link);
+  expect(await html('/es/news')).not.toContain(link);
+  expect(await html('/en/news/rss.xml')).toContain(`https://glauxconsole.dev${url}`);
 });

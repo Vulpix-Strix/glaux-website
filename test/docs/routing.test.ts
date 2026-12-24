@@ -1,8 +1,12 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 
 import { searchVersion } from '@/lib/docs/catalog';
 import { resolveDocsPath, versionOptions, type DocsPages } from '@/lib/docs/versions';
 import type { Catalog, Version } from '@/lib/glaux/catalog';
+
+vi.mock('../../content/glaux/versions.json', () => ({
+  default: { default: 'v0.2.0', versions: [{ id: 'v0.2.0' }, { id: 'v0.1.0' }, { id: 'dev' }] },
+}));
 
 const version = (id: string, kind: Version['kind']): Version => ({
   id,
@@ -80,22 +84,10 @@ test('URLs without a version, stable and roots redirect to a page that exists', 
     segments: ['v0.2.0', 'guide'],
   });
   expect(resolve(full, 'dev')).toStrictEqual({ kind: 'redirect', segments: ['dev', 'guide'] });
-});
-
-test('every redirect lands on a page, so none is followed by another', () => {
-  for (const path of [
-    '',
-    'guide',
-    'guide/getting-started',
-    'stable',
-    'stable/guide',
-    'dev',
-    'v0.1.0',
-    'v0.3.0-beta.1',
-  ]) {
-    const first = resolve(full, path);
-    if (first.kind !== 'redirect') throw new Error(`${path} did not redirect`);
-    expect(resolve(full, first.segments.join('/')).kind, path).toBe('page');
+  for (const from of ['', 'guide', 'stable/guide', 'dev', 'v0.1.0', 'v0.3.0-beta.1']) {
+    const first = resolve(full, from);
+    const target = first.kind === 'redirect' ? first.segments.join('/') : from;
+    expect(resolve(full, target).kind, `${from} redirects once`).toBe('page');
   }
 });
 
@@ -126,11 +118,11 @@ test('without releases the manual starts at the latest prerelease, else at devel
 });
 
 test('search covers the version of a manual page and the recommended version elsewhere', () => {
-  // The catalog of the last sync, whatever it lists.
-  const ids = searchVersion('/en/news');
-  expect(searchVersion('/en')).toBe(ids);
-  expect(searchVersion('/en/docs/not-a-version/guide')).toBe(ids);
-  expect(searchVersion(`/en/docs/${ids}/guide`)).toBe(ids);
+  expect(searchVersion('/en/docs/v0.1.0/guide')).toBe('v0.1.0');
+  expect(searchVersion('/es/docs/dev/guide')).toBe('dev');
+  for (const path of ['/en', '/en/news', '/en/docs/v9.9.9/guide', '/en/news/v0.1.0']) {
+    expect(searchVersion(path), path).toBe('v0.2.0');
+  }
 });
 
 test('switching versions keeps the page by its Glaux id, else opens the start of the version', () => {

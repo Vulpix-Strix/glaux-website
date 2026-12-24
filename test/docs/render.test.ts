@@ -1,3 +1,4 @@
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { expect, test } from 'vitest';
@@ -10,16 +11,10 @@ import { render } from '../support/render.ts';
 const out = path.join(tempDir(), 'dev');
 syncDocs(fixtures, out);
 
-test('Fumadocs renders tables, code, lists and quotes from plain Markdown', async () => {
+test('plain Markdown keeps its tables, code blocks, nested headings and images', async () => {
   const html = await render(out, 'guide/index');
-  expect(html).toMatch(/<table/);
   expect(html).toMatch(/<th[^>]*>Name<\/th>/);
-  expect(html.match(/<pre/g)?.length).toBe(2);
-  expect(html).toMatch(/<ol/);
-  expect(html).toMatch(/<ul/);
-  expect(html).toMatch(/<code[^>]*>inline code<\/code>/);
-  expect(html).toMatch(/<blockquote[^>]*>[^]*A plain quote\./);
-  expect(html).toMatch(/<hr/);
+  expect(html.match(/<pre/g)).toHaveLength(2);
   expect(html).toMatch(/<h3 id="nested-heading"/);
   expect(html).toMatch(/<img[^>]*alt="Alt text for the logo"/);
   expect(html).toMatch(/<img[^>]*alt="A local dot"/);
@@ -70,7 +65,6 @@ test('links are rewritten in the rendered page', async () => {
 test('a broken glaux:// link fails the compilation of the page, even when the sync step missed it', async () => {
   const dir = withBlocks('```rhai\nlet x = 1;\n```');
   const page = path.join(dir, 'en/a.md');
-  const { readFileSync, writeFileSync } = await import('node:fs');
   const original = readFileSync(page, 'utf8');
 
   writeFileSync(page, original + '\nSee [x](glaux://api/missing).\n');

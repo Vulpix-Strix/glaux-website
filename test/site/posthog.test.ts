@@ -29,24 +29,16 @@ test('PostHog stays disabled unless both variables are set', async () => {
   expect(readPostHogConfig({ ...env, VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: '  ' })).toBeUndefined();
 });
 
-test('nothing is initialized or sent during SSR', async () => {
-  vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN);
+test.for([
+  { where: 'during SSR', browser: false, token: env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN },
+  { where: 'without configuration', browser: true, token: '' },
+])('nothing is initialized or sent $where', async ({ browser, token }) => {
+  if (browser) vi.stubGlobal('window', {});
+  vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', token);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
   const { initializePostHog, track } = await import('@/lib/posthog');
-  expect(typeof window).toBe('undefined');
   initializePostHog();
   track('download_clicked', { source: 'hero' });
-  expect(posthog.init).not.toHaveBeenCalled();
-  expect(posthog.capture).not.toHaveBeenCalled();
-});
-
-test('the browser without configuration neither initializes nor throws', async () => {
-  vi.stubGlobal('window', {});
-  vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', '');
-  vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', '');
-  const { initializePostHog, track } = await import('@/lib/posthog');
-  expect(() => initializePostHog()).not.toThrow();
-  expect(() => track('github_clicked', { source: 'footer' })).not.toThrow();
   expect(posthog.init).not.toHaveBeenCalled();
   expect(posthog.capture).not.toHaveBeenCalled();
 });

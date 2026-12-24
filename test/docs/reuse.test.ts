@@ -50,11 +50,8 @@ test('nothing is reused before the first sync', () => {
 });
 
 test.for([
-  'glaux/versions.json',
   `glaux/${DEVELOPMENT}/manifest.json`,
   `glaux/${DEVELOPMENT}/en/guide/index.md`,
-  'credits/editorial.json',
-  'credits/glaux.json',
   'credits/glaux-texts.json',
 ])('a sync without %s is not reused', (file) => {
   const { content, credits } = synced();

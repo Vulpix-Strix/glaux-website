@@ -40,5 +40,9 @@ export async function startWorker(root: string) {
     return response;
   }
 
-  return { origin, request, stop: () => server.close() };
+  /** The status of `pathname`, without following redirects. */
+  const status = async (pathname: string) =>
+    (await fetch(`${origin}${pathname}`, { redirect: 'manual' })).status;
+
+  return { origin, request, status, stop: () => server.close() };
 }

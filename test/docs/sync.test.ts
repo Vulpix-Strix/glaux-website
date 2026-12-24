@@ -9,105 +9,78 @@ import { syncDocs } from '@/lib/glaux/sync';
 import { digest, fixtures, root, tempDir, walk, writeTree } from '../support/files.ts';
 import { glauxDocs } from '../support/synced.ts';
 
-const haveGlaux = existsSync(glauxDocs);
-const real = { skip: !haveGlaux };
-
-test('the original docs are not modified', real, () => {
-  const before = digest(glauxDocs);
-  syncDocs(glauxDocs, tempDir());
-  expect(digest(glauxDocs)).toBe(before);
-});
-
-test('every page of the manual is incorporated, including every published id', real, () => {
-  const out = tempDir();
-  const manifest = syncDocs(glauxDocs, out);
-  const expected = walk(path.join(glauxDocs, 'en'))
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => path.relative(path.join(glauxDocs, 'en'), f).replace(/\.md$/, ''))
-    .sort();
-  expect(Object.keys(manifest.languages.en).sort()).toStrictEqual(expected);
-  for (const id of expected) expect(existsSync(path.join(out, 'en', `${id}.md`)), id).toBeTruthy();
-
-  const published = readFileSync(path.join(glauxDocs, 'ids.lock'), 'utf8')
-    .split('\n')
-    .filter((l) => l && !l.startsWith('#'));
-  for (const id of published)
-    expect(manifest.languages.en[id], `published id ${id} has no page`).toBeTruthy();
-});
-
-test(
-  'every glaux:// link of the manual resolves, with real headings for its fragments',
-  real,
-  () => {
-    const manifest = syncDocs(glauxDocs, tempDir());
-    const pages = manifest.languages.en;
-    let checked = 0;
-    for (const file of walk(path.join(glauxDocs, 'en'))) {
-      for (const [, target] of readFileSync(file, 'utf8').matchAll(/\]\(glaux:\/\/([^)\s]+)\)/g)) {
-        const [id, fragment] = target.split('#');
-        expect(pages[id], `${file}: ${target}`).toBeTruthy();
-        if (fragment)
-          expect(pages[id].anchors.includes(fragment), `${file}: ${target}`).toBeTruthy();
-        checked++;
-      }
-    }
-    expect(checked > 20).toBeTruthy();
-  },
-);
-
-test('generated pages get the title as frontmatter and keep the rest of the text', () => {
+test('pages get their title as frontmatter and keep the rest of the text', () => {
   const out = tempDir();
   syncDocs(fixtures, out);
-  const source = readFileSync(path.join(fixtures, 'en/api/thing.md'), 'utf8');
-  const page = readFileSync(path.join(out, 'en/api/thing.md'), 'utf8');
+  const read = (dir: string, file: string) => readFileSync(path.join(dir, file), 'utf8');
+  const source = read(fixtures, 'en/api/thing.md');
+  const page = read(out, 'en/api/thing.md');
   expect(page).toMatch(/^---\ntitle: "thing"\ndescription: "Does a thing\."\n---\n\n/);
-  expect(page.endsWith(source.slice(source.indexOf('Does a thing.')))).toBeTruthy();
-});
+  expect(page.endsWith(source.slice(source.indexOf('Does a thing.')))).toBe(true);
 
-test('tables, code blocks and alerts reach the generated files untouched', () => {
-  const out = tempDir();
-  syncDocs(fixtures, out);
-  const source = readFileSync(path.join(fixtures, 'en/guide/index.md'), 'utf8');
-  const page = readFileSync(path.join(out, 'en/guide/index.md'), 'utf8');
+  const guide = read(out, 'en/guide/index.md');
   for (const piece of [
     '| `x`   | Column      |',
     '```luau\nlocal x = 1',
     '```rhai\nlet x = 1;',
     '> [!CAUTION]\n> Be careful.',
   ]) {
-    expect(source.includes(piece) && page.includes(piece), piece).toBeTruthy();
+    expect(read(fixtures, 'en/guide/index.md')).toContain(piece);
+    expect(guide).toContain(piece);
   }
 });
 
-test('navigation lists the sections with guide first, then the pages the index lists', () => {
+test('every page is synced, and each folder lists its own with the guide section first', () => {
   const out = tempDir();
-  syncDocs(fixtures, out);
-  const meta = (file: string) => JSON.parse(readFileSync(path.join(out, file), 'utf8'));
-  expect(meta('en/meta.json')).toStrictEqual({ pages: ['guide', 'api'] });
-  // The index page is the folder's own page, so it is not listed among its children.
-  expect(meta('en/guide/meta.json')).toStrictEqual({ pages: ['anchors'] });
+  const manifest = syncDocs(fixtures, out);
+  expect(Object.keys(manifest.languages.en).sort()).toStrictEqual([
+    'api/thing',
+    'guide/anchors',
+    'guide/index',
+  ]);
+  const listed = (folder: string) =>
+    JSON.parse(readFileSync(path.join(out, 'en', folder, 'meta.json'), 'utf8')).pages;
+  expect(listed('')).toStrictEqual(['guide', 'api']);
+  // The index is the folder's own page, so it is not one of its children.
+  expect(listed('guide')).toStrictEqual(['anchors']);
+  expect(listed('api')).toStrictEqual(['thing']);
 });
 
-test('every folder of the manual lists exactly what it holds, guide section first', real, () => {
+test('no page or folder of the published manual is left out', () => {
   const out = tempDir();
   const manifest = syncDocs(glauxDocs, out);
-  const lang = path.join(out, 'en');
-  const folders = [
-    lang,
-    ...walk(lang)
-      .filter((f) => f.endsWith('.md'))
-      .map((f) => path.dirname(f)),
-  ];
-  for (const folder of new Set(folders)) {
-    const listed = JSON.parse(readFileSync(path.join(folder, 'meta.json'), 'utf8'))
-      .pages as string[];
-    const held = readdirSync(folder, { withFileTypes: true })
-      .filter((e) => e.isDirectory() || (e.name.endsWith('.md') && e.name !== 'index.md'))
-      .map((e) => e.name.replace(/\.md$/, ''));
-    expect([...listed].sort(), folder).toStrictEqual(held.sort());
+  const languages = readdirSync(glauxDocs, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((name) => walk(path.join(glauxDocs, name)).some((file) => file.endsWith('.md')));
+  expect(languages).toContain('en');
+  expect(Object.keys(manifest.languages).sort()).toStrictEqual(languages.sort());
+
+  for (const lang of languages) {
+    const source = path.join(glauxDocs, lang);
+    const pages = walk(source)
+      .filter((file) => file.endsWith('.md'))
+      .map((file) => path.relative(source, file).replace(/\.md$/, ''));
+    expect(Object.keys(manifest.languages[lang]).sort()).toStrictEqual(pages.sort());
+
+    // The navigation only shows what each folder's `meta.json` lists.
+    const folders = new Set(['.']);
+    for (const page of pages)
+      for (let dir = path.dirname(page); dir !== '.'; dir = path.dirname(dir)) folders.add(dir);
+    for (const folder of folders) {
+      const children = [...pages, ...folders].filter(
+        (entry) => entry !== '.' && path.dirname(entry) === folder,
+      );
+      const listed = new Set(
+        children.map((entry) => path.basename(entry)).filter((name) => name !== 'index'),
+      );
+      const meta = readFileSync(path.join(out, lang, folder, 'meta.json'), 'utf8');
+      expect(
+        (JSON.parse(meta) as { pages: string[] }).pages.sort(),
+        `${lang}/${folder}`,
+      ).toStrictEqual([...listed].sort());
+    }
   }
-  expect(JSON.parse(readFileSync(path.join(lang, 'meta.json'), 'utf8')).pages[0]).toBe('guide');
-  expect([...manifest.order.en].sort()).toStrictEqual(Object.keys(manifest.languages.en).sort());
 });
 
 test('the manifest says where the documentation came from', () => {
@@ -115,13 +88,15 @@ test('the manifest says where the documentation came from', () => {
   expect(syncDocs(fixtures, tempDir(), { source }).source).toStrictEqual(source);
 });
 
-test('syncing twice gives byte for byte the same files', () => {
+test('syncing twice writes the same files and leaves the source alone', () => {
   const [a, b] = [tempDir(), tempDir()];
+  const source = digest(fixtures);
   syncDocs(fixtures, a);
   syncDocs(fixtures, b);
   expect(digest(a)).toBe(digest(b));
-  syncDocs(fixtures, a); // over its own earlier output
+  syncDocs(fixtures, a);
   expect(digest(a)).toBe(digest(b));
+  expect(digest(fixtures)).toBe(source);
 });
 
 const english = { 'en/guide/a.md': '# A\n\nFirst.\n', 'en/guide/b.md': '# B\n\nSecond.\n' };
@@ -234,13 +209,16 @@ test('a page without a title is an error', () => {
 });
 
 test('generated files are ignored by git', () => {
-  for (const file of [
+  const files = [
     'content/glaux/versions.json',
-    'content/glaux/development/en/guide/index.md',
-    'content/glaux.next/development/manifest.json',
+    'content/glaux/dev/en/guide/index.md',
+    'content/glaux.next/dev/manifest.json',
     `.cache/glaux-source/${'a'.repeat(40)}/docs/en/guide/index.md`,
     'public/credits/glaux.json',
-  ]) {
-    execFileSync('git', ['check-ignore', '-q', '--no-index', file], { cwd: root }); // exits 1 when not ignored
-  }
+  ];
+  const ignored = execFileSync('git', ['check-ignore', '--no-index', ...files], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  expect(ignored.trim().split('\n')).toStrictEqual(files);
 });

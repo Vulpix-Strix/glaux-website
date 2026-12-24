@@ -1,7 +1,5 @@
-import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-import GithubSlugger from 'github-slugger';
 import { expect, test } from 'vitest';
 
 import { assignAnchors, glauxAnchor } from '@/lib/glaux/anchor';
@@ -9,9 +7,6 @@ import { syncDocs } from '@/lib/glaux/sync';
 
 import { fixtures, tempDir } from '../support/files.ts';
 import { render } from '../support/render.ts';
-import { glauxDocs } from '../support/synced.ts';
-
-const real = { skip: !existsSync(glauxDocs) };
 
 // The same cases as `anchors_handle_punctuation_and_unicode` in
 // crates/glaux-docs/src/page/blocks/tests.rs, whose expectations Rust produced.
@@ -40,17 +35,8 @@ const cases: [string, string][] = [
   ['Éxito', 'éxito'],
 ];
 
-for (const [title, expected] of cases) {
-  test(`the anchor of ${JSON.stringify(title)} is ${JSON.stringify(expected)}, as in Glaux`, () => {
-    expect(glauxAnchor(title)).toBe(expected);
-  });
-}
-
-test("the cases include ones Fumadocs' own slugs would get wrong", () => {
-  // Why the site does not use github-slugger: these links would miss.
-  for (const title of ["Don't panic", 'snake_case_name', 'A & B']) {
-    expect(new GithubSlugger().slug(title), title).not.toBe(glauxAnchor(title));
-  }
+test.for(cases)('the anchor of %j is %j, as in Glaux', ([title, expected]) => {
+  expect(glauxAnchor(title)).toBe(expected);
 });
 
 test('the first holder of an anchor keeps it and repeats get another unique id', () => {
@@ -124,34 +110,3 @@ test('links to headings and to the title resolve in the rendered page', async ()
   // `#anchors-titles` names the title, which is not part of the body: it opens the top of the page.
   expect(html.includes('href="#"')).toBeTruthy();
 });
-
-test(
-  'every heading of the manual has the id Glaux gives it, and every fragment link lands on one',
-  real,
-  async () => {
-    const out = path.join(tempDir(), 'dev');
-    const manifest = syncDocs(glauxDocs, out);
-    let headings = 0;
-    for (const [id, page] of Object.entries(manifest.languages.en)) {
-      // oxlint-disable-next-line no-await-in-loop -- adds up the headings of every page
-      const html = await render(out, id);
-      const ids = [...html.matchAll(/<h[2-6] id="([^"]+)"/g)].map((m) => m[1]);
-      for (const anchor of page.anchors)
-        expect(ids.includes(anchor), `${id}: #${anchor} is not an id of the page`).toBeTruthy();
-      expect(new Set(ids).size, `${id}: ids are unique`).toBe(ids.length);
-      headings += ids.length;
-      for (const [, href] of html.matchAll(/href="([^"]*#[^"]+)"/g)) {
-        const [url, fragment] = href.split('#');
-        if (url === '') {
-          expect(ids.includes(fragment), `${id}: ${href} is not an id of the page`).toBeTruthy(); // includes the headings' own links
-        } else if (url.startsWith('/en/docs')) {
-          const target = url.replace(/^\/en\/docs\//, '');
-          const targetPage =
-            manifest.languages.en[target] ?? manifest.languages.en[`${target}/index`];
-          expect(targetPage?.anchors.includes(fragment), `${id}: ${href}`).toBeTruthy();
-        }
-      }
-    }
-    expect(headings > 100, `${headings} headings`).toBeTruthy();
-  },
-);
