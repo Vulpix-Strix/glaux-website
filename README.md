@@ -98,6 +98,7 @@ pnpm build
 pnpm test
 pnpm types:check
 pnpm lint
+pnpm format:check
 ```
 
 `pnpm test` runs Vitest and includes `test/build-output.test.ts`, which reads the build output, so build first. `test/versioned-build.test.ts` builds a copy of the site from a simulated Glaux with two releases and `main`, and serves it with `vite preview`; it reads the credits a build generates, so it is skipped until the site has been built once.

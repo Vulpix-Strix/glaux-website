@@ -29,8 +29,10 @@ export interface OgRenderer {
 export async function createOgRenderer(): Promise<OgRenderer> {
   const renderer = new Renderer();
   // The native renderer registers one font at a time.
-  // oxlint-disable-next-line no-await-in-loop
-  for (const [name, file] of fontFiles) await renderer.registerFont({ name, data: readFileSync(file) });
+  for (const [name, file] of fontFiles) {
+    // oxlint-disable-next-line no-await-in-loop
+    await renderer.registerFont({ name, data: readFileSync(file) });
+  }
   return {
     async render(entry) {
       const fit = await fitTitle(renderer, entry);

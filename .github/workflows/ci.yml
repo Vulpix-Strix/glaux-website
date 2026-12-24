@@ -30,6 +30,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm format:check
+
       # The npm credits are committed. This fails when a dependency moved without
       # `pnpm credits:sync`, so the Credits page never shows an outdated list.
       - name: Check the npm credits
