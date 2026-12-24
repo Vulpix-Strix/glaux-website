@@ -1,31 +1,67 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "react",
-    "import"
-  ],
-  "categories": {},
+  "plugins": ["eslint", "oxc", "unicorn", "typescript", "react", "jsx-a11y", "import", "promise", "node"],
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
+  },
   "env": {
     "builtin": true
   },
   "settings": {
     "react": {
       "version": "19.3.1"
-    },
-    "tailwindcss": {
-      "callees": [
-        "clsx",
-        "cva",
-        "cn"
-      ]
     }
   },
   "rules": {
-    "import/namespace": ["warn", { "allowComputed": true }]
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/require-await": "error",
+    "typescript/switch-exhaustiveness-check": ["error", { "considerDefaultExhaustiveForUnions": true }],
+    "import/no-duplicates": "error",
+    // Modules that Vite or Vitest load on use are typed with `typeof import()`.
+    "typescript/consistent-type-imports": ["error", { "disallowTypeAnnotations": false }],
+    // Messages are read by key, such as `m[`landing_nav_${id}`]`.
+    "import/namespace": ["error", { "allowComputed": true }],
+    // TanStack Router names the splat parameter `_splat`.
+    "no-underscore-dangle": ["error", { "allow": ["_splat"] }],
+    // The JSX runtime is automatic.
+    "react/react-in-jsx-scope": "off",
+    // TypeScript already checks what a function returns.
+    "typescript/consistent-return": "off",
+    // Parsed JSON, YAML and Markdown trees are narrowed with assertions.
+    "typescript/no-unsafe-type-assertion": "off",
+    // Only fresh arrays are sorted, and copying them again gains nothing.
+    "unicorn/no-array-sort": "off",
+    // Small helpers stay next to their only use.
+    "unicorn/consistent-function-scoping": "off",
+    // The alternative mutates the source objects.
+    "oxc/no-map-spread": "off"
   },
-  "ignorePatterns": [
-    "node_modules/",
-    "dist/"
-  ]
+  "overrides": [
+    {
+      "files": ["test/**"],
+      "plugins": ["vitest"],
+      "rules": {
+        "vitest/valid-expect": ["error", { "maxArgs": 2 }],
+        // Left for the review of the test suite.
+        "vitest/expect-expect": "off",
+        "vitest/no-conditional-expect": "off",
+        "vitest/require-to-throw-message": "off"
+      }
+    },
+    {
+      // Requests go to one local Worker in order, so the first failure names its URL.
+      "files": ["scripts/smoke-worker.ts", "test/versioned-build.test.ts"],
+      "rules": {
+        "no-await-in-loop": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["src/paraglide", "src/routeTree.gen.ts", "content/glaux"]
 }
