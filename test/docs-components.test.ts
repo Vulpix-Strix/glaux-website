@@ -14,9 +14,9 @@ test('GFM alerts keep their kind and take the title from the message catalog', (
 
 test('Rhai is not offered, so the toggle is hidden and Rhai samples stay folded', () => {
   expect(renderToStaticMarkup(createElement(ScriptLanguageToggle))).toBe('');
-  const folded = renderToStaticMarkup(createElement(ScriptLanguageFold, { language: 'rhai', children: 'let x = 1;' }));
+  const folded = renderToStaticMarkup(createElement(ScriptLanguageFold, { language: 'rhai' }, 'let x = 1;'));
   expect(folded).toMatch(/<details[^>]*><summary>Show Rhai · experimental sample<\/summary>let x = 1;<\/details>/);
-  expect(renderToStaticMarkup(createElement(ScriptLanguageFold, { language: 'luau', children: 'local x = 1' }))).toBe('local x = 1');
+  expect(renderToStaticMarkup(createElement(ScriptLanguageFold, { language: 'luau' }, 'local x = 1'))).toBe('local x = 1');
 });
 
 test('a figure is shown at twice its size where it fits, and one a phone shrinks can be enlarged', () => {

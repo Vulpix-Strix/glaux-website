@@ -30,7 +30,7 @@ export function git(cwd: string, ...args: string[]): string {
     }).trim();
   } catch (error) {
     const detail = String((error as { stderr?: Buffer | string }).stderr ?? error).trim();
-    throw new Error(`git ${args[0]} failed in ${cwd}: ${detail}`);
+    throw new Error(`git ${args[0]} failed in ${cwd}: ${detail}`, { cause: error });
   }
 }
 
@@ -67,6 +67,7 @@ export function fetchDocs(revision: Revision, cacheDir: string, docsOnly = true)
       throw new Error(
         `cannot fetch Glaux commit ${revision.commit} from ${revision.repository}. ` +
           `Anonymous download requires a public repository and a pushed commit; no local fallback is used.\n${(error as Error).message}`,
+        { cause: error },
       );
     }
     if (localCommit(cacheDir) !== revision.commit) {

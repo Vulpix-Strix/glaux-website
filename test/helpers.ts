@@ -73,5 +73,5 @@ export async function render(versionDir: string, id: string, lang = 'en') {
     { path: file, value: readFileSync(file, 'utf8').replace(/^---\n[^]*?\n---\n/, '') },
     { ...runtime, ...options, format: 'md' } as never,
   );
-  return renderToStaticMarkup(Content({ components: defaultMdxComponents } as never) as never);
+  return renderToStaticMarkup(Content({ components: defaultMdxComponents }));
 }

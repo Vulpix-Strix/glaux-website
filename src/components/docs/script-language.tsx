@@ -58,13 +58,13 @@ export function ScriptLanguageToggle() {
   return (
     <div className="gx-docs-script">
       <p className="gx-docs-label" id="gx-script-label">{m.docs_script_label()}</p>
-      <div className="gx-docs-seg" role="group" aria-labelledby="gx-script-label">
+      <fieldset className="gx-docs-seg min-w-0" aria-labelledby="gx-script-label">
         {options.map(({ id, label }) => (
           <button type="button" key={id} aria-pressed={language === id} onClick={() => selectLanguage(id)}>
             {label}
           </button>
         ))}
-      </div>
+      </fieldset>
       <p className="gx-docs-hint">{m.docs_script_hint()}</p>
     </div>
   );
@@ -74,7 +74,7 @@ export function ScriptLanguageToggle() {
  * Wraps a code block. A Luau or Rhai sample that is not the reader's language is
  * folded into a closed <details>, so it stays reachable and searchable.
  */
-export function ScriptLanguageFold({ language, children }: { language: ScriptLanguage; children: ReactNode }) {
+export function ScriptLanguageFold({ language, children }: { language: ScriptLanguage; children?: ReactNode }) {
   const [preferred] = useScriptLanguage();
   if (preferred === language) return <>{children}</>;
   const name = language === 'rhai' ? 'Rhai · experimental' : 'Luau';

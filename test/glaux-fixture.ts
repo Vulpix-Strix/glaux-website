@@ -32,10 +32,10 @@ export const release = (tag: string, publishedAt: string | null, extra: Partial<
 /** Answers the GitHub releases API with `releases`, one page of 100 at a time, and records the URLs asked for. */
 export function github(releases: Release[], status = 200) {
   const urls: string[] = [];
-  const fetchImpl = (async (url: string) => {
+  const fetchImpl = ((url: string) => {
     urls.push(url);
     const page = Number(new URL(url).searchParams.get('page'));
-    return new Response(JSON.stringify(releases.slice((page - 1) * 100, page * 100)), { status });
+    return Promise.resolve(new Response(JSON.stringify(releases.slice((page - 1) * 100, page * 100)), { status }));
   }) as typeof fetch;
   return { fetchImpl, urls };
 }

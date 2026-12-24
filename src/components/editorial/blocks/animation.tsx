@@ -50,10 +50,11 @@ export function AnimatedClip({
         ))}
       </video>
       <figcaption className="my-3 font-semibold">{title}</figcaption>
-      <Button onClick={toggle} aria-pressed={playing}>
+      <Button onClick={() => void toggle()} aria-pressed={playing}>
         {playing ? m.editorial_pause() : m.editorial_play()}
       </Button>
       {failed && (
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an error, not a result
         <p role="status" className="mt-3">
           {m.editorial_media_error()}
         </p>

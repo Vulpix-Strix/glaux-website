@@ -19,9 +19,9 @@ export function ArticleVideo({
   sources,
   poster,
   title,
-  tracks = [],
+  tracks,
   transcript,
-  chapters = [],
+  chapters,
 }: {
   sources: VideoSource[];
   poster?: string;
@@ -36,6 +36,8 @@ export function ArticleVideo({
   const id = useId();
   return (
     <figure className="not-prose my-8 overflow-hidden rounded-lg border border-gx-border bg-gx-sunken">
+      {/* The captions are the `tracks` of the article. */}
+      {/* oxlint-disable-next-line jsx-a11y/media-has-caption */}
       <video
         ref={(element) => {
           video.current = element;
@@ -54,7 +56,7 @@ export function ArticleVideo({
         {sources.map((source) => (
           <source key={source.src} {...source} />
         ))}
-        {tracks.map((track) => (
+        {tracks?.map((track) => (
           <track key={track.src} kind="captions" {...track} />
         ))}
       </video>
@@ -62,11 +64,12 @@ export function ArticleVideo({
         {title}
       </figcaption>
       {failed && (
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an error, not a result
         <p role="status" className="px-4 pb-4">
           {m.editorial_media_error()}
         </p>
       )}
-      {chapters.length > 0 && (
+      {chapters && chapters.length > 0 && (
         <nav aria-label={m.editorial_chapters()} className="flex flex-wrap gap-2 px-4 pb-4">
           {chapters.map((chapter) => (
             <Button

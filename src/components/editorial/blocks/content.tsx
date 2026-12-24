@@ -3,10 +3,10 @@ import { Banner } from 'fumadocs-ui/components/banner';
 import type { EditorialImage } from '@/lib/editorial/model';
 import { SurfaceCard } from '@/components/site/primitives';
 import { m } from '@/paraglide/messages';
-export function ArticleFigure({ caption, ...image }: EditorialImage) {
+export function ArticleFigure({ caption, alt, ...image }: EditorialImage) {
   return (
     <figure className="my-8">
-      <img {...image} loading="lazy" className="h-auto w-full rounded-gx border border-gx-border" />
+      <img {...image} alt={alt} loading="lazy" className="h-auto w-full rounded-gx border border-gx-border" />
       {caption && <figcaption className="mt-3 text-sm text-gx-muted">{caption}</figcaption>}
     </figure>
   );

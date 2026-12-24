@@ -1,5 +1,4 @@
-import { Container } from '@/components/site/primitives';
-import { Button } from '@/components/site/primitives';
+import { Button, Container } from '@/components/site/primitives';
 import { ArrowRight } from 'lucide-react';
 import { m } from '@/paraglide/messages';
 import { buildCommands } from '@/lib/landing/examples';

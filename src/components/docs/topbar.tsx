@@ -53,6 +53,7 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
         </nav>
         <div className="gx-docs-end">
           {SearchTrigger && <SearchTrigger hideIfDisabled className="gx-docs-iconbtn gx-docs-topsearch" />}
+          {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset is for form controls, these are links */}
           <div className="gx-docs-seg gx-docs-lang" role="group" aria-label={m.docs_site_language()}>
             <LanguageLink language="en" current="en" label="EN" />
             <LanguageLink language="es" current="en" label="ES" />

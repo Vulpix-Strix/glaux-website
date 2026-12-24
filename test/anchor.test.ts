@@ -92,7 +92,7 @@ test('the rendered headings carry the ids Glaux computes', async () => {
   expect(id('Anchors &amp; titles')).toBe('anchors-titles-2'); // the title owns `anchors-titles`
   expect(id('!!!')).toBe('section');
   const ids = [...html.matchAll(/<h\d id="([^"]+)"/g)].map((m) => m[1]);
-  expect(new Set(ids).size, `ids are unique: ${ids}`).toBe(ids.length);
+  expect(new Set(ids).size, `ids are unique: ${ids.join(', ')}`).toBe(ids.length);
   expect(ids.length).toBe(9);
 });
 
@@ -112,6 +112,7 @@ test('every heading of the manual has the id Glaux gives it, and every fragment 
   const manifest = syncDocs(glauxDocs, out);
   let headings = 0;
   for (const [id, page] of Object.entries(manifest.languages.en)) {
+    // oxlint-disable-next-line no-await-in-loop -- adds up the headings of every page
     const html = await render(out, id);
     const ids = [...html.matchAll(/<h[2-6] id="([^"]+)"/g)].map((m) => m[1]);
     for (const anchor of page.anchors) expect(ids.includes(anchor), `${id}: #${anchor} is not an id of the page`).toBeTruthy();

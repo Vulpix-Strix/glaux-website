@@ -83,7 +83,7 @@ try {
   for (const url of publicAssets.keys()) await request(url);
   // Assets used only by drafts are not, but one shared with a published article is public.
   const draftAssets = new Map();
-  for (const entry of loadContent(root, true).filter((entry) => entry.article.status === 'draft'))
+  for (const entry of loadContent(root, true).filter(({ article }) => article.status === 'draft'))
     resolveContentAssets(entry, root, draftAssets);
   for (const url of draftAssets.keys()) if (!publicAssets.has(url)) await request(url, 404);
   for (const path of [

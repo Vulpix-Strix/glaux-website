@@ -102,7 +102,10 @@ export function parseContent(file: string, root: string): ContentEntry {
     };
   }
   const presentation = data.presentation ?? 'story';
-  if (!['story', 'brief', 'showcase', 'event', 'video'].includes(String(presentation)))
+  if (
+    typeof presentation !== 'string' ||
+    !['story', 'brief', 'showcase', 'event', 'video'].includes(presentation)
+  )
     throw new Error(`${file}: invalid presentation`);
   let event: Article['event'];
   if (data.event) {
@@ -120,7 +123,8 @@ export function parseContent(file: string, root: string): ContentEntry {
       !/(Z|[+-]\d\d:\d\d)$/.test(event.end)
     )
       throw new Error(`${file}: invalid event dates or offsets`);
-    new Intl.DateTimeFormat('en', { timeZone: event.timeZone });
+    // Throws when the time zone does not exist.
+    Intl.DateTimeFormat('en', { timeZone: event.timeZone });
   }
   if (presentation === 'event' && !event)
     throw new Error(`${file}: event presentation needs event metadata`);

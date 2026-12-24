@@ -11,7 +11,7 @@ import { People } from './people';
 import { Resources } from './resources';
 
 const PAGE = '/credits';
-const sections = ['people', 'resources', 'libraries'] as const;
+const sectionIds = ['people', 'resources', 'libraries'] as const;
 
 export function CreditsPage({
   lang,
@@ -50,7 +50,7 @@ export function CreditsPage({
         </section>
         <nav className="gx-credits-anchors" aria-label={m.credits_nav_label()}>
           <Container className="gx-wrap">
-            {sections.map((id) => (
+            {sectionIds.map((id) => (
               <a key={id} href={`#${id}`} aria-current={current === id ? 'location' : undefined}>
                 {m[`credits_nav_${id}`]()}
               </a>
@@ -82,6 +82,8 @@ function CreditsRoll({
   return (
     <figure className="gx-credits-figure">
       <div className="gx-frame">
+        {/* One picture made of animated text, so it is announced as a single image. */}
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role */}
         <div className="gx-credits-roll" role="img" aria-label={label}>
           {sections.map((section) => (
             <div key={section.title} aria-hidden="true">
@@ -118,7 +120,7 @@ function useCurrentSection() {
       },
       { rootMargin: '-30% 0px -60% 0px' },
     );
-    for (const id of sections) {
+    for (const id of sectionIds) {
       const element = document.getElementById(id);
       if (element) observer.observe(element);
     }

@@ -52,6 +52,8 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   return (
+    // Escape closes the menu from any control inside the header.
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions
     <header
       className="border-b border-gx-border bg-gx-bg"
       onKeyDown={(event) => {
@@ -94,6 +96,7 @@ export function SiteHeader({
         <div className="ml-auto flex items-center gap-4 max-[1100px]:gap-2 max-[600px]:[&>a]:hidden">
           <div
             className="flex rounded-gx border border-gx-border-strong"
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset is for form controls, these are links
             role="group"
             aria-label={m.landing_language()}
           >

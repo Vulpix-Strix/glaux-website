@@ -65,6 +65,7 @@ export function PixelImage({
   return (
     <div className={`gx-image ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
       {failed ? (
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- stands in for an image that failed to load
         <div className="gx-image-pending" role="img" aria-label={`${pending}: ${alt}`}>
           <span>{pending}</span>
         </div>
@@ -100,7 +101,7 @@ export function Icon({ name }: { name: string }) {
 const tokens =
   /("[^"\n]*"|'[^'\n]*'|--[^\n]*|\b(?:local|function|end|if|then)\b|\b(?:true|false)\b|\b\d+\b|\b[A-Za-z_]\w*(?=\())/g;
 function tokenClass(token: string) {
-  if (/^--/.test(token)) return 'comment';
+  if (token.startsWith('--')) return 'comment';
   if (/^["']/.test(token)) return 'string';
   if (/^(local|function|end|if|then)$/.test(token)) return 'keyword';
   if (/^\d+$/.test(token)) return 'number';
@@ -126,6 +127,8 @@ export function CodeBlock({
       aria-label={label}
     >
       <code>
+        {/* The sample is fixed text, so its lines and tokens never move. */}
+        {/* oxlint-disable react/no-array-index-key */}
         {code.split('\n').map((line, lineNumber) => (
           <span className="gx-code-line" key={lineNumber}>
             {line.split(tokens).map((part, tokenIndex) => {
@@ -141,6 +144,7 @@ export function CodeBlock({
             {!line && '\u200b'}
           </span>
         ))}
+        {/* oxlint-enable react/no-array-index-key */}
       </code>
     </pre>
   );

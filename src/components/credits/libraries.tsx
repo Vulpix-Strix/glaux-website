@@ -1,5 +1,4 @@
-import { Container } from '@/components/site/primitives';
-import { Button } from '@/components/site/primitives';
+import { Button, Container } from '@/components/site/primitives';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import {
   familyCounts,
@@ -48,6 +47,8 @@ export function Libraries() {
     return () => {
       current = false;
     };
+    // A new attempt loads the files again.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [attempt]);
 
   const loaded = files && files !== 'failed' ? files : null;
@@ -97,7 +98,6 @@ export function Libraries() {
           className="gx-credits-tabs"
           role="tablist"
           aria-label={m.credits_libraries_source_label()}
-          onKeyDown={onTabKey}
         >
           {tabs.map((id) => (
             <button
@@ -109,6 +109,7 @@ export function Libraries() {
               aria-controls="credits-panel"
               tabIndex={tab === id ? 0 : -1}
               onClick={() => choose(id)}
+              onKeyDown={onTabKey}
             >
               {m[`credits_libraries_tabs_${id}`]()}
               {loaded && <span>{lists[id].length}</span>}
@@ -133,9 +134,8 @@ export function Libraries() {
               }}
             />
           </div>
-          <div
-            className="gx-credits-chips flex flex-wrap gap-2"
-            role="group"
+          <fieldset
+            className="gx-credits-chips flex min-w-0 flex-wrap gap-2"
             aria-label={m.credits_libraries_filter_label()}
           >
             {(['all', ...licenseFamilies] as const)
@@ -156,7 +156,7 @@ export function Libraries() {
                   </small>
                 </button>
               ))}
-          </div>
+          </fieldset>
         </div>
 
         <div role="tabpanel" id="credits-panel" aria-labelledby={`credits-tab-${tab}`}>
@@ -164,6 +164,7 @@ export function Libraries() {
             {loaded && m.credits_libraries_summary({ shown: visible.length, total: rows.length })}
           </p>
           {!files && (
+            // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a loading message, not a result
             <p className="gx-credits-status px-4 py-8 text-center" role="status">
               {m.credits_libraries_loading()}
             </p>

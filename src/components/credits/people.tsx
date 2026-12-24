@@ -63,7 +63,7 @@ export function People({ sections }: { sections: EditorialFile['sections'] }) {
 function Initial({ name }: { name: string }) {
   return (
     <span className="gx-credits-initial" aria-hidden="true">
-      {[...name][0]}
+      {Array.from(name)[0]}
     </span>
   );
 }

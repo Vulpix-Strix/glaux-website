@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Definition, Heading, Nodes, Root } from 'mdast';
+import type { Definition, Heading, Nodes } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
@@ -54,7 +54,7 @@ function markdownFiles(dir: string, base = dir): string[] {
 const parser = unified().use(remarkParse).use(remarkGfm);
 
 function parsePage(id: string, source: string, label: string): ParsedPage {
-  const tree = parser.parse(source) as Root;
+  const tree = parser.parse(source);
   const title = tree.children.find((n): n is Heading => n.type === 'heading' && n.depth === 1);
   if (!title?.position) throw new Error(`${label}: the page has no level 1 heading`);
   const summary = tree.children.find((n) => n.type === 'paragraph' && !isFigure(n));
@@ -86,7 +86,7 @@ function parsePage(id: string, source: string, label: string): ParsedPage {
 
   // The title becomes frontmatter; the rest of the text is kept byte for byte.
   const { start, end } = title.position;
-  const body = source.slice(0, start.offset!) + source.slice(end.offset!).replace(/^\r?\n/, '');
+  const body = source.slice(0, start.offset) + source.slice(end.offset).replace(/^\r?\n/, '');
   const oneLine = (text: string) => text.replace(/\s*\n\s*/g, ' ');
   return {
     page: {

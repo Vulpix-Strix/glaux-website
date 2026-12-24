@@ -3,7 +3,7 @@ import type { Manifest } from './manifest.ts';
 
 const INTERNAL_SCHEME = 'glaux';
 /** Schemes a Glaux viewer hands to the system. Mirrors `glaux_docs::link::EXTERNAL_SCHEMES`. */
-const EXTERNAL_SCHEMES = ['http', 'https', 'mailto'];
+const EXTERNAL_SCHEMES = new Set(['http', 'https', 'mailto']);
 
 export class GlauxLinkError extends Error {
   code: string;
@@ -88,7 +88,7 @@ export function resolveLink(target: string, { manifest, lang, version, pageId }:
     const where = locate(id, fragment);
     return docUrl(where.lang, version, id) + where.suffix;
   }
-  if (EXTERNAL_SCHEMES.includes(found.toLowerCase())) return target;
+  if (EXTERNAL_SCHEMES.has(found.toLowerCase())) return target;
   throw new GlauxLinkError('unsupported-link', `links with scheme ${found}: are not supported`);
 }
 

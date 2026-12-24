@@ -48,7 +48,7 @@ function ArtCard({ entry }: { entry: ArtEntry }) {
         className="gx-credits-preview grid h-33 place-items-center border-b border-gx-border bg-[#181215] font-gx-pixel text-[54px] leading-none text-[#dff6f5]"
         aria-hidden="true"
       >
-        {look?.kind === 'font' ? 'Aa' : [...entry.name][0]}
+        {look?.kind === 'font' ? 'Aa' : Array.from(entry.name)[0]}
       </div>
       <div className="gx-credits-art-body grid justify-items-start gap-2 p-5">
         {look && <span className={`gx-tag ${look.tag}`}>{m[`credits_resources_kinds_${look.kind}`]()}</span>}

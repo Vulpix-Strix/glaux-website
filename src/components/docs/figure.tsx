@@ -20,7 +20,6 @@ export function Figure({ src, alt, width, height, title }: FigureProps) {
   const scale = Number(width) * 2 <= COLUMN ? 2 : 1;
   const image = {
     src,
-    alt,
     width: Number(width) * scale,
     height: Number(height) * scale,
     className: 'gx-docs-pixels',
@@ -28,9 +27,9 @@ export function Figure({ src, alt, width, height, title }: FigureProps) {
   return (
     <figure className="gx-docs-figure">
       {image.width > PHONE_COLUMN ? (
-        <ImageZoom {...image} zoomInProps={{ className: image.className }} caption={title} />
+        <ImageZoom {...image} alt={alt} zoomInProps={{ className: image.className }} caption={title} />
       ) : (
-        <img {...image} />
+        <img {...image} alt={alt} />
       )}
       {title && <figcaption>{title}</figcaption>}
     </figure>

@@ -66,7 +66,8 @@ export function EditorialListing({
                 {section === 'news' ? m.editorial_news_lead() : m.editorial_blog_lead()}
               </p>
             </div>
-            <form className="w-full max-w-sm" role="search">
+            <search className="w-full max-w-sm">
+            <form>
               <label className="mb-2 block text-sm font-semibold" htmlFor="article-search">
                 {m.editorial_search()}
               </label>
@@ -84,6 +85,7 @@ export function EditorialListing({
                 </button>
               </div>
             </form>
+            </search>
           </div>
           {topics.length > 0 && (
             <nav aria-label={m.editorial_categories()} className="mb-10 flex flex-wrap gap-2">
@@ -131,9 +133,7 @@ export function EditorialListing({
               <p className="mt-3 text-gx-muted">{m.editorial_empty_text()}</p>
             </SurfaceCard>
           ) : !result.total ? (
-            <p role="status" className="py-12 text-gx-muted">
-              {m.editorial_no_results()}
-            </p>
+            <output className="block py-12 text-gx-muted">{m.editorial_no_results()}</output>
           ) : (
             <div
               className={section === 'blog' ? 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]' : ''}

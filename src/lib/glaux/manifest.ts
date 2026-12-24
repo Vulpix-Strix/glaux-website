@@ -40,6 +40,7 @@ export function readManifest(file: string): Manifest {
   } catch (error) {
     throw new Error(
       `cannot read the Glaux docs manifest at ${file}; run \`pnpm docs:sync\` first (${String(error)})`,
+      { cause: error },
     );
   }
 }

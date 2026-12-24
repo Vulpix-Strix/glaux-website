@@ -22,10 +22,13 @@ export function LicenseTexts({
     return () => {
       current = false;
     };
+    // A new attempt loads the texts again.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [source, attempt]);
 
   if (texts === 'failed') {
     return (
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an error, not a result
       <p className="gx-credits-status px-4 py-8 text-center" role="status">
         {m.credits_libraries_texts_failed()}{' '}
         <button
@@ -43,6 +46,7 @@ export function LicenseTexts({
   }
   if (!texts)
     return (
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a loading message, not a result
       <p className="gx-credits-status px-4 py-8 text-center" role="status">
         {m.credits_libraries_texts_loading()}
       </p>
@@ -52,6 +56,8 @@ export function LicenseTexts({
       {ids.map((id) => (
         <figure key={id}>
           <figcaption>{texts[id].title}</figcaption>
+          {/* The text scrolls, so the keyboard has to reach it. */}
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
           <pre tabIndex={0} aria-label={texts[id].title}>
             {texts[id].content}
           </pre>

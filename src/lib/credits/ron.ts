@@ -21,8 +21,8 @@ export type EditorialItem = { type: 'person'; role: string; name: string } | { t
 class Reader {
   at = 0;
   text: string;
-  constructor(text: string) {
-    this.text = text;
+  constructor(source: string) {
+    this.text = source;
   }
 
   fail(message: string): never {
@@ -133,8 +133,8 @@ class Reader {
   }
 }
 
-export function parseRon(text: string): Ron {
-  const reader = new Reader(text);
+export function parseRon(source: string): Ron {
+  const reader = new Reader(source);
   const value = reader.value();
   if (reader.peek() !== undefined) reader.fail('unexpected text after the value');
   return value;

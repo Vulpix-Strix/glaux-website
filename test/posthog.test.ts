@@ -1,6 +1,7 @@
+import type { PostHog } from 'posthog-js';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-const posthog = vi.hoisted(() => ({ init: vi.fn(), capture: vi.fn() }));
+const posthog = vi.hoisted(() => ({ init: vi.fn<PostHog['init']>(), capture: vi.fn<PostHog['capture']>() }));
 vi.mock('posthog-js', () => ({ default: posthog }));
 
 const env = { VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: 'test-token', VITE_PUBLIC_POSTHOG_HOST: 'https://ph.test' };

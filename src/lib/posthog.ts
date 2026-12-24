@@ -1,3 +1,5 @@
+// The default export is the documented entry point.
+// oxlint-disable-next-line import/no-named-as-default
 import posthog from 'posthog-js';
 
 type Language = 'en' | 'es';

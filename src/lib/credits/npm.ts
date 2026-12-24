@@ -92,6 +92,18 @@ function cleanRepository(url: string | undefined): string | undefined {
 }
 
 /** Joins the SBOM (what is installed, dev or runtime, direct or not) with where each package lives. */
+/** The parts of a CycloneDX component this reads. */
+interface SbomComponent {
+  'bom-ref': string;
+  group?: string;
+  name: string;
+  version: string;
+  scope?: string;
+  authors?: { name?: string }[];
+  licenses?: { expression?: string; license?: { id?: string; name?: string } }[];
+  externalReferences?: { type: string; url: string }[];
+}
+
 export function readComponents(sbomJson: string, licensesJson: string): Component[] {
   const sbom = JSON.parse(sbomJson);
   const root = sbom.metadata.component['bom-ref'];
@@ -105,14 +117,14 @@ export function readComponents(sbomJson: string, licensesJson: string): Componen
     }
   }
 
-  return sbom.components.map((c: Record<string, any>): Component => {
+  return sbom.components.map((c: SbomComponent): Component => {
     const name = c.group ? `${c.group}/${c.name}` : c.name;
     const dir = dirs.get(`${name}@${c.version}`);
     if (!dir) throw new Error(`${name}@${c.version} is in the SBOM but pnpm does not know where it is installed`);
     const declared = c.licenses?.[0];
     const license = declared?.expression ?? declared?.license?.id ?? declared?.license?.name;
     if (!license) throw new Error(`${name}@${c.version} declares no license`);
-    const reference = (type: string) => c.externalReferences?.find((r: { type: string }) => r.type === type)?.url as string | undefined;
+    const reference = (type: string) => c.externalReferences?.find((r) => r.type === type)?.url;
     return {
       name,
       version: c.version,
@@ -130,8 +142,7 @@ export function readLockfile(text: string): Lockfile {
   // pnpm 12 writes pnpm's own environment lockfile first and the project's after a `---`.
   const lock = parseAllDocuments(text)
     .map((document) => document.toJS())
-    .filter((data) => data?.importers)
-    .at(-1);
+    .findLast((data) => data?.importers);
   if (!lock) throw new Error('pnpm-lock.yaml has no importers');
   return { packages: lock.packages ?? {}, snapshots: lock.snapshots ?? {} };
 }

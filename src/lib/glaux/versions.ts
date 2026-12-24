@@ -45,12 +45,15 @@ export async function listReleases(repository: string, token?: string, fetchImpl
   const releases: Release[] = [];
   for (let page = 1; ; page++) {
     const url = `https://api.github.com/repos/${githubSlug(repository)}/releases?per_page=${PAGE_SIZE}&page=${page}`;
+    // Each page says whether there is another one.
+    // oxlint-disable-next-line no-await-in-loop
     const response = await fetchImpl(url, { headers });
     if (!response.ok) {
       const limited = !token && (response.status === 403 || response.status === 429);
       const hint = limited ? '; the anonymous rate limit may be exhausted, set GITHUB_TOKEN to raise it' : '';
       throw new Error(`cannot list the releases of ${repository}: GitHub answered ${response.status} for ${url}${hint}`);
     }
+    // oxlint-disable-next-line no-await-in-loop
     const batch: unknown = await response.json();
     if (!Array.isArray(batch)) throw new Error(`cannot list the releases of ${repository}: ${url} did not return a list`);
     releases.push(...(batch as Release[]));
@@ -157,7 +160,7 @@ export function readCatalog(contentDir: string): Catalog {
   try {
     return JSON.parse(readFileSync(file, 'utf8')) as Catalog;
   } catch (error) {
-    throw new Error(`cannot read the Glaux documentation catalog at ${file}; run \`pnpm docs:sync\` first (${String(error)})`);
+    throw new Error(`cannot read the Glaux documentation catalog at ${file}; run \`pnpm docs:sync\` first (${String(error)})`, { cause: error });
   }
 }
 

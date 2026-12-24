@@ -150,7 +150,7 @@ test('each version has its own navigation, links and images', { skip: !ready }, 
 });
 
 test('search returns only the version it is asked for, and the recommended one by default', { skip: !ready }, async () => {
-  const search = async (query: string) => (await (await worker.request(`/api/search?query=${query}&locale=en`)).json()) as { url: string }[];
+  const search = async (query: string): Promise<{ url: string }[]> => (await worker.request(`/api/search?query=${query}&locale=en`)).json();
   const hits = async (word: string, version: string) => search(`${word}&tag=${version}`);
   expect((await hits('alphaword', 'v0.1.0')).length).toBeGreaterThan(0);
   expect(await hits('alphaword', 'v0.2.0')).toStrictEqual([]);

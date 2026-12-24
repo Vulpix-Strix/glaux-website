@@ -82,7 +82,7 @@ export function ShareArticle({
   }
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <Button onClick={copyLink}>{m.editorial_copy()}</Button>
+      <Button onClick={() => void copyLink()}>{m.editorial_copy()}</Button>
       <a
         className="inline-flex min-h-11 items-center text-sm text-gx-accent underline"
         href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(url)}`}
@@ -90,9 +90,9 @@ export function ShareArticle({
       >
         {m.editorial_email()}
       </a>
-      <span role="status" className="text-sm text-gx-muted">
+      <output className="text-sm text-gx-muted">
         {state === 'copied' ? m.editorial_copied() : ''}
-      </span>
+      </output>
       {state === 'failed' && (
         <label className="w-full text-sm">
           {m.editorial_copy_failed()}

@@ -135,6 +135,7 @@ test('every template renders a 1200x630 PNG for short and long titles, with and 
     for (const title of ['Meet Glaux', long[lang]])
       for (const withCover of [false, true])
         for (const entry of variants(lang, title, withCover)) {
+          // oxlint-disable-next-line no-await-in-loop -- every card shares one native renderer
           const { png, fit } = await renderer.render(entry);
           expect(pngSize(png), `${entry.kind} ${lang}`).toStrictEqual({ width: ogWidth, height: ogHeight });
           expect(fit.truncated, `${entry.kind} ${lang} "${title.slice(0, 20)}"`).toBe(false);

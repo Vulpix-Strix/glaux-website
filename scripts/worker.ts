@@ -9,7 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 export interface LocalWorker {
   origin: string;
   /** Fetches `path` without following redirects and asserts its status. */
-  request(path: string, status?: number, init?: RequestInit): Promise<Response>;
+  request: (path: string, status?: number, init?: RequestInit) => Promise<Response>;
   /** What the server printed, to explain a failure. */
   output(): string;
   stop(): Promise<void>;
@@ -46,6 +46,8 @@ export async function startWorker(root: string): Promise<LocalWorker> {
   };
 
   const deadline = Date.now() + 45000;
+  // Retry one request at a time until the server answers.
+  /* oxlint-disable no-await-in-loop */
   while (true) {
     if (worker.exitCode !== null) throw new Error(`Worker exited: ${output}`);
     try {
@@ -59,6 +61,7 @@ export async function startWorker(root: string): Promise<LocalWorker> {
       await delay(250);
     }
   }
+  /* oxlint-enable no-await-in-loop */
 
   async function request(pathname: string, status = 200, init?: RequestInit) {
     const response = await fetch(`${origin}${pathname}`, {

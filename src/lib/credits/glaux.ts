@@ -11,7 +11,7 @@ export const GLAUX_FILES = {
   extra: 'apps/glaux/licenses/extra.json',
 } as const;
 
-const TEXT_KINDS = ['license', 'template', 'notice'];
+const TEXT_KINDS = new Set(['license', 'template', 'notice']);
 
 export interface LicenseText {
   kind: string;
@@ -52,7 +52,7 @@ export function parseInventory(json: string, where: string): Inventory {
   const texts = data.texts.map((raw, index): LicenseText => {
     const text = object(raw, `${where}: texts[${index}]`);
     const kind = string(text.kind, `${where}: texts[${index}].kind`);
-    if (!TEXT_KINDS.includes(kind)) throw new Error(`${where}: texts[${index}] has unknown kind \`${kind}\``);
+    if (!TEXT_KINDS.has(kind)) throw new Error(`${where}: texts[${index}] has unknown kind \`${kind}\``);
     return {
       kind,
       title: string(text.title, `${where}: texts[${index}].title`),
@@ -140,7 +140,7 @@ export function fetchCredits(revision: Revision, cacheDir: string): string {
     git(cacheDir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
   } catch (error) {
     rmSync(cacheDir, { recursive: true, force: true });
-    throw new Error(`cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${(error as Error).message}`);
+    throw new Error(`cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${(error as Error).message}`, { cause: error });
   }
   for (const file of files) {
     if (!existsSync(path.join(cacheDir, file))) throw new Error(`Glaux commit ${revision.commit} has no ${file}`);
