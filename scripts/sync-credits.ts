@@ -7,7 +7,7 @@ import path from 'node:path';
 
 import { OUT_DIR, generateNpm } from '../src/lib/credits/generate.ts';
 
-const root = path.resolve(process.env.CREDITS_ROOT ?? path.join(import.meta.dirname, '..'));
+const root = path.resolve(import.meta.dirname, '..');
 const check = process.argv.includes('--check');
 
 try {

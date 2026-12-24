@@ -3,5 +3,5 @@ allowBuilds:
   esbuild: false
   # Pulled in by posthog-js. Its install script only prints a funding notice.
   core-js: false
-  # Wrangler requires the platform workerd binary for local Worker execution.
+  # The Cloudflare Vite plugin runs the Worker locally with the workerd binary of the platform.
   workerd: true

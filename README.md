@@ -105,6 +105,8 @@ pnpm format:check
 
 `pnpm test` runs every test. Those in `test/build/` need the output of `pnpm build` and fail without it. They serve the built site in the Workers runtime, and also build and serve a copy of it from a simulated Glaux with two releases and `main`. Run only those with `pnpm test:build`.
 
+None of these commands publish anything. To review the production build in a browser, run `pnpm preview` after `pnpm build`. Publishing is left to Workers Builds.
+
 Documentation-related changes should preserve compatibility with Glaux's own documentation renderer.
 
 Please avoid modifying generated documentation files directly.

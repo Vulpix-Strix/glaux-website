@@ -20,7 +20,6 @@
     "predev": "pnpm glaux:sync --reuse",
     "prebuild": "pnpm glaux:sync --reuse",
     "test": "vitest run",
-    "deploy": "pnpm build && cf deploy --prebuilt",
     "test:build": "vitest run test/build"
   },
   "dependencies": {
