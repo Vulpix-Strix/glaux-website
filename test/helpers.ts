@@ -1,12 +1,21 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { evaluate } from '@mdx-js/mdx';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import * as runtime from 'react/jsx-runtime';
 import { renderToStaticMarkup } from 'react-dom/server';
+import * as runtime from 'react/jsx-runtime';
+
 import { glauxMdxOptions } from '@/lib/glaux/mdx-options';
 import { CATALOG_FILE, defaultVersion, readCatalog } from '@/lib/glaux/versions';
 
@@ -19,7 +28,8 @@ export const fixtures = path.join(root, 'test/fixtures/docs');
 function publishedVersion() {
   const contentDir = path.join(root, 'content/glaux');
   if (!existsSync(path.join(contentDir, CATALOG_FILE))) {
-    if (process.env.CI) throw new Error(`${contentDir}/${CATALOG_FILE} is missing; run pnpm build before the tests`);
+    if (process.env.CI)
+      throw new Error(`${contentDir}/${CATALOG_FILE} is missing; run pnpm build before the tests`);
     return undefined;
   }
   return defaultVersion(readCatalog(contentDir));
@@ -27,7 +37,9 @@ function publishedVersion() {
 const published = publishedVersion();
 const missing = path.join(root, '.cache/not-synced');
 /** `docs/` of the Glaux commit of the default version. */
-export const glauxDocs = published ? path.join(root, '.cache/glaux-source', published.commit, 'docs') : missing;
+export const glauxDocs = published
+  ? path.join(root, '.cache/glaux-source', published.commit, 'docs')
+  : missing;
 /** The synced output of the default version, `content/glaux/<version>`. */
 export const publishedDocs = published ? path.join(root, 'content/glaux', published.id) : missing;
 /** The Glaux credit files `pnpm credits:glaux` checked out for the default version. */
@@ -54,7 +66,10 @@ export function walk(dir: string): string[] {
 export const digest = (dir: string) =>
   walk(dir)
     .sort()
-    .map((f) => `${path.relative(dir, f)} ${createHash('sha256').update(readFileSync(f)).digest('hex')}`)
+    .map(
+      (f) =>
+        `${path.relative(dir, f)} ${createHash('sha256').update(readFileSync(f)).digest('hex')}`,
+    )
     .join('\n');
 
 /**

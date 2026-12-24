@@ -1,9 +1,11 @@
-import { Container } from '@/components/site/primitives';
 import { ArrowRight } from 'lucide-react';
-import { m } from '@/paraglide/messages';
+
+import { Container } from '@/components/site/primitives';
 import { repositoryUrl } from '@/lib/landing/navigation';
-import { PixelImage, SectionHeading } from './primitives';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+
+import { PixelImage, SectionHeading } from './primitives';
 
 // Existing cartridges in Glaux's examples/ directory, with their original assets.
 const examples = [
@@ -43,7 +45,11 @@ export function CartridgeGallery() {
   return (
     <section className="gx-section" id="games">
       <Container className="gx-wrap">
-        <SectionHeading eyebrow={m.landing_games_eyebrow()} title={m.landing_games_title()} lead={m.landing_games_lead()} />
+        <SectionHeading
+          eyebrow={m.landing_games_eyebrow()}
+          title={m.landing_games_title()}
+          lead={m.landing_games_lead()}
+        />
         <div className="gx-games">
           <article className="gx-game-feature">
             <div className="gx-stage">

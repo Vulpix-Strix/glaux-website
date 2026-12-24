@@ -1,5 +1,6 @@
 import type { Root } from 'mdast';
 import { visit } from 'unist-util-visit';
+
 import type { ContentAsset } from './content.ts';
 
 // Minimal shapes of the MDX JSX nodes; mdast-util-mdx-jsx is not a direct dependency.
@@ -23,7 +24,12 @@ const number = (name: string, value: number): MdxJsxAttribute => ({
       estree: {
         type: 'Program',
         sourceType: 'module',
-        body: [{ type: 'ExpressionStatement', expression: { type: 'Literal', value, raw: String(value) } }],
+        body: [
+          {
+            type: 'ExpressionStatement',
+            expression: { type: 'Literal', value, raw: String(value) },
+          },
+        ],
       },
     },
   },

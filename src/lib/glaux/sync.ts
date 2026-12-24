@@ -1,10 +1,20 @@
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
+
 import type { Definition, Heading, Nodes } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
+
 import { assignAnchors, inlineText } from './anchor.ts';
 import { DEVELOPMENT } from './catalog.ts';
 import { GlauxLinkError, resolveLink } from './links.ts';
@@ -38,7 +48,8 @@ interface ParsedPage {
 }
 
 /** Whether Glaux draws `node` as a figure: a paragraph with only an image in it. */
-const isFigure = (node: Nodes) => node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image';
+const isFigure = (node: Nodes) =>
+  node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image';
 
 function markdownFiles(dir: string, base = dir): string[] {
   return readdirSync(dir, { withFileTypes: true })
@@ -77,7 +88,8 @@ function parsePage(id: string, source: string, label: string): ParsedPage {
   visit(tree, (node) => {
     const line = node.position?.start.line ?? 0;
     if (node.type === 'link') links.push({ target: node.url, line });
-    if (node.type === 'image' && !/^https?:/.test(node.url)) images.push({ target: node.url, line });
+    if (node.type === 'image' && !/^https?:/.test(node.url))
+      images.push({ target: node.url, line });
     if (node.type === 'linkReference') {
       const target = definitions.get(node.identifier);
       if (target !== undefined) links.push({ target, line });
@@ -118,7 +130,9 @@ class Problems {
   }
   throwIfAny() {
     if (this.list.length > 0) {
-      throw new Error(`the Glaux documentation has ${this.list.length} problem(s):\n${this.list.map((p) => `  ${p}`).join('\n')}`);
+      throw new Error(
+        `the Glaux documentation has ${this.list.length} problem(s):\n${this.list.map((p) => `  ${p}`).join('\n')}`,
+      );
     }
   }
 }
@@ -155,14 +169,26 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
 
   const languages = readdirSync(sourceDir, { withFileTypes: true })
     // `docs/api/` holds RON files and looks like a language tag, so require Markdown inside.
-    .filter((e) => e.isDirectory() && LANGUAGE_DIR.test(e.name) && markdownFiles(path.join(sourceDir, e.name)).length > 0)
+    .filter(
+      (e) =>
+        e.isDirectory() &&
+        LANGUAGE_DIR.test(e.name) &&
+        markdownFiles(path.join(sourceDir, e.name)).length > 0,
+    )
     .map((e) => e.name)
     .sort();
   if (!languages.includes(FALLBACK_LANGUAGE)) {
-    throw new Error(`${sourceDir} has no ${FALLBACK_LANGUAGE}/ pages, and ${FALLBACK_LANGUAGE} is the fallback for every language`);
+    throw new Error(
+      `${sourceDir} has no ${FALLBACK_LANGUAGE}/ pages, and ${FALLBACK_LANGUAGE} is the fallback for every language`,
+    );
   }
 
-  const manifest: Manifest = { ...(options.source ? { source: options.source } : {}), languages: {}, order: {}, missing: {} };
+  const manifest: Manifest = {
+    ...(options.source ? { source: options.source } : {}),
+    languages: {},
+    order: {},
+    missing: {},
+  };
   const parsed: Record<string, Record<string, ParsedPage>> = {};
   for (const lang of languages) {
     const langSource = path.join(sourceDir, lang);
@@ -170,7 +196,11 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
     manifest.languages[lang] = {};
     for (const file of markdownFiles(langSource)) {
       const id = file.split(path.sep).join('/').replace(/\.md$/, '');
-      const result = parsePage(id, readFileSync(path.join(langSource, file), 'utf8'), `${lang}/${id}`);
+      const result = parsePage(
+        id,
+        readFileSync(path.join(langSource, file), 'utf8'),
+        `${lang}/${id}`,
+      );
       parsed[lang][id] = result;
       manifest.languages[lang][id] = result.page;
     }
@@ -179,19 +209,26 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
   const problems = new Problems();
   const english = manifest.languages[FALLBACK_LANGUAGE];
   for (const id of publishedIds(sourceDir)) {
-    if (!english[id]) problems.add('ids.lock', `${id} was published but has no ${FALLBACK_LANGUAGE} page`);
+    if (!english[id])
+      problems.add('ids.lock', `${id} was published but has no ${FALLBACK_LANGUAGE} page`);
   }
   for (const lang of languages) {
     if (lang !== FALLBACK_LANGUAGE) {
       for (const id of Object.keys(manifest.languages[lang])) {
-        if (!english[id]) problems.add(`${lang}/${id}.md`, `there is no ${FALLBACK_LANGUAGE} page with this id`);
+        if (!english[id])
+          problems.add(`${lang}/${id}.md`, `there is no ${FALLBACK_LANGUAGE} page with this id`);
       }
       manifest.missing[lang] = Object.keys(english).filter((id) => !manifest.languages[lang][id]);
     }
     for (const [id, { links, definitions, images }] of Object.entries(parsed[lang])) {
       for (const { target, line } of [...links, ...definitions]) {
         try {
-          resolveLink(target, { manifest, lang, version: options.source?.version ?? DEVELOPMENT, pageId: id });
+          resolveLink(target, {
+            manifest,
+            lang,
+            version: options.source?.version ?? DEVELOPMENT,
+            pageId: id,
+          });
         } catch (error) {
           if (!(error instanceof GlauxLinkError)) throw error;
           problems.add(`${lang}/${id}.md:${line}`, `${error.message} (${error.code})`);
@@ -199,8 +236,14 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
       }
       for (const { target, line } of images) {
         const file = path.posix.join(lang, path.posix.dirname(id), decodeURI(target));
-        if (!file.startsWith('assets/') || !statSync(path.join(sourceDir, file), { throwIfNoEntry: false })?.isFile()) {
-          problems.add(`${lang}/${id}.md:${line}`, `no image at ${target} in assets/ (missing-image)`);
+        if (
+          !file.startsWith('assets/') ||
+          !statSync(path.join(sourceDir, file), { throwIfNoEntry: false })?.isFile()
+        ) {
+          problems.add(
+            `${lang}/${id}.md:${line}`,
+            `no image at ${target} in assets/ (missing-image)`,
+          );
         }
       }
     }
@@ -209,12 +252,17 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
 
   const linksByLang: Record<string, Record<string, string[]>> = {};
   for (const lang of languages) {
-    linksByLang[lang] = Object.fromEntries(Object.entries(parsed[lang]).map(([id, p]) => [id, p.links.map((l) => l.target)]));
+    linksByLang[lang] = Object.fromEntries(
+      Object.entries(parsed[lang]).map(([id, p]) => [id, p.links.map((l) => l.target)]),
+    );
   }
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  writeFileSync(path.join(outDir, MARKER), 'Generated by scripts/sync-glaux-docs.ts. Do not edit.\n');
+  writeFileSync(
+    path.join(outDir, MARKER),
+    'Generated by scripts/sync-glaux-docs.ts. Do not edit.\n',
+  );
 
   for (const lang of languages) {
     for (const [id, { page, body }] of Object.entries(parsed[lang])) {
@@ -228,7 +276,10 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
     manifest.order[lang] = orderPages(chain, linksByLang);
     const own = manifest.order[lang].filter((id) => manifest.languages[lang][id]);
     for (const [folder, pages] of folderOrders(own)) {
-      writeFileSync(path.join(outDir, lang, folder, 'meta.json'), JSON.stringify({ pages }, null, 2) + '\n');
+      writeFileSync(
+        path.join(outDir, lang, folder, 'meta.json'),
+        JSON.stringify({ pages }, null, 2) + '\n',
+      );
     }
   }
   // Images are relative paths into the docs tree (`../../assets/x.png`), so `assets/` keeps its place.

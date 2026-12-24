@@ -1,16 +1,22 @@
-import { Button, Container } from '@/components/site/primitives';
 import { ArrowRight } from 'lucide-react';
-import { m } from '@/paraglide/messages';
+
+import { Button, Container } from '@/components/site/primitives';
 import { buildCommands } from '@/lib/landing/examples';
 import { repositoryUrl } from '@/lib/landing/navigation';
-import { CodeBlock, SectionHeading } from './primitives';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+
+import { CodeBlock, SectionHeading } from './primitives';
 
 export function DownloadOptions() {
   return (
     <section className="gx-section gx-sunken gx-dither" id="download">
       <Container className="gx-wrap">
-        <SectionHeading eyebrow={m.landing_get_eyebrow()} title={m.landing_get_title()} lead={m.landing_get_lead()} />
+        <SectionHeading
+          eyebrow={m.landing_get_eyebrow()}
+          title={m.landing_get_title()}
+          lead={m.landing_get_lead()}
+        />
         <div className="gx-downloads">
           {['Linux', 'macOS', 'Windows'].map((os) => (
             <article key={os}>
@@ -28,7 +34,11 @@ export function DownloadOptions() {
             <h3>{m.landing_get_source()}</h3>
             <p>{m.landing_get_source_text()}</p>
             <CodeBlock code={buildCommands} label={m.landing_get_source()} terminal />
-            <a className="gx-text-link" href={repositoryUrl} onClick={() => track('github_clicked', { source: 'download_source' })}>
+            <a
+              className="gx-text-link"
+              href={repositoryUrl}
+              onClick={() => track('github_clicked', { source: 'download_source' })}
+            >
               {m.landing_get_prerequisites()} <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>

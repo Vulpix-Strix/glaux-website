@@ -4,7 +4,8 @@ import type { ComponentProps } from 'react';
 export function Wordmark(props: ComponentProps<'span'>) {
   return (
     <span {...props} className={props.className ? `gx-wordmark ${props.className}` : 'gx-wordmark'}>
-      glaux<span className="gx-wordmark-cursor" aria-hidden="true" />
+      glaux
+      <span className="gx-wordmark-cursor" aria-hidden="true" />
     </span>
   );
 }

@@ -15,7 +15,7 @@ html > body[data-scroll-locked] {
 }
 
 a[target='_blank']:not(:empty):not(:has(*))::after {
-  content: "↗";
+  content: '↗';
   display: inline-block;
   margin-inline-start: 0.125rem;
 }

@@ -1,12 +1,18 @@
 import path from 'node:path';
+
 import type { Plugin } from 'vite';
+
 import { ogImagePath } from './model.ts';
 
 // `entries.ts` reads the compiled Paraglide messages, which the Paraglide plugin writes after
 // Vite has loaded its config. Loading these modules on first use keeps a clean checkout building.
 const load = async () => {
-  const entries: typeof import('./entries.ts') = await import(new URL('./entries.ts', import.meta.url).href);
-  const render: typeof import('./render.ts') = await import(new URL('./render.ts', import.meta.url).href);
+  const entries: typeof import('./entries.ts') = await import(
+    new URL('./entries.ts', import.meta.url).href
+  );
+  const render: typeof import('./render.ts') = await import(
+    new URL('./render.ts', import.meta.url).href
+  );
   return { ...entries, ...render };
 };
 
@@ -41,9 +47,15 @@ export function ogImages(): Plugin {
           this.warn(
             `OG card ${entry.lang}${entry.page || '/'}: the title (${entry.title.length} characters) does not fit at ${fit.titleSize}px and is cut with an ellipsis.`,
           );
-        this.emitFile({ type: 'asset', fileName: ogImagePath(entry.lang, entry.page).slice(1), source: png });
+        this.emitFile({
+          type: 'asset',
+          fileName: ogImagePath(entry.lang, entry.page).slice(1),
+          source: png,
+        });
       }
-      this.info(`Drew ${entries.length} OG cards in ${Math.round(performance.now() - started)} ms.`);
+      this.info(
+        `Drew ${entries.length} OG cards in ${Math.round(performance.now() - started)} ms.`,
+      );
     },
     configureServer(server) {
       // The handler catches its own errors, so nobody has to await it.

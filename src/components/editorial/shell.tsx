@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { SiteThemeSwitch } from '@/components/site/theme-switch';
-import type { Locale } from '@/paraglide/runtime';
-import { m } from '@/paraglide/messages';
+
 import { SiteFooter, SiteHeader } from '@/components/landing/navigation';
+import { SiteThemeSwitch } from '@/components/site/theme-switch';
 import { useSurfaceTheme } from '@/components/site/use-surface-theme';
+import { m } from '@/paraglide/messages';
+import type { Locale } from '@/paraglide/runtime';
 export function EditorialShell({
   lang,
   page,

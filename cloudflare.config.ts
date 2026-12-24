@@ -1,4 +1,5 @@
 import { bindings, defineConfig } from 'cf/config';
+
 import * as entrypoint from './src/server.ts' with { type: 'cf-worker' };
 
 export default defineConfig({

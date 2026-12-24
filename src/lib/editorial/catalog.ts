@@ -1,5 +1,5 @@
-import { articleUrl, type Article, type EditorialSection } from './model.ts';
 import type { Locale } from '../../paraglide/runtime.js';
+import { articleUrl, type Article, type EditorialSection } from './model.ts';
 
 export function articlesFor(articles: Article[], lang: Locale, section: EditorialSection) {
   return articles

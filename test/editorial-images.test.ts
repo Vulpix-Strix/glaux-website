@@ -1,8 +1,11 @@
-import { assert, expect, test } from 'vitest';
 import path from 'node:path';
+
 import { build } from 'vite';
+import { assert, expect, test } from 'vitest';
+
 import { imageSize } from '@/lib/editorial/image-size';
 import { editorialPlugin } from '@/lib/editorial/vite';
+
 import { tempDir, writeTree, root } from './helpers.ts';
 
 function png(width: number, height: number) {
@@ -72,7 +75,13 @@ async function compiled(files: Record<string, string>) {
     configFile: false,
     plugins: [editorialPlugin(dir)],
     logLevel: 'silent',
-    build: { ssr: path.join(workspace, 'entry.ts'), write: false, emitAssets: true, target: 'esnext', minify: false },
+    build: {
+      ssr: path.join(workspace, 'entry.ts'),
+      write: false,
+      emitAssets: true,
+      target: 'esnext',
+      minify: false,
+    },
   });
   assert(!Array.isArray(result) && 'output' in result);
   return result.output;
@@ -101,10 +110,10 @@ test('Markdown images and ArticleFigure resolve local assets and get their size 
 test('assets used only by drafts are not emitted, shared ones are', async () => {
   const output = await compiled({
     'en/blog/public.mdx': article('![Shared](asset:fixture/shared.png)'),
-    'en/blog/private.mdx': article('![Shared](asset:fixture/shared.png)\n\n![Own](asset:fixture/own.png)', 'draft').replace(
-      'id: fixture',
-      'id: private',
-    ),
+    'en/blog/private.mdx': article(
+      '![Shared](asset:fixture/shared.png)\n\n![Own](asset:fixture/own.png)',
+      'draft',
+    ).replace('id: fixture', 'id: private'),
     'assets/fixture/shared.png': png(10, 10) as unknown as string,
     'assets/fixture/own.png': png(20, 20) as unknown as string,
   });

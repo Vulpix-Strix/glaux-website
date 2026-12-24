@@ -1,16 +1,32 @@
 import { assert, expect, test } from 'vitest';
+
 import { docUrl, GlauxLinkError, resolveLink } from '@/lib/glaux/links';
 import type { Manifest } from '@/lib/glaux/manifest';
 
 const manifest: Manifest = {
   languages: {
     en: {
-      'api/graphics/spr': { id: 'api/graphics/spr', title: 'spr', titleAnchor: 'spr', anchors: ['parameters'] },
-      'api/graphics/cls': { id: 'api/graphics/cls', title: 'cls', titleAnchor: 'cls', anchors: ['parameters'] },
+      'api/graphics/spr': {
+        id: 'api/graphics/spr',
+        title: 'spr',
+        titleAnchor: 'spr',
+        anchors: ['parameters'],
+      },
+      'api/graphics/cls': {
+        id: 'api/graphics/cls',
+        title: 'cls',
+        titleAnchor: 'cls',
+        anchors: ['parameters'],
+      },
       'api/index': { id: 'api/index', title: 'API', titleAnchor: 'api', anchors: ['colors'] },
     },
     es: {
-      'api/graphics/spr': { id: 'api/graphics/spr', title: 'spr', titleAnchor: 'spr', anchors: ['parametros'] },
+      'api/graphics/spr': {
+        id: 'api/graphics/spr',
+        title: 'spr',
+        titleAnchor: 'spr',
+        anchors: ['parametros'],
+      },
     },
   },
   order: {},
@@ -20,7 +36,9 @@ const ctx = { manifest, lang: 'en', version: 'v0.2.0', pageId: 'api/graphics/spr
 
 test('glaux:// ids become site URLs for the language and version of the page', () => {
   expect(resolveLink('glaux://api/graphics/spr', ctx)).toBe('/en/docs/v0.2.0/api/graphics/spr');
-  expect(resolveLink('glaux://api/graphics/spr', { ...ctx, version: 'dev' })).toBe('/en/docs/dev/api/graphics/spr');
+  expect(resolveLink('glaux://api/graphics/spr', { ...ctx, version: 'dev' })).toBe(
+    '/en/docs/dev/api/graphics/spr',
+  );
 });
 
 test('folder index pages drop the index segment', () => {
@@ -29,12 +47,19 @@ test('folder index pages drop the index segment', () => {
 });
 
 test('fragments are preserved', () => {
-  expect(resolveLink('glaux://api/graphics/spr#parameters', ctx)).toBe('/en/docs/v0.2.0/api/graphics/spr#parameters');
+  expect(resolveLink('glaux://api/graphics/spr#parameters', ctx)).toBe(
+    '/en/docs/v0.2.0/api/graphics/spr#parameters',
+  );
   expect(resolveLink('#parameters', ctx)).toBe('#parameters');
 });
 
 test('external links pass through', () => {
-  for (const url of ['https://example.com/a#b', 'http://example.com', 'mailto:a@b.c', 'HTTPS://EXAMPLE.COM']) {
+  for (const url of [
+    'https://example.com/a#b',
+    'http://example.com',
+    'mailto:a@b.c',
+    'HTTPS://EXAMPLE.COM',
+  ]) {
     expect(resolveLink(url, ctx)).toBe(url);
   }
 });
@@ -65,9 +90,13 @@ test('a fragment naming the page title opens the page, as it does in Glaux', () 
 
 test('links resolve in the language of the page', () => {
   const es = { manifest, lang: 'es', version: 'v0.2.0', pageId: 'api/graphics/spr' };
-  expect(resolveLink('glaux://api/graphics/spr#parametros', es)).toBe('/es/docs/v0.2.0/api/graphics/spr#parametros');
+  expect(resolveLink('glaux://api/graphics/spr#parametros', es)).toBe(
+    '/es/docs/v0.2.0/api/graphics/spr#parametros',
+  );
   // The Spanish headings are the ones that count, not the English ones.
-  expect(() => resolveLink('glaux://api/graphics/spr#parameters', es)).toThrow(/no heading with anchor #parameters/);
+  expect(() => resolveLink('glaux://api/graphics/spr#parameters', es)).toThrow(
+    /no heading with anchor #parameters/,
+  );
 });
 
 test('a page without translation resolves to the fallback language, with its own headings', () => {

@@ -1,4 +1,5 @@
 import { createGetUrl } from 'fumadocs-core/source';
+
 import { i18n } from './i18n.ts';
 
 export const docsImageRoute = '/og';

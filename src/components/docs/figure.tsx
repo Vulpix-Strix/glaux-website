@@ -27,7 +27,12 @@ export function Figure({ src, alt, width, height, title }: FigureProps) {
   return (
     <figure className="gx-docs-figure">
       {image.width > PHONE_COLUMN ? (
-        <ImageZoom {...image} alt={alt} zoomInProps={{ className: image.className }} caption={title} />
+        <ImageZoom
+          {...image}
+          alt={alt}
+          zoomInProps={{ className: image.className }}
+          caption={title}
+        />
       ) : (
         <img {...image} alt={alt} />
       )}

@@ -1,9 +1,10 @@
-import { Container } from '@/components/site/primitives';
+import { ExternalLink } from 'lucide-react';
+
 import { Action } from '@/components/landing/primitives';
+import { Container } from '@/components/site/primitives';
+import type { EditorialFile } from '@/lib/credits/data';
 import { repositoryUrl } from '@/lib/landing/navigation';
 import { m } from '@/paraglide/messages';
-import type { EditorialFile } from '@/lib/credits/data';
-import { ExternalLink } from 'lucide-react';
 
 // The editorial inventory names its sections in English; unknown titles render as written.
 const sectionTitles: Record<string, () => string> = {
@@ -20,14 +21,12 @@ export function People({ sections }: { sections: EditorialFile['sections'] }) {
         </h2>
         {sections.map((section) => (
           <div key={section.title}>
-            <p className="gx-eyebrow">
-              {sectionTitles[section.title]?.() ?? section.title}
-            </p>
+            <p className="gx-eyebrow">{sectionTitles[section.title]?.() ?? section.title}</p>
             <ul className="gx-credits-people m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4 p-0">
               {section.items.map((item) =>
                 item.type === 'message' ? (
                   <li
-                    className="gx-credits-card min-w-0 rounded-lg border border-gx-border bg-gx-surface gx-credits-featured"
+                    className="gx-credits-card gx-credits-featured min-w-0 rounded-lg border border-gx-border bg-gx-surface"
                     key={item.text}
                   >
                     <Initial name={item.text} />

@@ -1,6 +1,7 @@
 import type { Root } from 'mdast';
 import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
+
 import { GlauxLinkError, resolveLink } from './links.ts';
 import { locatePage, readManifest } from './manifest.ts';
 

@@ -4,6 +4,7 @@
 // `pnpm credits:glaux` during the build.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { OUT_DIR, generateNpm } from '../src/lib/credits/generate.ts';
 
 const root = path.resolve(process.env.CREDITS_ROOT ?? path.join(import.meta.dirname, '..'));
@@ -14,8 +15,14 @@ try {
   const out = path.join(root, OUT_DIR);
 
   if (check) {
-    const stale = Object.entries(files).filter(([name, text]) => !existsSync(path.join(out, name)) || readFileSync(path.join(out, name), 'utf8') !== text);
-    if (stale.length) throw new Error(`${stale.map(([name]) => `${OUT_DIR}/${name}`).join(', ')} out of date. Run pnpm credits:sync and commit the result`);
+    const stale = Object.entries(files).filter(
+      ([name, text]) =>
+        !existsSync(path.join(out, name)) || readFileSync(path.join(out, name), 'utf8') !== text,
+    );
+    if (stale.length)
+      throw new Error(
+        `${stale.map(([name]) => `${OUT_DIR}/${name}`).join(', ')} out of date. Run pnpm credits:sync and commit the result`,
+      );
     console.log(`credits: ${Object.keys(files).length} files are up to date`);
   } else {
     mkdirSync(out, { recursive: true });

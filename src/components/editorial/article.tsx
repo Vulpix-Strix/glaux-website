@@ -1,24 +1,26 @@
-import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
-import type { ComponentType } from 'react';
-import type { MDXProps } from 'mdx/types';
 import type { TOCItemType } from 'fumadocs-core/toc';
+import { InlineTOC } from 'fumadocs-ui/components/inline-toc';
+import type { MDXProps } from 'mdx/types';
+import type { ComponentType } from 'react';
 import { articles } from 'virtual:editorial';
-import type { Article } from '@/lib/editorial/model';
-import { articleUrl } from '@/lib/editorial/model';
+
+import { Container } from '@/components/site/primitives';
 import {
   articleNeighbors,
   articleTranslations,
   relatedArticles,
   seriesArticles,
 } from '@/lib/editorial/catalog';
+import type { Article } from '@/lib/editorial/model';
+import { articleUrl } from '@/lib/editorial/model';
 import { absoluteUrl } from '@/lib/site';
-import { Container } from '@/components/site/primitives';
-import { ArticleMeta, ArticleTags, ArticleCard } from './cards';
-import { EditorialShell } from './shell';
-import { editorialComponents } from './mdx';
-import { EditorialNotice, ArticleFigure } from './blocks/content';
-import { ReadingProgress, ShareArticle } from './reading';
 import { m } from '@/paraglide/messages';
+
+import { EditorialNotice, ArticleFigure } from './blocks/content';
+import { ArticleMeta, ArticleTags, ArticleCard } from './cards';
+import { editorialComponents } from './mdx';
+import { ReadingProgress, ShareArticle } from './reading';
+import { EditorialShell } from './shell';
 
 export function EditorialArticle({
   article,
@@ -92,7 +94,7 @@ export function EditorialArticle({
                 />
               </div>
             </div>
-            <aside className="min-w-0 space-y-8 lg:sticky lg:top-16 max-lg:order-first">
+            <aside className="min-w-0 space-y-8 max-lg:order-first lg:sticky lg:top-16">
               {toc.length > 0 && <InlineTOC items={toc}>{m.editorial_toc()}</InlineTOC>}
               {series.length > 0 && (
                 <nav aria-label={m.editorial_series()}>

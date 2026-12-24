@@ -55,7 +55,7 @@
   margin: 0 auto 0 16px;
 }
 
-.gx-docs-links>a,
+.gx-docs-links > a,
 .gx-docs-planned {
   position: relative;
   display: inline-flex;
@@ -69,16 +69,16 @@
   text-decoration: none;
 }
 
-.gx-docs-links>a:hover {
+.gx-docs-links > a:hover {
   color: var(--gx-text);
   background: var(--gx-hover);
 }
 
-.gx-docs-links>a[aria-current='page'] {
+.gx-docs-links > a[aria-current='page'] {
   color: var(--gx-text);
 }
 
-.gx-docs-links>a[aria-current='page']::after {
+.gx-docs-links > a[aria-current='page']::after {
   content: '';
   position: absolute;
   left: 12px;
@@ -135,8 +135,8 @@
   text-decoration: none;
 }
 
-.gx-docs-seg a+a,
-.gx-docs-seg button+button {
+.gx-docs-seg a + a,
+.gx-docs-seg button + button {
   border-left: 1px solid var(--gx-border);
 }
 
@@ -227,7 +227,7 @@
 
 /* The wordmark lives in the top bar; the theme switch and language links too. */
 .gx-docs #nd-sidebar .gx-docs-home,
-.gx-docs #nd-sidebar> :nth-child(3) {
+.gx-docs #nd-sidebar > :nth-child(3) {
   display: none;
 }
 
@@ -319,7 +319,7 @@
   background: var(--gx-surface);
 }
 
-.gx-docs-fold>summary {
+.gx-docs-fold > summary {
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -329,11 +329,11 @@
   cursor: pointer;
 }
 
-.gx-docs-fold>summary:hover {
+.gx-docs-fold > summary:hover {
   color: var(--gx-text);
 }
 
-.gx-docs-fold>figure {
+.gx-docs-fold > figure {
   margin: 0 !important;
   border-width: 1px 0 0;
   border-radius: 0 0 8px 8px;
@@ -387,15 +387,17 @@
   z-index: -1;
   opacity: 0.4;
   pointer-events: none;
-  background-image: linear-gradient(var(--gx-border) 1px, transparent 1px), linear-gradient(90deg, var(--gx-border) 1px, transparent 1px);
+  background-image:
+    linear-gradient(var(--gx-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gx-border) 1px, transparent 1px);
   background-size: 32px 32px;
   background-position: -1px -1px;
   -webkit-mask-image: linear-gradient(#000 0%, transparent 90%);
   mask-image: linear-gradient(#000 0%, transparent 90%);
 }
 
-#nd-page>nav,
-#nd-page>div:first-child:not(.prose):not(.gx-docs-meta) {
+#nd-page > nav,
+#nd-page > div:first-child:not(.prose):not(.gx-docs-meta) {
   font: 500 13px/20px var(--gx-sans);
 }
 
@@ -412,10 +414,11 @@
   gap: 12px;
   margin: 4px 0 0;
   padding-bottom: 32px;
-  background: repeating-linear-gradient(90deg, var(--gx-border-strong) 0 4px, transparent 4px 8px) bottom / 100% 4px no-repeat;
+  background: repeating-linear-gradient(90deg, var(--gx-border-strong) 0 4px, transparent 4px 8px)
+    bottom / 100% 4px no-repeat;
 }
 
-.gx-docs-meta>* {
+.gx-docs-meta > * {
   min-height: 36px;
 }
 
@@ -424,7 +427,7 @@
   font-family: var(--gx-sans);
 }
 
-#nd-page .prose>p:first-child {
+#nd-page .prose > p:first-child {
   font: 400 20px/32px var(--gx-sans);
   color: var(--gx-muted);
   text-wrap: pretty;
@@ -452,7 +455,7 @@
   color: var(--gx-accent-hover);
 }
 
-#nd-page .prose :not(pre)>code {
+#nd-page .prose :not(pre) > code {
   padding: 1px 6px;
   border: 1px solid var(--gx-border);
   border-radius: 4px;
@@ -467,7 +470,7 @@
   counter-reset: step;
 }
 
-#nd-page .prose ol>li {
+#nd-page .prose ol > li {
   position: relative;
   margin: 16px 0;
   padding-inline-start: 52px;
@@ -475,7 +478,7 @@
   counter-increment: step;
 }
 
-#nd-page .prose ol>li::before {
+#nd-page .prose ol > li::before {
   content: counter(step);
   position: absolute;
   inset-inline-start: 0;
@@ -489,7 +492,7 @@
   font: 400 18px/24px var(--gx-pixel);
 }
 
-#nd-page .prose ol>li::marker {
+#nd-page .prose ol > li::marker {
   content: none;
 }
 
@@ -568,7 +571,7 @@
   font-size: 15px;
 }
 
-#nd-page [data-kind]>div[role='none'] {
+#nd-page [data-kind] > div[role='none'] {
   display: none;
 }
 
@@ -584,7 +587,7 @@
   --callout-color: var(--gx-danger);
 }
 
-#nd-page [data-kind]>p {
+#nd-page [data-kind] > p {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -629,7 +632,7 @@
   color: var(--gx-muted);
 }
 
-.gx-docs [data-toc-popover]>div {
+.gx-docs [data-toc-popover] > div {
   background: color-mix(in srgb, var(--gx-bg) 92%, transparent);
   border-color: var(--gx-border);
 }
@@ -645,13 +648,14 @@
 .glaux-theme [role='dialog'] {
   border-color: var(--gx-border);
   border-radius: 8px;
-  box-shadow: 0 24px 64px -12px #000c, 0 0 0 1px var(--gx-border);
+  box-shadow:
+    0 24px 64px -12px #000c,
+    0 0 0 1px var(--gx-border);
 }
 
 .glaux-theme .bg-fd-overlay {
   background: var(--gx-scrim);
 }
-
 
 @media (max-width: 1023px) {
   .gx-docs-topbar-in {
@@ -708,7 +712,7 @@
     font-size: 34px;
   }
 
-  #nd-page .prose>p:first-child {
+  #nd-page .prose > p:first-child {
     font-size: 18px;
     line-height: 28px;
   }

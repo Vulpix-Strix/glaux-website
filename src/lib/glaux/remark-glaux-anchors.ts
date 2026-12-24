@@ -1,6 +1,7 @@
 import type { Heading, Root } from 'mdast';
 import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
+
 import { assignAnchors, inlineText } from './anchor.ts';
 import { locatePage, readManifest } from './manifest.ts';
 
@@ -23,7 +24,12 @@ export const remarkGlauxAnchors: Plugin<[RemarkGlauxAnchorsOptions], Root> =
     if (!location) return; // not a Glaux page
     const { relative, lang, id, manifestPath } = location;
     const page = readManifest(manifestPath).languages[lang]?.[id];
-    if (!page) return file.fail(`${relative} is not in the manifest; run \`pnpm docs:sync\``, undefined, 'remark-glaux-anchors:unknown-page');
+    if (!page)
+      return file.fail(
+        `${relative} is not in the manifest; run \`pnpm docs:sync\``,
+        undefined,
+        'remark-glaux-anchors:unknown-page',
+      );
 
     // Glaux only sees the headings at the top level, so those claim the anchors first.
     const topLevel = tree.children.filter((n): n is Heading => n.type === 'heading');

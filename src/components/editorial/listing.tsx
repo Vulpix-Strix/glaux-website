@@ -1,24 +1,26 @@
 import { Link } from '@tanstack/react-router';
 import { articles } from 'virtual:editorial';
-import type { Locale } from '@/paraglide/runtime';
-import {
-  articleUrl,
-  categories,
-  type Category,
-  type EditorialSection,
-} from '@/lib/editorial/model';
+
+import { Container, Eyebrow, SurfaceCard, buttonClasses } from '@/components/site/primitives';
 import {
   articlesFor,
   queryArticles,
   validateArticleSearch,
   type ArticleSearch,
 } from '@/lib/editorial/catalog';
-import { Container, Eyebrow, SurfaceCard, buttonClasses } from '@/components/site/primitives';
+import {
+  articleUrl,
+  categories,
+  type Category,
+  type EditorialSection,
+} from '@/lib/editorial/model';
+import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+import type { Locale } from '@/paraglide/runtime';
+
 import { ArticleCard } from './cards';
 import { ListingSidebar, NewsExtras } from './listing-extras';
 import { EditorialShell } from './shell';
-import { m } from '@/paraglide/messages';
-import { track } from '@/lib/posthog';
 
 export function EditorialListing({
   lang,
@@ -67,24 +69,26 @@ export function EditorialListing({
               </p>
             </div>
             <search className="w-full max-w-sm">
-            <form>
-              <label className="mb-2 block text-sm font-semibold" htmlFor="article-search">
-                {m.editorial_search()}
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="article-search"
-                  name="q"
-                  type="search"
-                  defaultValue={search.q}
-                  className="min-h-11 min-w-0 flex-1 rounded-gx border border-gx-border-strong bg-gx-surface px-3"
-                />
-                {search.category && <input type="hidden" name="category" value={search.category} />}
-                <button className={buttonClasses} type="submit">
+              <form>
+                <label className="mb-2 block text-sm font-semibold" htmlFor="article-search">
                   {m.editorial_search()}
-                </button>
-              </div>
-            </form>
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id="article-search"
+                    name="q"
+                    type="search"
+                    defaultValue={search.q}
+                    className="min-h-11 min-w-0 flex-1 rounded-gx border border-gx-border-strong bg-gx-surface px-3"
+                  />
+                  {search.category && (
+                    <input type="hidden" name="category" value={search.category} />
+                  )}
+                  <button className={buttonClasses} type="submit">
+                    {m.editorial_search()}
+                  </button>
+                </div>
+              </form>
             </search>
           </div>
           {topics.length > 0 && (
@@ -181,7 +185,11 @@ export function EditorialListing({
             <a href={`/${lang}/${section === 'blog' ? 'news' : 'blog'}`}>
               {section === 'blog' ? m.editorial_news() : m.editorial_blog()}
             </a>
-            <a href="/en/docs/guide" hrefLang="en" onClick={() => track('docs_opened', { source: 'editorial_listing' })}>
+            <a
+              href="/en/docs/guide"
+              hrefLang="en"
+              onClick={() => track('docs_opened', { source: 'editorial_listing' })}
+            >
               Docs
             </a>
           </div>

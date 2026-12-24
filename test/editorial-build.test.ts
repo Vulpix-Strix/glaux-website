@@ -1,7 +1,10 @@
-import { assert, expect, test } from 'vitest';
 import path from 'node:path';
+
 import { build } from 'vite';
+import { assert, expect, test } from 'vitest';
+
 import { editorialPlugin } from '@/lib/editorial/vite';
+
 import { tempDir, writeTree, root } from './helpers.ts';
 
 test('the production MDX pipeline compiles published articles and emits only their assets', async () => {
@@ -36,7 +39,9 @@ test('the production MDX pipeline compiles published articles and emits only the
   expect(output).toMatch(/Public fixture/);
   expect(output).toMatch(/public-heading/);
   expect(output).toMatch(/PUBLIC_RESOURCE_SENTINEL/);
-  expect(output).not.toMatch(/PRIVATE_CONTENT_SENTINEL|PRIVATE_RESOURCE_SENTINEL|private\.png|private\.mdx/);
+  expect(output).not.toMatch(
+    /PRIVATE_CONTENT_SENTINEL|PRIVATE_RESOURCE_SENTINEL|private\.png|private\.mdx/,
+  );
   const assets = result.output.filter((item) => item.type === 'asset');
   expect(assets.length).toBe(1);
   expect(assets[0].fileName).toMatch(/^editorial-assets\/[a-f0-9]+-public.png$/);

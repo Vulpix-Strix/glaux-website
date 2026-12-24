@@ -44,7 +44,11 @@ export const topBar = [
   ['#473f40', 120],
 ] as const;
 
-export const fonts = { sans: 'Hanken Grotesk', mono: 'JetBrains Mono', pixel: 'Pixel Code' } as const;
+export const fonts = {
+  sans: 'Hanken Grotesk',
+  mono: 'JetBrains Mono',
+  pixel: 'Pixel Code',
+} as const;
 
 export const layout = {
   padding: { top: 64, right: 64, bottom: 56, left: 64 },
@@ -70,11 +74,34 @@ export const column = {
 
 /** Title size by title length, from the approved design: `[longest title, px]`. */
 export const titleTiers = {
-  landingCover: [[20, 56], [40, 48], [Infinity, 42]],
-  landing: [[24, 72], [48, 60], [Infinity, 50]],
-  cover: [[20, 68], [40, 58], [64, 50], [Infinity, 44]],
-  numeral: [[20, 84], [40, 70], [64, 60], [Infinity, 52]],
-  plain: [[24, 96], [48, 80], [72, 68], [Infinity, 58]],
+  landingCover: [
+    [20, 56],
+    [40, 48],
+    [Infinity, 42],
+  ],
+  landing: [
+    [24, 72],
+    [48, 60],
+    [Infinity, 50],
+  ],
+  cover: [
+    [20, 68],
+    [40, 58],
+    [64, 50],
+    [Infinity, 44],
+  ],
+  numeral: [
+    [20, 84],
+    [40, 70],
+    [64, 60],
+    [Infinity, 52],
+  ],
+  plain: [
+    [24, 96],
+    [48, 80],
+    [72, 68],
+    [Infinity, 58],
+  ],
 } as const satisfies Record<string, readonly (readonly [number, number])[]>;
 
 /** Below this the title is no longer a title; past it the card truncates and the build says so. */

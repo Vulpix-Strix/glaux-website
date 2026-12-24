@@ -5,13 +5,13 @@ files, so the page never builds it. The npm files are committed; the Glaux files
 every build. Everything about npm lives here; nothing about it
 is written in Glaux.
 
-| File | Content |
-|---|---|
-| `editorial.json` | Sections of `rom/credits.ron` and the bundled art, with its author |
-| `glaux.json` | Rust crates (`libraries`) and vendored native code (`native`) of Glaux, and its commit |
-| `glaux-texts.json` | The license texts the two lists above point at |
-| `npm.json` | npm packages of this website, runtime and build tools |
-| `npm-texts.json` | The license texts `npm.json` points at |
+| File               | Content                                                                                |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| `editorial.json`   | Sections of `rom/credits.ron` and the bundled art, with its author                     |
+| `glaux.json`       | Rust crates (`libraries`) and vendored native code (`native`) of Glaux, and its commit |
+| `glaux-texts.json` | The license texts the two lists above point at                                         |
+| `npm.json`         | npm packages of this website, runtime and build tools                                  |
+| `npm-texts.json`   | The license texts `npm.json` points at                                                 |
 
 Indexes hold no license text. An entry lists `text_ids`, indexes into the `texts` of the matching
 `*-texts.json`, so a page loads the texts only when it shows one. Both inventories use the shape

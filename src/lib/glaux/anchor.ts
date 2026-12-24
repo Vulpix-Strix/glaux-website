@@ -59,12 +59,22 @@ export interface AssignedAnchors {
  * `section`), skipping anything a Glaux anchor of the page already uses. `hidden` are headings
  * Glaux does not see at all (it only reads the top level of a page); they never keep an anchor.
  */
-export function assignAnchors(title: string, headings: string[], hidden: string[] = []): AssignedAnchors {
+export function assignAnchors(
+  title: string,
+  headings: string[],
+  hidden: string[] = [],
+): AssignedAnchors {
   const titleAnchor = glauxAnchor(title);
   const native = [...headings, ...hidden].map(glauxAnchor);
   const reachable = new Set<string>();
   const first = native.map((anchor, index) => {
-    if (index >= headings.length || anchor === '' || anchor === titleAnchor || reachable.has(anchor)) return false;
+    if (
+      index >= headings.length ||
+      anchor === '' ||
+      anchor === titleAnchor ||
+      reachable.has(anchor)
+    )
+      return false;
     reachable.add(anchor);
     return true;
   });

@@ -20,18 +20,31 @@ async function freePort(): Promise<number> {
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   assert.ok(address && typeof address !== 'string');
-  await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
+  await new Promise<void>((resolve, reject) =>
+    server.close((error) => (error ? reject(error) : resolve())),
+  );
   return address.port;
 }
 
 /** Starts the Worker that `pnpm build` wrote below `root` and waits until it answers. */
 export async function startWorker(root: string): Promise<LocalWorker> {
-  assert.ok(existsSync(path.join(root, '.cloudflare/output/v1/config.json')), 'run pnpm build first');
+  assert.ok(
+    existsSync(path.join(root, '.cloudflare/output/v1/config.json')),
+    'run pnpm build first',
+  );
   const port = await freePort();
   const origin = `http://127.0.0.1:${port}`;
   const worker = spawn(
     process.execPath,
-    [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort'],
+    [
+      path.join(root, 'node_modules/vite/bin/vite.js'),
+      'preview',
+      '--host',
+      '127.0.0.1',
+      '--port',
+      String(port),
+      '--strictPort',
+    ],
     { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] },
   );
   let output = '';

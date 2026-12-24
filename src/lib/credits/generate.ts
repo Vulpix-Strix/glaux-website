@@ -1,8 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { buildGlauxFiles, readGlauxFiles } from './glaux.ts';
 import type { GlauxSource } from './glaux.ts';
-import { REFERENCE, buildNpm, parseOverrides, readComponents, readLockfile, readPnpm } from './npm.ts';
+import {
+  REFERENCE,
+  buildNpm,
+  parseOverrides,
+  readComponents,
+  readLockfile,
+  readPnpm,
+} from './npm.ts';
 
 /**
  * Where the generated credit data lives. It is served as it is, so a page never builds it. The
@@ -26,7 +34,11 @@ export function generateNpm(root: string): Record<string, string> {
     (file) => readFileSync(path.join(root, OVERRIDES_TEXTS, file), 'utf8'),
   );
   return {
-    'npm.json': json({ platform: `${REFERENCE.os}-${REFERENCE.cpu}-${REFERENCE.libc}`, entries: npm.entries, omitted: npm.omitted }),
+    'npm.json': json({
+      platform: `${REFERENCE.os}-${REFERENCE.cpu}-${REFERENCE.libc}`,
+      entries: npm.entries,
+      omitted: npm.omitted,
+    }),
     'npm-texts.json': json({ texts: npm.texts }),
   };
 }

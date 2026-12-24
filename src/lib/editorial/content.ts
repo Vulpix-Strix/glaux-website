@@ -1,13 +1,15 @@
+import { createHash } from 'node:crypto';
 // Build-time only. Neither filesystem access nor MDX compilation enters the Worker.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
-import { parse } from 'yaml';
+
 import { createProcessor } from '@mdx-js/mdx';
-import readingTime from 'reading-time';
 import { toString } from 'mdast-util-to-string';
-import { categories, type Article, type EditorialImage, type OgImage } from './model.ts';
+import readingTime from 'reading-time';
+import { parse } from 'yaml';
+
 import { imageSize } from './image-size.ts';
+import { categories, type Article, type EditorialImage, type OgImage } from './model.ts';
 
 export interface ContentEntry {
   article: Article;
@@ -139,7 +141,9 @@ export function parseContent(file: string, root: string): ContentEntry {
       title: text(data.title, 'title'),
       // Drafts may start with an empty description, as `pnpm new:post` writes them.
       description:
-        data.status === 'draft' && data.description === '' ? '' : text(data.description, 'description'),
+        data.status === 'draft' && data.description === ''
+          ? ''
+          : text(data.description, 'description'),
       date,
       status: data.status,
       categories: [...new Set(data.categories)] as Article['categories'],

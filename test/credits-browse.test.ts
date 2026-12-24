@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { expect, test } from 'vitest';
+
 import { familyCounts, filterEntries, licenseFamilies, licenseFamily } from '@/lib/credits/browse';
-import { m } from '@/paraglide/messages';
 import { pageHead } from '@/lib/landing/metadata';
+import { m } from '@/paraglide/messages';
+
 import { root } from './helpers.ts';
 
-const read = (name: string) => JSON.parse(readFileSync(path.join(root, 'public/credits', name), 'utf8'));
+const read = (name: string) =>
+  JSON.parse(readFileSync(path.join(root, 'public/credits', name), 'utf8'));
 const npm = read('npm.json').entries;
 const glaux = read('glaux.json');
 
@@ -27,7 +31,8 @@ test('family counts add up to the entries that match the query', () => {
       const counts = familyCounts(entries, query);
       const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
       expect(total).toBe(filterEntries(entries, query, 'all').length);
-      for (const family of licenseFamilies) expect(filterEntries(entries, query, family).length).toBe(counts[family]);
+      for (const family of licenseFamilies)
+        expect(filterEntries(entries, query, family).length).toBe(counts[family]);
     }
   }
 });
@@ -43,6 +48,15 @@ test('credits heads point at /credits in both languages', () => {
     title: m.credits_title({}, { locale: 'es' }),
     description: m.credits_description({}, { locale: 'es' }),
   });
-  expect(head.links.some((link) => link.rel === 'canonical' && link.href === 'https://glauxconsole.dev/es/credits')).toBeTruthy();
-  expect(head.links.some((link) => link.hrefLang === 'x-default' && link.href === 'https://glauxconsole.dev/en/credits')).toBeTruthy();
+  expect(
+    head.links.some(
+      (link) => link.rel === 'canonical' && link.href === 'https://glauxconsole.dev/es/credits',
+    ),
+  ).toBeTruthy();
+  expect(
+    head.links.some(
+      (link) =>
+        link.hrefLang === 'x-default' && link.href === 'https://glauxconsole.dev/en/credits',
+    ),
+  ).toBeTruthy();
 });

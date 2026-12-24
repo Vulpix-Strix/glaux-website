@@ -1,5 +1,7 @@
-import { Button, Container } from '@/components/site/primitives';
+import { ChevronDown, ExternalLink, Search } from 'lucide-react';
 import { useEffect, useState, type KeyboardEvent } from 'react';
+
+import { Button, Container } from '@/components/site/primitives';
 import {
   familyCounts,
   filterEntries,
@@ -8,8 +10,8 @@ import {
   type FamilyFilter,
 } from '@/lib/credits/browse';
 import { loadCredits, type GlauxFile, type NpmFile, type TextsSource } from '@/lib/credits/data';
-import { ChevronDown, ExternalLink, Search } from 'lucide-react';
 import { m } from '@/paraglide/messages';
+
 import { LicenseTexts } from './license-texts';
 
 const tabs = ['rust', 'npm', 'native'] as const;
@@ -193,18 +195,16 @@ export function Libraries() {
           {visible.length > 0 && (
             <ul className="gx-credits-list m-0 list-none overflow-hidden rounded-lg border border-gx-border bg-gx-surface p-0">
               {visible.map((entry) => (
-                <Row
-                  key={`${tab}:${entry.name}@${entry.version}`}
-                  entry={entry}
-                  source={source}
-                />
+                <Row key={`${tab}:${entry.name}@${entry.version}`} entry={entry} source={source} />
               ))}
             </ul>
           )}
           {rows.length > visible.length && (
             <div className="gx-credits-more flex justify-center pt-4">
               <Button onClick={() => setShown(shown + NEXT_PAGE)}>
-                {m.credits_libraries_more({ count: Math.min(NEXT_PAGE, rows.length - visible.length) })}
+                {m.credits_libraries_more({
+                  count: Math.min(NEXT_PAGE, rows.length - visible.length),
+                })}
               </Button>
             </div>
           )}
@@ -263,13 +263,21 @@ function Row({ entry, source }: { entry: CreditEntry; source: TextsSource }) {
             {npm && (
               <>
                 <dt>{m.credits_libraries_details_scope()}</dt>
-                <dd>{npm.scope === 'dev' ? m.credits_libraries_details_dev() : m.credits_libraries_details_runtime()}</dd>
+                <dd>
+                  {npm.scope === 'dev'
+                    ? m.credits_libraries_details_dev()
+                    : m.credits_libraries_details_runtime()}
+                </dd>
               </>
             )}
             {npm && (
               <>
                 <dt>{m.credits_libraries_details_direct()}</dt>
-                <dd>{npm.direct ? m.credits_libraries_details_yes() : m.credits_libraries_details_no()}</dd>
+                <dd>
+                  {npm.direct
+                    ? m.credits_libraries_details_yes()
+                    : m.credits_libraries_details_no()}
+                </dd>
               </>
             )}
             {npm?.binaries && (
@@ -290,7 +298,9 @@ function Row({ entry, source }: { entry: CreditEntry; source: TextsSource }) {
               </>
             )}
           </dl>
-          {entry.license.includes(' OR ') && <p className="gx-small">{m.credits_libraries_dual()}</p>}
+          {entry.license.includes(' OR ') && (
+            <p className="gx-small">{m.credits_libraries_dual()}</p>
+          )}
           {opened && <LicenseTexts source={source} ids={entry.text_ids} />}
         </div>
       </details>

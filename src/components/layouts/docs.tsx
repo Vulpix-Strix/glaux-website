@@ -1,9 +1,10 @@
-import { type ComponentProps } from 'react';
-import { useSurfaceTheme } from '@/components/site/use-surface-theme';
 import { DocsLayout as FumadocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsTopbar, DrawerLinks, HomeLink } from '@/components/docs/topbar';
+import { type ComponentProps } from 'react';
+
 import { ScriptLanguageToggle } from '@/components/docs/script-language';
+import { DocsTopbar, DrawerLinks, HomeLink } from '@/components/docs/topbar';
 import { VersionSelect } from '@/components/docs/version-select';
+import { useSurfaceTheme } from '@/components/site/use-surface-theme';
 import type { VersionOption } from '@/lib/docs/versions';
 
 export function DocsLayout({

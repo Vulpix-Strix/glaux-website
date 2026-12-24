@@ -1,4 +1,5 @@
 import { useSyncExternalStore, type ComponentProps, type ReactNode } from 'react';
+
 import { track } from '@/lib/posthog';
 import { m } from '@/paraglide/messages';
 
@@ -57,10 +58,17 @@ export function ScriptLanguageToggle() {
   }
   return (
     <div className="gx-docs-script">
-      <p className="gx-docs-label" id="gx-script-label">{m.docs_script_label()}</p>
+      <p className="gx-docs-label" id="gx-script-label">
+        {m.docs_script_label()}
+      </p>
       <fieldset className="gx-docs-seg min-w-0" aria-labelledby="gx-script-label">
         {options.map(({ id, label }) => (
-          <button type="button" key={id} aria-pressed={language === id} onClick={() => selectLanguage(id)}>
+          <button
+            type="button"
+            key={id}
+            aria-pressed={language === id}
+            onClick={() => selectLanguage(id)}
+          >
             {label}
           </button>
         ))}
@@ -74,7 +82,13 @@ export function ScriptLanguageToggle() {
  * Wraps a code block. A Luau or Rhai sample that is not the reader's language is
  * folded into a closed <details>, so it stays reachable and searchable.
  */
-export function ScriptLanguageFold({ language, children }: { language: ScriptLanguage; children?: ReactNode }) {
+export function ScriptLanguageFold({
+  language,
+  children,
+}: {
+  language: ScriptLanguage;
+  children?: ReactNode;
+}) {
   const [preferred] = useScriptLanguage();
   if (preferred === language) return <>{children}</>;
   const name = language === 'rhai' ? 'Rhai · experimental' : 'Luau';

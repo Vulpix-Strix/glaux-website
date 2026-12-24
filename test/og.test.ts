@@ -1,14 +1,17 @@
-import { expect, test } from 'vitest';
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { root, tempDir, writeTree } from './helpers.ts';
+
+import { expect, test } from 'vitest';
+
+import { loadContent, resolveContentAssets } from '@/lib/editorial/content';
+import { articleHead } from '@/lib/editorial/metadata';
+import { landingHead, pageHead } from '@/lib/landing/metadata';
 import { collectOgEntries } from '@/lib/og/entries';
 import { ogHeight, ogImagePath, ogWidth, type OgEntry } from '@/lib/og/model';
 import { pngSize } from '@/lib/og/png';
 import { createOgRenderer } from '@/lib/og/render';
-import { loadContent, resolveContentAssets } from '@/lib/editorial/content';
-import { articleHead } from '@/lib/editorial/metadata';
-import { landingHead, pageHead } from '@/lib/landing/metadata';
+
+import { root, tempDir, writeTree } from './helpers.ts';
 
 const screenshot = path.join(root, 'public/images/landing/signal-lost-gameplay.png');
 const article = (title: string, extra = '') =>
@@ -29,14 +32,27 @@ function fixture() {
       'cover:\n  src: asset:with-cover/shot.png\n  alt: Cover alt\nogImage:\n  src: asset:custom/card.png\n  alt: Card alt\n',
     ),
     'en/news/og-only.mdx': article('Only a card', 'ogImage:\n  src: asset:custom/card.png\n'),
-    'en/news/og-unknown-size.mdx': article('Card of unknown size', 'ogImage:\n  src: asset:custom/card.svg\n'),
+    'en/news/og-unknown-size.mdx': article(
+      'Card of unknown size',
+      'ogImage:\n  src: asset:custom/card.svg\n',
+    ),
     'en/blog/secret.mdx': article('Secret draft').replace('status: published', 'status: draft'),
   });
-  for (const folder of ['with-cover', 'custom']) mkdirSync(path.join(editorial, 'assets', folder), { recursive: true });
+  for (const folder of ['with-cover', 'custom'])
+    mkdirSync(path.join(editorial, 'assets', folder), { recursive: true });
   copyFileSync(screenshot, path.join(editorial, 'assets/with-cover/shot.png'));
   copyFileSync(screenshot, path.join(editorial, 'assets/custom/card.png'));
-  writeFileSync(path.join(editorial, 'assets/custom/card.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
-  const page = (id: string, title: string, description?: string) => ({ id, title, ...(description ? { description } : {}), titleAnchor: id, anchors: [] });
+  writeFileSync(
+    path.join(editorial, 'assets/custom/card.svg'),
+    '<svg xmlns="http://www.w3.org/2000/svg"/>',
+  );
+  const page = (id: string, title: string, description?: string) => ({
+    id,
+    title,
+    ...(description ? { description } : {}),
+    titleAnchor: id,
+    anchors: [],
+  });
   const manifest = (languages: object) => JSON.stringify({ languages, order: {}, missing: {} });
   const docs = writeTree(path.join(dir, 'docs'), {
     'versions.json': JSON.stringify({
@@ -99,7 +115,11 @@ test('a cover is optional and only present when the article declares one', () =>
 test('documentation entries follow the manual of every version and only cover published languages', () => {
   const entries = collectOgEntries(fixture()).filter((entry) => entry.kind === 'docs');
   // Every version has its own cards, and a page only one version has is only in that version.
-  expect(entries.map((entry) => entry.page).sort()).toStrictEqual(['/docs/dev/api/graphics/spr', '/docs/dev/guide', '/docs/v0.1.0/guide']);
+  expect(entries.map((entry) => entry.page).sort()).toStrictEqual([
+    '/docs/dev/api/graphics/spr',
+    '/docs/dev/guide',
+    '/docs/v0.1.0/guide',
+  ]);
   const spr = find(entries, 'en', '/docs/dev/api/graphics/spr');
   expect(spr?.path).toBe('~/docs/dev/api/graphics');
   expect(spr?.subtitle).toBe('Draws a sprite.');
@@ -122,10 +142,36 @@ const variants = (lang: 'en' | 'es', title: string, withCover: boolean): OgEntry
   const meta = { full: 'Oct 29, 2026  ·  4 min read', compact: 'Oct 29, 2026  ·  4 min' };
   const category = { label: 'Design', hue: 'pink' } as const;
   return [
-    { lang, page: '', kind: 'landing', path: 'FANTASY CONSOLE', title, subtitle: 'A subtitle.', ...cover },
+    {
+      lang,
+      page: '',
+      kind: 'landing',
+      path: 'FANTASY CONSOLE',
+      title,
+      subtitle: 'A subtitle.',
+      ...cover,
+    },
     { lang, page: '/news/x', kind: 'news', path: '~/news', title, category, meta, ...cover },
-    { lang, page: '/blog/x', kind: 'blog', path: '~/devlog', title, devlog: 7, category, meta, ...cover },
-    { lang, page: '/docs/guide/x', kind: 'docs', path: '~/docs/guide', title, subtitle: 'A subtitle.', ...cover },
+    {
+      lang,
+      page: '/blog/x',
+      kind: 'blog',
+      path: '~/devlog',
+      title,
+      devlog: 7,
+      category,
+      meta,
+      ...cover,
+    },
+    {
+      lang,
+      page: '/docs/guide/x',
+      kind: 'docs',
+      path: '~/docs/guide',
+      title,
+      subtitle: 'A subtitle.',
+      ...cover,
+    },
   ];
 };
 
@@ -137,7 +183,10 @@ test('every template renders a 1200x630 PNG for short and long titles, with and 
         for (const entry of variants(lang, title, withCover)) {
           // oxlint-disable-next-line no-await-in-loop -- every card shares one native renderer
           const { png, fit } = await renderer.render(entry);
-          expect(pngSize(png), `${entry.kind} ${lang}`).toStrictEqual({ width: ogWidth, height: ogHeight });
+          expect(pngSize(png), `${entry.kind} ${lang}`).toStrictEqual({
+            width: ogWidth,
+            height: ogHeight,
+          });
           expect(fit.truncated, `${entry.kind} ${lang} "${title.slice(0, 20)}"`).toBe(false);
         }
 });
@@ -172,10 +221,16 @@ test('page heads point to the card of the page, with its size, alt and a large t
     const twitter = tags(head, 'name');
     expect(twitter['twitter:card']).toBe('summary_large_image');
     expect(twitter['twitter:image']).toBe(og['og:image']);
-    expect(head.links.some((link) => link.rel === 'canonical' && link.href.endsWith(`/${lang}`))).toBeTruthy();
+    expect(
+      head.links.some((link) => link.rel === 'canonical' && link.href.endsWith(`/${lang}`)),
+    ).toBeTruthy();
     expect(head.links.filter((link) => link.rel === 'alternate').length).toBe(3);
   }
-  const docs = pageHead('en', '/docs/guide', { title: 'Guide', description: 'd', languages: ['en'] });
+  const docs = pageHead('en', '/docs/guide', {
+    title: 'Guide',
+    description: 'd',
+    languages: ['en'],
+  });
   expect(docs.links.filter((link) => link.rel === 'alternate').length).toBe(2);
 });
 
@@ -196,11 +251,18 @@ test('article heads use the generated card and keep canonical and alternates', (
 test('cover and ogImage are independent: the cover never replaces the generated card', () => {
   const sources = fixture();
   const assets = new Map();
-  const articles = loadContent(sources.editorial, false).map((entry) => resolveContentAssets(entry, sources.editorial, assets).article);
+  const articles = loadContent(sources.editorial, false).map(
+    (entry) => resolveContentAssets(entry, sources.editorial, assets).article,
+  );
   const head = (slug: string) => {
     const item = articles.find((candidate) => candidate.slug === slug)!;
     const result = articleHead(item, articles);
-    return { item, og: tags(result, 'property'), twitter: tags(result, 'name'), json: JSON.parse(result.scripts[0].children) };
+    return {
+      item,
+      og: tags(result, 'property'),
+      twitter: tags(result, 'name'),
+      json: JSON.parse(result.scripts[0].children),
+    };
   };
   const card = (slug: string) => `https://glauxconsole.dev/og/en/news/${slug}.png`;
 
@@ -213,7 +275,9 @@ test('cover and ogImage are independent: the cover never replaces the generated 
 
   const both = head('cover-and-og');
   expect(both.item.cover?.src).toMatch(/^\/editorial-assets\/.+shot\.png$/);
-  expect(both.og['og:image']).toMatch(/^https:\/\/glauxconsole\.dev\/editorial-assets\/[a-f0-9]+-card\.png$/);
+  expect(both.og['og:image']).toMatch(
+    /^https:\/\/glauxconsole\.dev\/editorial-assets\/[a-f0-9]+-card\.png$/,
+  );
   expect(both.twitter['twitter:image']).toBe(both.og['og:image']);
   expect(both.json.image).toBe(both.og['og:image']);
   expect(both.og['og:image:alt']).toBe('Card alt');

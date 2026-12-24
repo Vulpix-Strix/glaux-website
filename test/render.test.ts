@@ -1,6 +1,9 @@
-import { expect, test } from 'vitest';
 import path from 'node:path';
+
+import { expect, test } from 'vitest';
+
 import { syncDocs } from '@/lib/glaux/sync';
+
 import { fixtures, render, tempDir, writeTree } from './helpers.ts';
 
 const out = path.join(tempDir(), 'dev');
@@ -26,7 +29,12 @@ const tokenColor = (html: string, token: string) =>
   new RegExp(`--shiki-light:(#[0-9A-Fa-f]{6})[^"]*"[^>]*>${token}</span>`).exec(html)?.[1];
 
 test('Luau and Rhai blocks are highlighted with their own grammars', async () => {
-  const html = await render(withBlocks('```luau\nlocal t = {a = 1}\n```\n\n```rhai\nswitch x { 1 => print("a"), _ => () }\nlet m = #{ a: 1 };\n```'), 'a');
+  const html = await render(
+    withBlocks(
+      '```luau\nlocal t = {a = 1}\n```\n\n```rhai\nswitch x { 1 => print("a"), _ => () }\nlet m = #{ a: 1 };\n```',
+    ),
+    'a',
+  );
   expect(html).not.toMatch(/Language `\w+` is not/);
   const keyword = tokenColor(html, 'local');
   expect(keyword && keyword !== tokenColor(html, 't'), 'Luau keywords are colored').toBeTruthy();
@@ -72,7 +80,9 @@ test('a broken glaux:// link fails the compilation of the page, even when the sy
 
   // Headings that changed since the sync step would make ids and manifest disagree.
   writeFileSync(page, original + '\n## Added later\n');
-  await expect(render(dir, 'a')).rejects.toThrow(/do not match the anchors recorded by the sync step/);
+  await expect(render(dir, 'a')).rejects.toThrow(
+    /do not match the anchors recorded by the sync step/,
+  );
 });
 
 function withBlocks(markdown: string): string {

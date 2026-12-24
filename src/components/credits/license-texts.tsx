@@ -1,15 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { LicenseText } from '@/lib/credits/glaux';
+
 import { loadTexts, type TextsSource } from '@/lib/credits/data';
+import type { LicenseText } from '@/lib/credits/glaux';
 import { m } from '@/paraglide/messages';
 
-export function LicenseTexts({
-  source,
-  ids,
-}: {
-  source: TextsSource;
-  ids: number[];
-}) {
+export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number[] }) {
   const [texts, setTexts] = useState<LicenseText[] | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0);
 

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
+
 import { git, localCommit } from '../glaux/checkout.ts';
 import type { Revision } from '../glaux/checkout.ts';
 import { parseEditorial } from './ron.ts';
@@ -35,7 +36,8 @@ export interface Inventory {
 }
 
 const object = (value: unknown, where: string): Record<string, unknown> => {
-  if (typeof value !== 'object' || value === null || Array.isArray(value)) throw new Error(`${where} must be an object`);
+  if (typeof value !== 'object' || value === null || Array.isArray(value))
+    throw new Error(`${where} must be an object`);
   return value as Record<string, unknown>;
 };
 
@@ -47,16 +49,20 @@ const string = (value: unknown, where: string): string => {
 /** Reads one of Glaux's license files, which share one shape, and checks what the website relies on. */
 export function parseInventory(json: string, where: string): Inventory {
   const data = object(JSON.parse(json), where);
-  if (!Array.isArray(data.texts) || !Array.isArray(data.entries)) throw new Error(`${where} needs \`texts\` and \`entries\` lists`);
+  if (!Array.isArray(data.texts) || !Array.isArray(data.entries))
+    throw new Error(`${where} needs \`texts\` and \`entries\` lists`);
 
   const texts = data.texts.map((raw, index): LicenseText => {
     const text = object(raw, `${where}: texts[${index}]`);
     const kind = string(text.kind, `${where}: texts[${index}].kind`);
-    if (!TEXT_KINDS.has(kind)) throw new Error(`${where}: texts[${index}] has unknown kind \`${kind}\``);
+    if (!TEXT_KINDS.has(kind))
+      throw new Error(`${where}: texts[${index}] has unknown kind \`${kind}\``);
     return {
       kind,
       title: string(text.title, `${where}: texts[${index}].title`),
-      ...(text.spdx === undefined ? {} : { spdx: string(text.spdx, `${where}: texts[${index}].spdx`) }),
+      ...(text.spdx === undefined
+        ? {}
+        : { spdx: string(text.spdx, `${where}: texts[${index}].spdx`) }),
       content: string(text.content, `${where}: texts[${index}].content`),
     };
   });
@@ -64,14 +70,21 @@ export function parseInventory(json: string, where: string): Inventory {
   const entries = data.entries.map((raw, index): LicenseEntry => {
     const entry = object(raw, `${where}: entries[${index}]`);
     const ids = entry.text_ids;
-    if (!Array.isArray(ids) || ids.some((id) => !Number.isInteger(id) || id < 0 || id >= texts.length)) {
-      throw new Error(`${where}: entries[${index}] (${String(entry.name)}) points at a text that does not exist`);
+    if (
+      !Array.isArray(ids) ||
+      ids.some((id) => !Number.isInteger(id) || id < 0 || id >= texts.length)
+    ) {
+      throw new Error(
+        `${where}: entries[${index}] (${String(entry.name)}) points at a text that does not exist`,
+      );
     }
     return {
       name: string(entry.name, `${where}: entries[${index}].name`),
       version: string(entry.version, `${where}: entries[${index}].version`),
       license: string(entry.license, `${where}: entries[${index}].license`),
-      ...(entry.repository === undefined || entry.repository === null ? {} : { repository: string(entry.repository, `${where}: entries[${index}].repository`) }),
+      ...(entry.repository === undefined || entry.repository === null
+        ? {}
+        : { repository: string(entry.repository, `${where}: entries[${index}].repository`) }),
       category: string(entry.category, `${where}: entries[${index}].category`),
       text_ids: ids as number[],
     };
@@ -84,7 +97,13 @@ export function mergeInventories(base: Inventory, extra: Inventory): Inventory {
   const offset = base.texts.length;
   return {
     texts: [...base.texts, ...extra.texts],
-    entries: [...base.entries, ...extra.entries.map((entry) => ({ ...entry, text_ids: entry.text_ids.map((id) => id + offset) }))],
+    entries: [
+      ...base.entries,
+      ...extra.entries.map((entry) => ({
+        ...entry,
+        text_ids: entry.text_ids.map((id) => id + offset),
+      })),
+    ],
   };
 }
 
@@ -100,9 +119,15 @@ export interface GlauxSource {
  * native code and the bundled art. Indexes and texts are separate files, so a page loads the
  * texts only when it shows one.
  */
-export function buildGlauxFiles(files: { editorial: string; thirdParty: string; extra: string }, source: GlauxSource) {
+export function buildGlauxFiles(
+  files: { editorial: string; thirdParty: string; extra: string },
+  source: GlauxSource,
+) {
   const editorial = parseEditorial(files.editorial);
-  const inventory = mergeInventories(parseInventory(files.thirdParty, GLAUX_FILES.thirdParty), parseInventory(files.extra, GLAUX_FILES.extra));
+  const inventory = mergeInventories(
+    parseInventory(files.thirdParty, GLAUX_FILES.thirdParty),
+    parseInventory(files.extra, GLAUX_FILES.extra),
+  );
   const category = (name: string) => inventory.entries.filter((entry) => entry.category === name);
 
   const known = new Set(['library', 'native', 'art']);
@@ -111,11 +136,20 @@ export function buildGlauxFiles(files: { editorial: string; thirdParty: string; 
 
   const art = category('art');
   for (const name of Object.keys(editorial.authors)) {
-    if (!art.some((entry) => entry.name === name)) throw new Error(`credits.ron credits an author for \`${name}\`, which is not an art entry of the inventory`);
+    if (!art.some((entry) => entry.name === name))
+      throw new Error(
+        `credits.ron credits an author for \`${name}\`, which is not an art entry of the inventory`,
+      );
   }
 
   return {
-    'editorial.json': { sections: editorial.sections, art: art.map((entry) => ({ ...entry, ...(editorial.authors[entry.name] ? { author: editorial.authors[entry.name] } : {}) })) },
+    'editorial.json': {
+      sections: editorial.sections,
+      art: art.map((entry) => ({
+        ...entry,
+        ...(editorial.authors[entry.name] ? { author: editorial.authors[entry.name] } : {}),
+      })),
+    },
     'glaux.json': { source, libraries: category('library'), native: category('native') },
     'glaux-texts.json': { texts: inventory.texts },
   };
@@ -127,7 +161,11 @@ export function buildGlauxFiles(files: { editorial: string; thirdParty: string; 
  */
 export function fetchCredits(revision: Revision, cacheDir: string): string {
   const files = Object.values(GLAUX_FILES);
-  if (existsSync(path.join(cacheDir, '.git')) && localCommit(cacheDir) === revision.commit && files.every((file) => existsSync(path.join(cacheDir, file)))) {
+  if (
+    existsSync(path.join(cacheDir, '.git')) &&
+    localCommit(cacheDir) === revision.commit &&
+    files.every((file) => existsSync(path.join(cacheDir, file)))
+  ) {
     return cacheDir;
   }
   rmSync(cacheDir, { recursive: true, force: true });
@@ -136,14 +174,27 @@ export function fetchCredits(revision: Revision, cacheDir: string): string {
   git(cacheDir, 'remote', 'add', 'origin', revision.repository);
   git(cacheDir, 'sparse-checkout', 'set', '--no-cone', ...files.map((file) => `/${file}`));
   try {
-    git(cacheDir, 'fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', revision.commit);
+    git(
+      cacheDir,
+      'fetch',
+      '--quiet',
+      '--depth',
+      '1',
+      '--filter=blob:none',
+      'origin',
+      revision.commit,
+    );
     git(cacheDir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
   } catch (error) {
     rmSync(cacheDir, { recursive: true, force: true });
-    throw new Error(`cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${(error as Error).message}`, { cause: error });
+    throw new Error(
+      `cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${(error as Error).message}`,
+      { cause: error },
+    );
   }
   for (const file of files) {
-    if (!existsSync(path.join(cacheDir, file))) throw new Error(`Glaux commit ${revision.commit} has no ${file}`);
+    if (!existsSync(path.join(cacheDir, file)))
+      throw new Error(`Glaux commit ${revision.commit} has no ${file}`);
   }
   return cacheDir;
 }

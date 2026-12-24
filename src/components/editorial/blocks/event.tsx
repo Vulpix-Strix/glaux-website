@@ -1,8 +1,8 @@
-import { calendarFile, type CalendarEvent } from '@/lib/editorial/calendar';
 import { buttonClasses, SurfaceCard } from '@/components/site/primitives';
+import { calendarFile, type CalendarEvent } from '@/lib/editorial/calendar';
 import { intlLocales } from '@/lib/editorial/format';
-import { getLocale } from '@/paraglide/runtime';
 import { m } from '@/paraglide/messages';
+import { getLocale } from '@/paraglide/runtime';
 export function EventCard({ timeZone, ...event }: CalendarEvent & { timeZone: string }) {
   const formatter = new Intl.DateTimeFormat(intlLocales[getLocale()], {
     dateStyle: 'medium',

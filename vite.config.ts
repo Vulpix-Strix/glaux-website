@@ -1,22 +1,24 @@
-/// <reference types="vitest/config" />
-import react from '@vitejs/plugin-react';
-import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { defineConfig, type Plugin } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
-import { fumadocsMdx } from 'fumadocs-mdx/vite';
+
 import { cloudflare } from '@cloudflare/vite-plugin';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
+import tailwindcss from '@tailwindcss/vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+/// <reference types="vitest/config" />
+import react from '@vitejs/plugin-react';
+import { fumadocsMdx } from 'fumadocs-mdx/vite';
+import { defineConfig, type Plugin } from 'vite';
+
 import { paraglideOptions } from './paraglide.config.ts';
-import { editorialPlugin } from './src/lib/editorial/vite.ts';
 import { loadContent } from './src/lib/editorial/content.ts';
 import { articleUrl } from './src/lib/editorial/model.ts';
+import { editorialPlugin } from './src/lib/editorial/vite.ts';
+import { docUrl } from './src/lib/glaux/links.ts';
+import { syncedPages } from './src/lib/glaux/versions.ts';
+import { isPublishedLanguage } from './src/lib/i18n.ts';
 import { ogImages } from './src/lib/og/vite.ts';
 import { sitemap } from './src/lib/sitemap.ts';
-import { syncedPages } from './src/lib/glaux/versions.ts';
-import { docUrl } from './src/lib/glaux/links.ts';
-import { isPublishedLanguage } from './src/lib/i18n.ts';
 
 // Vite refuses to import files of `public/`, which is where `pnpm credits:sync` writes the credits
 // the site serves. This exposes the small editorial one to pages as a module, so it can be rendered
@@ -25,32 +27,33 @@ const creditsEditorial = (): Plugin => {
   const id = 'virtual:credits-editorial';
   const file = path.resolve(import.meta.dirname, 'public/credits/editorial.json');
   return {
-      name: 'credits-editorial',
-      resolveId: (source) => (source === id ? `\0${id}` : undefined),
-      load(resolved) {
-        if (resolved !== `\0${id}`) return;
-        this.addWatchFile(file);
-        return `export default ${readFileSync(file, 'utf8')};`;
-      },
-    };
+    name: 'credits-editorial',
+    resolveId: (source) => (source === id ? `\0${id}` : undefined),
+    load(resolved) {
+      if (resolved !== `\0${id}`) return;
+      this.addWatchFile(file);
+      return `export default ${readFileSync(file, 'utf8')};`;
+    },
   };
+};
 
-  // Every page of every version of the documentation.
-  const docsPaths = () =>
-    syncedPages(path.resolve('content/glaux'))
-      .filter((page) => isPublishedLanguage(page.lang))
-      .map((page) => docUrl(page.lang, page.version, page.id));
+// Every page of every version of the documentation.
+const docsPaths = () =>
+  syncedPages(path.resolve('content/glaux'))
+    .filter((page) => isPublishedLanguage(page.lang))
+    .map((page) => docUrl(page.lang, page.version, page.id));
 
-  // Any other documentation URL, such as one without a version or a version root, only redirects.
-  // A prerendered copy would be served instead of the redirect, so those are left to the Worker.
-  const isDocsRedirect = (pagePath: string, pages: Set<string>) => pagePath.split('/')[2] === 'docs' && !pages.has(pagePath);
+// Any other documentation URL, such as one without a version or a version root, only redirects.
+// A prerendered copy would be served instead of the redirect, so those are left to the Worker.
+const isDocsRedirect = (pagePath: string, pages: Set<string>) =>
+  pagePath.split('/')[2] === 'docs' && !pages.has(pagePath);
 
-  // Vitest reuses this file. The Cloudflare and TanStack Start plugins only make sense for the
-  // application build, where they own the environments and prerendering, so tests skip them.
-  export default defineConfig(({ mode }) => {
-    const docsPages = mode === 'test' ? [] : docsPaths();
-    const docsPageSet = new Set(docsPages);
-    return {
+// Vitest reuses this file. The Cloudflare and TanStack Start plugins only make sense for the
+// application build, where they own the environments and prerendering, so tests skip them.
+export default defineConfig(({ mode }) => {
+  const docsPages = mode === 'test' ? [] : docsPaths();
+  const docsPageSet = new Set(docsPages);
+  return {
     server: {
       port: 3000,
     },
@@ -80,7 +83,9 @@ const creditsEditorial = (): Plugin => {
               prerender: {
                 enabled: true,
                 filter: (page) =>
-                  !page.path.includes('?') && !page.path.endsWith('/rss.xml') && !isDocsRedirect(page.path, docsPageSet),
+                  !page.path.includes('?') &&
+                  !page.path.endsWith('/rss.xml') &&
+                  !isDocsRedirect(page.path, docsPageSet),
               },
             }),
           ]),

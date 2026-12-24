@@ -1,10 +1,12 @@
-import { Container } from '@/components/site/primitives';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight } from 'lucide-react';
-import { m } from '@/paraglide/messages';
+
+import { Container } from '@/components/site/primitives';
 import { firstGame } from '@/lib/landing/examples';
 import { apiLinks, documentationLinks } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+
 import { CodeBlock, SectionHeading } from './primitives';
 
 const gettingStartedSteps = ['create', 'run', 'edit', 'play'] as const;
@@ -14,7 +16,11 @@ export function LearningResources() {
     <section className="gx-section gx-paper gx-dither" id="learn">
       <Container className="gx-wrap gx-learn">
         <div>
-          <SectionHeading eyebrow={m.landing_learn_eyebrow()} title={m.landing_learn_title()} lead={m.landing_learn_lead()} />
+          <SectionHeading
+            eyebrow={m.landing_learn_eyebrow()}
+            title={m.landing_learn_title()}
+            lead={m.landing_learn_lead()}
+          />
           <p className="gx-small gx-docs-note">{m.landing_learn_docs_note()}</p>
           <ul className="gx-guide-links">
             {documentationLinks.map(({ id, slug }) => (
@@ -34,7 +40,7 @@ export function LearningResources() {
               </li>
             ))}
           </ul>
-          <div className="gx-tags flex flex-wrap items-center gap-2 gx-categories">
+          <div className="gx-tags gx-categories flex flex-wrap items-center gap-2">
             {apiLinks.map(({ id, slug, tone }) => (
               <Link
                 to="/$lang/docs/$"

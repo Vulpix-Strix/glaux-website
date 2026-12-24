@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+
 import { Button } from '@/components/site/primitives';
-import type { VideoSource } from './video';
 import { pauseOnReducedMotion } from '@/lib/editorial/media';
 import { m } from '@/paraglide/messages';
+
+import type { VideoSource } from './video';
 export function AnimatedClip({
   sources,
   poster,

@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { EditorialImage } from '@/lib/editorial/model';
+import { useRef, useState } from 'react';
+
 import { Button } from '@/components/site/primitives';
+import type { EditorialImage } from '@/lib/editorial/model';
 import { m } from '@/paraglide/messages';
 
 export function ArticleGallery({ images, title }: { images: EditorialImage[]; title?: string }) {
@@ -61,7 +62,9 @@ export function ArticleGallery({ images, title }: { images: EditorialImage[]; ti
             }}
           >
             <div className="flex items-center justify-between gap-4">
-              <Dialog.Title className="text-lg font-semibold">{title ?? m.editorial_gallery()}</Dialog.Title>
+              <Dialog.Title className="text-lg font-semibold">
+                {title ?? m.editorial_gallery()}
+              </Dialog.Title>
               <Dialog.Close render={<Button aria-label={m.editorial_close()} />}>
                 <X size={20} />
               </Dialog.Close>

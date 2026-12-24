@@ -1,11 +1,13 @@
-import { useSurfaceTheme } from '@/components/site/use-surface-theme';
-import { Container } from '@/components/site/primitives';
 import { useEffect, useState } from 'react';
-import { SiteThemeSwitch } from '@/components/site/theme-switch';
-import type { Locale } from '@/paraglide/runtime';
-import { m } from '@/paraglide/messages';
-import type { EditorialFile } from '@/lib/credits/data';
+
 import { SiteFooter, SiteHeader } from '@/components/landing/navigation';
+import { Container } from '@/components/site/primitives';
+import { SiteThemeSwitch } from '@/components/site/theme-switch';
+import { useSurfaceTheme } from '@/components/site/use-surface-theme';
+import type { EditorialFile } from '@/lib/credits/data';
+import { m } from '@/paraglide/messages';
+import type { Locale } from '@/paraglide/runtime';
+
 import { Libraries } from './libraries';
 import { People } from './people';
 import { Resources } from './resources';
@@ -13,13 +15,7 @@ import { Resources } from './resources';
 const PAGE = '/credits';
 const sectionIds = ['people', 'resources', 'libraries'] as const;
 
-export function CreditsPage({
-  lang,
-  editorial,
-}: {
-  lang: Locale;
-  editorial: EditorialFile;
-}) {
+export function CreditsPage({ lang, editorial }: { lang: Locale; editorial: EditorialFile }) {
   useSurfaceTheme();
   const current = useCurrentSection();
   return (

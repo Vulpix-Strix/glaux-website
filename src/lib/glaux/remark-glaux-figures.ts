@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import type { Paragraph, Root } from 'mdast';
 import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
@@ -17,13 +18,25 @@ interface JsxElement {
 }
 interface EsmNode {
   type: string;
-  data?: { estree?: { body: { type: string; source?: { value: string }; specifiers?: { local: { name: string } }[] }[] } };
+  data?: {
+    estree?: {
+      body: {
+        type: string;
+        source?: { value: string };
+        specifiers?: { local: { name: string } }[];
+      }[];
+    };
+  };
 }
 
 /** Width and height of a PNG, which its first chunk starts with. */
 function pngSize(file: string): { width: number; height: number } {
   const header = readFileSync(file).subarray(0, 24);
-  if (header.length < 24 || header.toString('latin1', 1, 4) !== 'PNG' || header.toString('latin1', 12, 16) !== 'IHDR') {
+  if (
+    header.length < 24 ||
+    header.toString('latin1', 1, 4) !== 'PNG' ||
+    header.toString('latin1', 12, 16) !== 'IHDR'
+  ) {
     throw new Error(`${file} is not a PNG image`);
   }
   return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
@@ -35,7 +48,8 @@ function importedFiles(tree: Root, dirname: string): Map<string, string> {
   for (const node of tree.children as EsmNode[]) {
     for (const statement of node.data?.estree?.body ?? []) {
       if (statement.type !== 'ImportDeclaration') continue;
-      for (const { local } of statement.specifiers!) files.set(local.name, path.join(dirname, statement.source!.value));
+      for (const { local } of statement.specifiers!)
+        files.set(local.name, path.join(dirname, statement.source!.value));
     }
   }
   return files;
@@ -55,7 +69,11 @@ export const remarkGlauxFigures: Plugin<[], Root> = () => (tree, file) => {
     if (typeof src !== 'object') return;
     files ??= importedFiles(tree, file.dirname!);
     const { width, height } = pngSize(files.get(src.value)!);
-    const size = Object.entries({ width, height }).map(([name, value]) => ({ type: 'mdxJsxAttribute', name, value: String(value) }));
+    const size = Object.entries({ width, height }).map(([name, value]) => ({
+      type: 'mdxJsxAttribute',
+      name,
+      value: String(value),
+    }));
     (parent!.children as unknown[])[index!] = {
       type: 'mdxJsxFlowElement',
       name: 'Figure',

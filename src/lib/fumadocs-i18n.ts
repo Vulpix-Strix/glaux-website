@@ -1,7 +1,8 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 import { i18nProvider, uiTranslations } from 'fumadocs-ui/i18n';
-import { baseLocale, locales, type Locale } from '../paraglide/runtime.js';
+
 import { m } from '../paraglide/messages.js';
+import { baseLocale, locales, type Locale } from '../paraglide/runtime.js';
 
 const i18n = defineI18n({ defaultLanguage: baseLocale, languages: [...locales] });
 
@@ -35,6 +36,11 @@ export const siteI18nProvider = (locale: Locale) =>
     i18n
       .translations()
       .extend(uiTranslations())
-      .add(Object.fromEntries(locales.map((item) => [item, strings(item)])) as Record<Locale, ReturnType<typeof strings>>),
+      .add(
+        Object.fromEntries(locales.map((item) => [item, strings(item)])) as Record<
+          Locale,
+          ReturnType<typeof strings>
+        >,
+      ),
     locale,
   );

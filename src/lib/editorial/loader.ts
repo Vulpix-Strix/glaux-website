@@ -1,5 +1,6 @@
 import { notFound } from '@tanstack/react-router';
 import { articles, articleModules } from 'virtual:editorial';
+
 import type { Article, EditorialSection } from './model';
 const pending = new Map<string, ReturnType<(typeof articleModules)[string]>>();
 export function loadArticleBody(article: Article) {

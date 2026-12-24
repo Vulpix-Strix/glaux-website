@@ -1,8 +1,13 @@
+import { articles } from 'virtual:editorial';
+
+import { ArticleCard } from '@/components/editorial/cards';
 import { Container } from '@/components/site/primitives';
-import type { Locale } from '@/paraglide/runtime';
-import { m } from '@/paraglide/messages';
+import { articlesFor } from '@/lib/editorial/catalog';
 import { repositoryUrl } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+import type { Locale } from '@/paraglide/runtime';
+
 import { CartridgeGallery } from './cartridge-gallery';
 import { ConsoleOverview, MachineFacts } from './console-overview';
 import { DownloadOptions } from './download-options';
@@ -10,9 +15,6 @@ import { LearningResources } from './learning-resources';
 import { SiteFooter, SiteHeader } from './navigation';
 import { Action, CodeBlock, PixelImage, SectionHeading } from './primitives';
 import { WorkspacePreview } from './workspace-preview';
-import { articles } from 'virtual:editorial';
-import { articlesFor } from '@/lib/editorial/catalog';
-import { ArticleCard } from '@/components/editorial/cards';
 
 export function LandingPage({ lang }: { lang: Locale }) {
   const latestNews = articlesFor(articles, lang, 'news').slice(0, 3);
@@ -30,7 +32,12 @@ export function LandingPage({ lang }: { lang: Locale }) {
               <h1 id="hero-title">{m.landing_hero_title()}</h1>
               <p className="gx-lead">{m.landing_hero_lead()}</p>
               <div className="gx-actions mt-8 flex flex-wrap items-center gap-3">
-                <Action href="#download" primary large onClick={() => track('download_clicked', { source: 'hero' })}>
+                <Action
+                  href="#download"
+                  primary
+                  large
+                  onClick={() => track('download_clicked', { source: 'hero' })}
+                >
                   {m.landing_hero_cta()}
                 </Action>
                 <Action
@@ -42,7 +49,9 @@ export function LandingPage({ lang }: { lang: Locale }) {
                   {m.landing_hero_docs()}
                 </Action>
               </div>
-              {lang === 'es' && <p className="gx-small gx-docs-note">{m.landing_learn_docs_note()}</p>}
+              {lang === 'es' && (
+                <p className="gx-small gx-docs-note">{m.landing_learn_docs_note()}</p>
+              )}
               <div className="gx-hero-terminal mt-8 mb-3 max-w-90">
                 <CodeBlock code={'> new my-game\n> run'} label="new my-game / run" terminal />
               </div>
@@ -92,16 +101,17 @@ export function LandingPage({ lang }: { lang: Locale }) {
                 <h3>{m.landing_news_empty()}</h3>
                 <p>{m.landing_news_text()}</p>
                 <div className="mt-6">
-                  <Action href={repositoryUrl} onClick={() => track('github_clicked', { source: 'news_empty' })}>
+                  <Action
+                    href={repositoryUrl}
+                    onClick={() => track('github_clicked', { source: 'news_empty' })}
+                  >
                     {m.landing_news_link()}
                   </Action>
                 </div>
               </div>
             )}
             <div className="mt-6">
-              <Action href={`/${lang}/news`}>
-                {m.landing_news_browse()}
-              </Action>
+              <Action href={`/${lang}/news`}>{m.landing_news_browse()}</Action>
             </div>
           </Container>
         </section>

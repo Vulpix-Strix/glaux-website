@@ -52,7 +52,10 @@ export interface LinkContext {
  * Glaux viewer does, and the link goes to the page that exists. A fragment is checked
  * against the headings of the page it ends up on; one that names the title opens the page.
  */
-export function resolveLink(target: string, { manifest, lang, version, pageId }: LinkContext): string {
+export function resolveLink(
+  target: string,
+  { manifest, lang, version, pageId }: LinkContext,
+): string {
   if (target === '') throw new GlauxLinkError('empty-link', 'link has no target');
 
   const own = manifest.languages[lang];
@@ -66,7 +69,10 @@ export function resolveLink(target: string, { manifest, lang, version, pageId }:
     if (fragment === undefined) return { lang: found, suffix: '' };
     if (fragment === page.titleAnchor) return { lang: found, suffix: '' };
     if (!page.anchors.includes(fragment)) {
-      throw new GlauxLinkError('broken-fragment', `page ${id} has no heading with anchor #${fragment}`);
+      throw new GlauxLinkError(
+        'broken-fragment',
+        `page ${id} has no heading with anchor #${fragment}`,
+      );
     }
     return { lang: found, suffix: `#${fragment}` };
   };

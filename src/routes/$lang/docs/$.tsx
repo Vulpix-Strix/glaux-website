@@ -1,9 +1,6 @@
 import { createFileRoute, notFound, redirect, useRouterState } from '@tanstack/react-router';
-import { DocsLayout } from '@/components/layouts/docs';
 import { createServerFn } from '@tanstack/react-start';
-import { catalog, docsPages, getDocsEntry, getSource, pageId } from '@/lib/docs/source';
-import { resolveDocsPath, versionOptions } from '@/lib/docs/versions';
-import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import {
   DocsBody,
@@ -12,15 +9,19 @@ import {
   EditOnGitHub,
   MarkdownCopyButton,
 } from 'fumadocs-ui/layouts/docs/page';
-import { isPublishedLanguage } from '@/lib/i18n';
-import { appName } from '@/lib/site';
-import { getPageMarkdownUrl } from '@/lib/docs/urls';
-import { pageHead } from '@/lib/landing/metadata';
-import { isLocale } from '@/paraglide/runtime';
-import { m } from '@/paraglide/messages';
-import { useFumadocsLoader } from 'fumadocs-core/source/client';
 import { Suspense, use } from 'react';
+
 import { useMDXComponents } from '@/components/docs/mdx';
+import { DocsLayout } from '@/components/layouts/docs';
+import { catalog, docsPages, getDocsEntry, getSource, pageId } from '@/lib/docs/source';
+import { getPageMarkdownUrl } from '@/lib/docs/urls';
+import { resolveDocsPath, versionOptions } from '@/lib/docs/versions';
+import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { isPublishedLanguage } from '@/lib/i18n';
+import { pageHead } from '@/lib/landing/metadata';
+import { appName } from '@/lib/site';
+import { m } from '@/paraglide/messages';
+import { isLocale } from '@/paraglide/runtime';
 
 declare module '@tanstack/react-router' {
   interface HistoryState {
@@ -57,7 +58,8 @@ const serverLoader = createServerFn({
     if (!isPublishedLanguage(lang)) throw notFound();
     const target = resolveDocsPath(catalog, slugs, docsPages(lang));
     if (target.kind === 'not-found') throw notFound();
-    if (target.kind === 'redirect') throw redirect({ href: ['', lang, 'docs', ...target.segments].join('/'), statusCode: 307 });
+    if (target.kind === 'redirect')
+      throw redirect({ href: ['', lang, 'docs', ...target.segments].join('/'), statusCode: 307 });
 
     const { version } = target;
     const page = getSource(version).getPage(target.slugs, lang)!;
@@ -65,7 +67,10 @@ const serverLoader = createServerFn({
     const versions = versionOptions(
       catalog,
       pageId(page.path),
-      (v, id) => getSource(v).getPages(lang).find((other) => pageId(other.path) === id)?.url,
+      (v, id) =>
+        getSource(v)
+          .getPages(lang)
+          .find((other) => pageId(other.path) === id)?.url,
       (v) => ['', lang, 'docs', v, ...(pages.home(v) ?? [])].join('/'),
     );
     const commit = catalog.versions.find((v) => v.id === version)!.commit;
@@ -132,7 +137,9 @@ function Content({ version, path, markdownUrl, sourceUrl }: ContentProps) {
 }
 
 function Page() {
-  const { version, versions, title, path, pageTree, markdownUrl, sourceUrl } = useFumadocsLoader(Route.useLoaderData());
+  const { version, versions, title, path, pageTree, markdownUrl, sourceUrl } = useFumadocsLoader(
+    Route.useLoaderData(),
+  );
 
   return (
     <DocsLayout tree={pageTree} version={version} versions={versions} pageTitle={title}>

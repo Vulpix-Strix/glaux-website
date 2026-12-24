@@ -1,6 +1,6 @@
 # Glaux Website
 
-*The home of a console from a 1993 that never existed.*
+_The home of a console from a 1993 that never existed._
 
 This repository contains the official website for [Glaux G1](https://github.com/Vulpix-Strix/glaux), an open-source fantasy console developed by Vulpix Strix.
 
@@ -121,7 +121,6 @@ The website's source code is licensed under the [MIT License](LICENSE).
 
 Documentation imported from Glaux retains its original licensing and attribution. Glaux and Vulpix Strix branding, logos, and other separately identified visual assets are not automatically covered by the website's source-code license.
 
-
 ## Interface translations
 
 Site interface text lives in `messages/en.json` and `messages/es.json`, compiled by
@@ -166,7 +165,6 @@ pnpm credits:check
 ```
 
 Run `pnpm credits:sync` after changing a dependency and commit the result. CI runs `pnpm credits:check`. The npm packages are described in this repository only. `pnpm credits:glaux`, which `pnpm dev` and `pnpm build` run, reads Glaux's own credit files at the commit of the version the site shows and never edits them. See `credits/README.md` for how the data is built and how to add a missing license text.
-
 
 ## News and Blog
 

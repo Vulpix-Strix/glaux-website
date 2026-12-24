@@ -1,8 +1,10 @@
-import { Container } from '@/components/site/primitives';
-import { useState } from 'react';
-import { m } from '@/paraglide/messages';
-import type { ArtEntry } from '@/lib/credits/data';
 import { ExternalLink, TriangleAlert } from 'lucide-react';
+import { useState } from 'react';
+
+import { Container } from '@/components/site/primitives';
+import type { ArtEntry } from '@/lib/credits/data';
+import { m } from '@/paraglide/messages';
+
 import { LicenseTexts } from './license-texts';
 
 type ArtKind = 'font' | 'icons' | 'cursors' | 'palette';
@@ -43,7 +45,7 @@ function ArtCard({ entry }: { entry: ArtEntry }) {
   const [opened, setOpened] = useState(false);
   const look = artLooks[entry.name];
   return (
-    <li className="gx-credits-card min-w-0 rounded-lg border border-gx-border bg-gx-surface gx-credits-art-card flex flex-col overflow-hidden">
+    <li className="gx-credits-card gx-credits-art-card flex min-w-0 flex-col overflow-hidden rounded-lg border border-gx-border bg-gx-surface">
       <div
         className="gx-credits-preview grid h-33 place-items-center border-b border-gx-border bg-[#181215] font-gx-pixel text-[54px] leading-none text-[#dff6f5]"
         aria-hidden="true"
@@ -51,7 +53,11 @@ function ArtCard({ entry }: { entry: ArtEntry }) {
         {look?.kind === 'font' ? 'Aa' : Array.from(entry.name)[0]}
       </div>
       <div className="gx-credits-art-body grid justify-items-start gap-2 p-5">
-        {look && <span className={`gx-tag ${look.tag}`}>{m[`credits_resources_kinds_${look.kind}`]()}</span>}
+        {look && (
+          <span className={`gx-tag ${look.tag}`}>
+            {m[`credits_resources_kinds_${look.kind}`]()}
+          </span>
+        )}
         <h3>
           {entry.repository ? (
             <a href={entry.repository}>

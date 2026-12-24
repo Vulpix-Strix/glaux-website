@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
+
 import { Button } from '@/components/site/primitives';
-import { m } from '@/paraglide/messages';
-import { track } from '@/lib/posthog';
 import type { EditorialSection } from '@/lib/editorial/model';
+import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
 
 export function ReadingProgress({ title }: { title: string }) {
   const [progress, setProgress] = useState(0);

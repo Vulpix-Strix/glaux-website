@@ -1,8 +1,9 @@
 import { Container } from '@/components/site/primitives';
-import { m } from '@/paraglide/messages';
 import { consoleFacts } from '@/lib/landing/console';
 import { editorCode, languageExamples } from '@/lib/landing/examples';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+
 import { CodeBlock, Icon, SectionHeading } from './primitives';
 
 export function MachineFacts() {
@@ -34,7 +35,11 @@ export function ConsoleOverview() {
   return (
     <section className="gx-section" id="features">
       <Container className="gx-wrap">
-        <SectionHeading eyebrow={m.landing_features_eyebrow()} title={m.landing_features_title()} lead={m.landing_features_lead()} />
+        <SectionHeading
+          eyebrow={m.landing_features_eyebrow()}
+          title={m.landing_features_title()}
+          lead={m.landing_features_lead()}
+        />
         <div className="gx-split gx-feature">
           <div>
             <p className="gx-eyebrow">{m.landing_features_editor()}</p>
@@ -74,7 +79,8 @@ export function ConsoleOverview() {
             </div>
             <div>
               <p>
-                <span className="gx-tag gx-tag-gold">Rhai</span> {m.landing_features_experimental_label()}
+                <span className="gx-tag gx-tag-gold">Rhai</span>{' '}
+                {m.landing_features_experimental_label()}
               </p>
               <CodeBlock code={languageExamples.rhai} label="Rhai" />
             </div>

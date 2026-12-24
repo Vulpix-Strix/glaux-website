@@ -1,7 +1,8 @@
 import { Container } from '@/components/site/primitives';
-import { m } from '@/paraglide/messages';
 import { cartridgeFiles } from '@/lib/landing/console';
 import { drawCode, soundCode } from '@/lib/landing/examples';
+import { m } from '@/paraglide/messages';
+
 import { CodeBlock, Icon, Panel, PixelImage, SectionHeading } from './primitives';
 
 // apps/glaux/src/system/workspace/render.rs renders placeholders for Map/SFX/Music.
@@ -28,7 +29,11 @@ export function WorkspacePreview() {
   return (
     <section className="gx-section gx-surface gx-dither" id="create">
       <Container className="gx-wrap">
-        <SectionHeading eyebrow={m.landing_create_eyebrow()} title={m.landing_create_title()} lead={m.landing_create_lead()} />
+        <SectionHeading
+          eyebrow={m.landing_create_eyebrow()}
+          title={m.landing_create_title()}
+          lead={m.landing_create_lead()}
+        />
         <div className="gx-workspace-labels" aria-label={m.landing_create_hint()}>
           {workspaceTools.map(({ id, available }) => (
             <span

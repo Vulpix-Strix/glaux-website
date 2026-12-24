@@ -1,10 +1,16 @@
 import type { PostHog } from 'posthog-js';
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
-const posthog = vi.hoisted(() => ({ init: vi.fn<PostHog['init']>(), capture: vi.fn<PostHog['capture']>() }));
+const posthog = vi.hoisted(() => ({
+  init: vi.fn<PostHog['init']>(),
+  capture: vi.fn<PostHog['capture']>(),
+}));
 vi.mock('posthog-js', () => ({ default: posthog }));
 
-const env = { VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: 'test-token', VITE_PUBLIC_POSTHOG_HOST: 'https://ph.test' };
+const env = {
+  VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: 'test-token',
+  VITE_PUBLIC_POSTHOG_HOST: 'https://ph.test',
+};
 
 beforeEach(() => {
   vi.resetModules();
@@ -80,7 +86,9 @@ test('events are sent once with their own properties, and SDK failures are swall
   posthog.capture.mockImplementationOnce(() => {
     throw new Error('sdk down');
   });
-  expect(() => track('article_shared', { article_type: 'news', slug: 'a', method: 'email' })).not.toThrow();
+  expect(() =>
+    track('article_shared', { article_type: 'news', slug: 'a', method: 'email' }),
+  ).not.toThrow();
 });
 
 test('a failing init leaves tracking disabled instead of throwing', async () => {

@@ -24,7 +24,10 @@ export interface AnalyticsEvents {
   language_changed: { from_language: Language; to_language: Language };
   feature_interacted:
     | { feature: 'script_language'; action: 'select_luau' | 'select_rhai' }
-    | { feature: 'docs_version'; action: 'select_release' | 'select_prerelease' | 'select_development' };
+    | {
+        feature: 'docs_version';
+        action: 'select_release' | 'select_prerelease' | 'select_development';
+      };
 }
 
 interface PostHogConfig {
@@ -75,7 +78,10 @@ export function initializePostHog(): void {
  * Sends an event once. It does nothing during SSR, prerendering or without configuration.
  * `sendBeacon` lets events survive links that unload the page right after the click.
  */
-export function track<E extends keyof AnalyticsEvents>(event: E, properties: AnalyticsEvents[E]): void {
+export function track<E extends keyof AnalyticsEvents>(
+  event: E,
+  properties: AnalyticsEvents[E],
+): void {
   if (!enabled) return;
   try {
     posthog.capture(event, properties, { transport: 'sendBeacon' });

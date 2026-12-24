@@ -1,6 +1,7 @@
 import { articleUrl, type Article } from '@/lib/editorial/model';
-import { ArticleCard } from './cards';
 import { m } from '@/paraglide/messages';
+
+import { ArticleCard } from './cards';
 
 export function ListingSidebar({ articles: published }: { articles: Article[] }) {
   const series = [

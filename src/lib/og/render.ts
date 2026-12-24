@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+
 import { render } from 'takumi-js';
 import { Renderer } from 'takumi-js/node';
+
 import { buildCard } from './card.ts';
 import { fitTitle, type TitleFit } from './fit.ts';
 import { ogHeight, ogWidth, type OgEntry } from './model.ts';
@@ -10,10 +12,19 @@ import { fonts } from './theme.ts';
 
 const require = createRequire(import.meta.url);
 const fontFiles = [
-  [fonts.sans, require.resolve('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2')],
-  [fonts.mono, require.resolve('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')],
+  [
+    fonts.sans,
+    require.resolve('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2'),
+  ],
+  [
+    fonts.mono,
+    require.resolve('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'),
+  ],
   // The site serves this one from `public/`. Only the regular weight exists, and it is not faked bold.
-  [fonts.pixel, path.resolve(import.meta.dirname, '../../../public/fonts/pixel-code-regular.woff2')],
+  [
+    fonts.pixel,
+    path.resolve(import.meta.dirname, '../../../public/fonts/pixel-code-regular.woff2'),
+  ],
 ] as const;
 
 export interface OgImage {

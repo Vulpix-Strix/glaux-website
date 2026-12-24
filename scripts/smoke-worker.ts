@@ -1,6 +1,7 @@
 // Run after `pnpm build`: validate the built artifact in Wrangler, without deploying.
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
+
 import { pngSize } from '../src/lib/og/png.ts';
 import { startWorker } from './worker.ts';
 
@@ -124,7 +125,10 @@ try {
   const head = await request(`${docsBase}/guide`, 200, { method: 'HEAD' });
   assert.equal(await head.text(), '');
   const docs = await docsResponse.text();
-  assert.ok(docs.includes(`https://glauxconsole.dev${docsBase}/guide`), 'canonical names the version');
+  assert.ok(
+    docs.includes(`https://glauxconsole.dev${docsBase}/guide`),
+    'canonical names the version',
+  );
   assert.match(docs, /<title>.*Glaux<\/title>/);
   assert.match(docs, /id="gx-version-select"/);
   for (const [, link] of docs.matchAll(/href="\/en\/docs\/([^"/#]*)/g)) {
@@ -136,13 +140,24 @@ try {
   const markdown = await request(`${docsBase}/guide.md`);
   assert.match(markdown.headers.get('content-type')!, /text\/markdown/);
   assert.match(await markdown.text(), /^# /);
-  const negotiated = await request(`${docsBase}/guide`, 307, { headers: { Accept: 'text/markdown' } });
-  assert.equal(new URL(negotiated.headers.get('location')!, origin).pathname, `${docsBase}/guide.md`);
+  const negotiated = await request(`${docsBase}/guide`, 307, {
+    headers: { Accept: 'text/markdown' },
+  });
+  assert.equal(
+    new URL(negotiated.headers.get('location')!, origin).pathname,
+    `${docsBase}/guide.md`,
+  );
   assert.match(negotiated.headers.get('vary')!, /Accept/i);
   for (const query of ['', `&tag=${version}`]) {
     const search = await (await request(`/api/search?query=game&locale=en${query}`)).json();
-    assert.ok(Array.isArray(search) && search.length > 0, 'search returns real documentation results');
-    assert.ok(search.every((hit: { url: string }) => hit.url.startsWith(`${docsBase}/`)), 'search stays in the version');
+    assert.ok(
+      Array.isArray(search) && search.length > 0,
+      'search returns real documentation results',
+    );
+    assert.ok(
+      search.every((hit: { url: string }) => hit.url.startsWith(`${docsBase}/`)),
+      'search stays in the version',
+    );
   }
   await request('/api/search?query=game&locale=en&tag=v9.9.9', 400);
   for (const path of ['/llms.txt', '/llms-full.txt']) {

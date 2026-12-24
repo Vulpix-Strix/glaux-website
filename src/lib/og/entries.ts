@@ -1,13 +1,10 @@
 // Build-time only: reads the content tree and the compiled Paraglide messages.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+
 import { m } from '../../paraglide/messages.js';
 import { locales, isLocale, type Locale } from '../../paraglide/runtime.js';
-import {
-  loadContent,
-  resolveContentAssets,
-  type ContentAsset,
-} from '../editorial/content.ts';
+import { loadContent, resolveContentAssets, type ContentAsset } from '../editorial/content.ts';
 import { formatArticleDate } from '../editorial/format.ts';
 import { sections, type Category } from '../editorial/model.ts';
 import { docSlugs } from '../glaux/links.ts';
@@ -93,7 +90,9 @@ function articleEntries({ editorial, drafts }: OgSources): OgEntry[] {
       const [category] = article.categories;
       const cover = article.cover && assets.get(article.cover.src);
       const meta = (readTime: string) =>
-        [article.date && formatArticleDate(article.date, lang), readTime].filter(Boolean).join('  ·  ');
+        [article.date && formatArticleDate(article.date, lang), readTime]
+          .filter(Boolean)
+          .join('  ·  ');
       return {
         lang,
         page: `/${article.section}/${article.slug}`,

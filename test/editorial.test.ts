@@ -1,8 +1,9 @@
-import { expect, test } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { tempDir, writeTree } from './helpers.ts';
-import { loadContent, parseContent, resolveContentAssets } from '@/lib/editorial/content';
+
+import { expect, test } from 'vitest';
+
+import { calendarFile } from '@/lib/editorial/calendar';
 import {
   articleNeighbors,
   articleTranslations,
@@ -13,9 +14,11 @@ import {
   rssFeed,
   seriesArticles,
 } from '@/lib/editorial/catalog';
+import { loadContent, parseContent, resolveContentAssets } from '@/lib/editorial/content';
 import { articleHead } from '@/lib/editorial/metadata';
-import { calendarFile } from '@/lib/editorial/calendar';
 import type { Article } from '@/lib/editorial/model';
+
+import { tempDir, writeTree } from './helpers.ts';
 const frontmatter = (extra = '') =>
   `---\nid: example\ntitle: Test article\ndescription: Test fixture only\nstatus: published\ndate: 2026-10-01\ncategories: [devlog]\n${extra}---\n\n## A heading\n\nA paragraph for testing.\n`;
 function article(overrides: Partial<Article> = {}): Article {
@@ -63,7 +66,8 @@ test('drafts are excluded before compilation and their exclusive assets are neve
     'en/blog/private.mdx':
       frontmatter()
         .replace('id: example', 'id: private')
-        .replace('status: published', 'status: draft') + '\n![Private](asset:private/private.png)\n',
+        .replace('status: published', 'status: draft') +
+      '\n![Private](asset:private/private.png)\n',
     'assets/private/private.png': 'PRIVATE_ASSET_SENTINEL',
   });
   const published = loadContent(dir, false);
@@ -79,7 +83,10 @@ test('drafts are excluded before compilation and their exclusive assets are neve
   expect(assets.size).toBe(1);
 });
 test('asset references are valid only inside an article folder and must exist', () => {
-  const dir = writeTree(tempDir(), { 'en/blog/public.mdx': frontmatter(), 'assets/example/a.png': 'A' });
+  const dir = writeTree(tempDir(), {
+    'en/blog/public.mdx': frontmatter(),
+    'assets/example/a.png': 'A',
+  });
   const [entry] = loadContent(dir, false);
   const resolve = (body: string) => resolveContentAssets({ ...entry, body }, dir, new Map());
   expect(resolve('asset:example/a.png').body).toMatch(/^\/editorial-assets\/[a-f0-9]+-a\.png$/);
@@ -91,10 +98,15 @@ test('publishing only needs status and date: references resolve to the same URLs
   const draft = frontmatter()
     .replace('status: published\ndate: 2026-10-01\n', 'status: draft\n')
     .concat('\n![Shell](asset:example/shell.png)\n');
-  const dir = writeTree(tempDir(), { 'en/blog/example.mdx': draft, 'assets/example/shell.png': 'SHELL' });
+  const dir = writeTree(tempDir(), {
+    'en/blog/example.mdx': draft,
+    'assets/example/shell.png': 'SHELL',
+  });
   const urls = () => {
     const [entry] = loadContent(dir, true);
-    return resolveContentAssets(entry, dir, new Map()).body.match(/\/editorial-assets\/\S+\.png/)?.[0];
+    return resolveContentAssets(entry, dir, new Map()).body.match(
+      /\/editorial-assets\/\S+\.png/,
+    )?.[0];
   };
   const before = urls();
   expect(before).toBeTruthy();
@@ -109,7 +121,9 @@ test('an asset shared with a published article is public even when a draft also 
   const dir = writeTree(tempDir(), {
     'en/blog/public.mdx': frontmatter() + '\n![Shared](asset:example/shared.png)\n',
     'en/blog/private.mdx':
-      frontmatter().replace('id: example', 'id: private').replace('status: published', 'status: draft') +
+      frontmatter()
+        .replace('id: example', 'id: private')
+        .replace('status: published', 'status: draft') +
       '\n![Shared](asset:example/shared.png)\n![Own](asset:example/own.png)\n',
     'assets/example/shared.png': 'SHARED',
     'assets/example/own.png': 'OWN',
@@ -158,7 +172,10 @@ test('translations, neighbors, related entries and series preserve publication b
   const translated = article({ lang: 'es', slug: 'ejemplo' });
   const draft = article({ lang: 'es', status: 'draft' });
   const articles = [current, older, translated, draft];
-  expect(articleTranslations(articles, current).map((item) => item.slug)).toStrictEqual(['example', 'ejemplo']);
+  expect(articleTranslations(articles, current).map((item) => item.slug)).toStrictEqual([
+    'example',
+    'ejemplo',
+  ]);
   expect(articleNeighbors(articles, current).older).toBe(older);
   expect(articleNeighbors(articles, current).newer).toBe(undefined);
   expect(relatedArticles(articles, current)).toStrictEqual([older]);
@@ -189,7 +206,8 @@ test('calendar handles offsets, injection characters and UTF-8 folding', () => {
   expect(value).toMatch(/Test\\, only\\;\\n/);
   for (const line of value.split('\r\n')) expect(Buffer.byteLength(line) <= 75).toBeTruthy();
   expect(() =>
-    calendarFile({ title: 'Test', start: '2000-01-01', end: '2000-01-02', location: 'Test' })).toThrow();
+    calendarFile({ title: 'Test', start: '2000-01-01', end: '2000-01-02', location: 'Test' }),
+  ).toThrow();
 });
 test('the component demo includes every editorial block and is never publishable', () => {
   for (const lang of ['en', 'es']) {
@@ -254,11 +272,12 @@ test('development media supports bounded, open and suffix byte ranges for native
 test('search defaults do not introduce redirects on canonical list URLs', async () => {
   const { validateArticleSearch } = await import('@/lib/editorial/catalog');
   expect(validateArticleSearch({})).toStrictEqual({});
-  expect(validateArticleSearch({ q: '', category: '', page: '1', unknown: 'discard' })).toStrictEqual({});
+  expect(
+    validateArticleSearch({ q: '', category: '', page: '1', unknown: 'discard' }),
+  ).toStrictEqual({});
   expect(validateArticleSearch({ q: 'shell', category: 'devlog', page: '2' })).toStrictEqual({
     q: 'shell',
     category: 'devlog',
     page: 2,
   });
 });
-

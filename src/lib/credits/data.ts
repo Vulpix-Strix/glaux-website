@@ -1,6 +1,6 @@
-import type { Editorial } from './ron.ts';
 import type { LicenseEntry, LicenseText } from './glaux.ts';
 import type { NpmEntry } from './npm.ts';
+import type { Editorial } from './ron.ts';
 
 /** The shapes of `public/credits/*.json`, which `pnpm credits:sync` writes. */
 export interface ArtEntry extends LicenseEntry {
@@ -41,4 +41,5 @@ export function loadCredits<T>(file: string): Promise<T> {
 }
 
 /** The license texts, fetched only when a page shows one. */
-export const loadTexts = (source: TextsSource) => loadCredits<{ texts: LicenseText[] }>(`${source}-texts.json`).then((file) => file.texts);
+export const loadTexts = (source: TextsSource) =>
+  loadCredits<{ texts: LicenseText[] }>(`${source}-texts.json`).then((file) => file.texts);

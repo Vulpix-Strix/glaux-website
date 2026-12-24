@@ -1,9 +1,18 @@
-import { mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  renameSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
+
+import { DEVELOPMENT, STABLE, type Catalog, type Version } from './catalog.ts';
 import { COMMIT, fetchDocs, git } from './checkout.ts';
 import { readManifest, type Manifest } from './manifest.ts';
 import { MARKER, syncDocs } from './sync.ts';
-import { DEVELOPMENT, STABLE, type Catalog, type Version } from './catalog.ts';
 
 export { DEVELOPMENT, STABLE };
 export type { Catalog, Version, VersionKind } from './catalog.ts';
@@ -35,7 +44,11 @@ function githubSlug(repository: string): string {
  * Every release of `repository`, from the GitHub API. `token` only raises the rate limit, which
  * shared CI runners exhaust quickly without one; the releases are public either way.
  */
-export async function listReleases(repository: string, token?: string, fetchImpl: typeof fetch = fetch): Promise<Release[]> {
+export async function listReleases(
+  repository: string,
+  token?: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<Release[]> {
   const headers: Record<string, string> = {
     accept: 'application/vnd.github+json',
     'user-agent': 'glaux-website-docs-sync',
@@ -50,12 +63,17 @@ export async function listReleases(repository: string, token?: string, fetchImpl
     const response = await fetchImpl(url, { headers });
     if (!response.ok) {
       const limited = !token && (response.status === 403 || response.status === 429);
-      const hint = limited ? '; the anonymous rate limit may be exhausted, set GITHUB_TOKEN to raise it' : '';
-      throw new Error(`cannot list the releases of ${repository}: GitHub answered ${response.status} for ${url}${hint}`);
+      const hint = limited
+        ? '; the anonymous rate limit may be exhausted, set GITHUB_TOKEN to raise it'
+        : '';
+      throw new Error(
+        `cannot list the releases of ${repository}: GitHub answered ${response.status} for ${url}${hint}`,
+      );
     }
     // oxlint-disable-next-line no-await-in-loop
     const batch: unknown = await response.json();
-    if (!Array.isArray(batch)) throw new Error(`cannot list the releases of ${repository}: ${url} did not return a list`);
+    if (!Array.isArray(batch))
+      throw new Error(`cannot list the releases of ${repository}: ${url} did not return a list`);
     releases.push(...(batch as Release[]));
     if (batch.length < PAGE_SIZE) return releases;
   }
@@ -65,11 +83,14 @@ export async function listReleases(repository: string, token?: string, fetchImpl
 function remoteRefs(repository: string) {
   const tags = new Map<string, string>();
   const branches = new Map<string, string>();
-  for (const line of git(process.cwd(), 'ls-remote', '--tags', '--heads', repository).split('\n').filter(Boolean)) {
+  for (const line of git(process.cwd(), 'ls-remote', '--tags', '--heads', repository)
+    .split('\n')
+    .filter(Boolean)) {
     const [commit, ref] = line.split('\t');
     if (ref.startsWith('refs/heads/')) branches.set(ref.slice('refs/heads/'.length), commit);
     else if (ref.endsWith('^{}')) tags.set(ref.slice('refs/tags/'.length, -3), commit);
-    else if (!tags.has(ref.slice('refs/tags/'.length))) tags.set(ref.slice('refs/tags/'.length), commit);
+    else if (!tags.has(ref.slice('refs/tags/'.length)))
+      tags.set(ref.slice('refs/tags/'.length), commit);
   }
   return { tags, branches };
 }
@@ -87,7 +108,8 @@ export function discoverVersions(repository: string, releases: Release[]): Catal
 
   const versions: Version[] = published.map((release) => {
     const tag = release.tag_name;
-    if (!SAFE_TAG.test(tag) || tag === DEVELOPMENT || tag === STABLE) throw new Error(`release tag ${JSON.stringify(tag)} cannot name a documentation version`);
+    if (!SAFE_TAG.test(tag) || tag === DEVELOPMENT || tag === STABLE)
+      throw new Error(`release tag ${JSON.stringify(tag)} cannot name a documentation version`);
     const commit = tags.get(tag);
     if (!commit) throw new Error(`release ${tag} has no tag ${tag} in ${repository}`);
     return {
@@ -102,7 +124,10 @@ export function discoverVersions(repository: string, releases: Release[]): Catal
   if (!development) throw new Error(`${repository} has no ${DEVELOPMENT_BRANCH} branch`);
   versions.push({ id: DEVELOPMENT, kind: 'development', commit: development });
 
-  const preferred = versions.find((v) => v.kind === 'release') ?? versions.find((v) => v.kind === 'prerelease') ?? versions.at(-1)!;
+  const preferred =
+    versions.find((v) => v.kind === 'release') ??
+    versions.find((v) => v.kind === 'prerelease') ??
+    versions.at(-1)!;
   return { repository, default: preferred.id, versions };
 }
 
@@ -114,14 +139,25 @@ export function discoverVersions(repository: string, releases: Release[]): Catal
  * The result is built next to `outDir` and swapped in at the end. The previous output is kept
  * aside until the swap succeeds, so a failing version or swap leaves it and the cache as they were.
  */
-export function syncVersions(catalog: Catalog, cacheDir: string, outDir: string): Record<string, Manifest> {
+export function syncVersions(
+  catalog: Catalog,
+  cacheDir: string,
+  outDir: string,
+): Record<string, Manifest> {
   const staging = `${outDir}.next`;
   const previous = `${outDir}.previous`;
   // A run interrupted mid-swap left the last good output aside.
-  if (!statSync(outDir, { throwIfNoEntry: false }) && statSync(path.join(previous, MARKER), { throwIfNoEntry: false })) {
+  if (
+    !statSync(outDir, { throwIfNoEntry: false }) &&
+    statSync(path.join(previous, MARKER), { throwIfNoEntry: false })
+  ) {
     renameSync(previous, outDir);
   }
-  if (statSync(outDir, { throwIfNoEntry: false }) && !statSync(path.join(outDir, MARKER), { throwIfNoEntry: false }) && readdirSync(outDir).length > 0) {
+  if (
+    statSync(outDir, { throwIfNoEntry: false }) &&
+    !statSync(path.join(outDir, MARKER), { throwIfNoEntry: false }) &&
+    readdirSync(outDir).length > 0
+  ) {
     throw new Error(`${outDir} exists and was not generated by this script; refusing to empty it`);
   }
   rmSync(staging, { recursive: true, force: true });
@@ -130,10 +166,18 @@ export function syncVersions(catalog: Catalog, cacheDir: string, outDir: string)
   const manifests: Record<string, Manifest> = {};
   try {
     for (const version of catalog.versions) {
-      const docsDir = fetchDocs({ repository: catalog.repository, commit: version.commit }, path.join(cacheDir, version.commit));
-      manifests[version.id] = syncDocs(docsDir, path.join(staging, version.id), { source: { version: version.id, commit: version.commit } });
+      const docsDir = fetchDocs(
+        { repository: catalog.repository, commit: version.commit },
+        path.join(cacheDir, version.commit),
+      );
+      manifests[version.id] = syncDocs(docsDir, path.join(staging, version.id), {
+        source: { version: version.id, commit: version.commit },
+      });
     }
-    writeFileSync(path.join(staging, MARKER), 'Generated by scripts/sync-glaux-docs.ts. Do not edit.\n');
+    writeFileSync(
+      path.join(staging, MARKER),
+      'Generated by scripts/sync-glaux-docs.ts. Do not edit.\n',
+    );
     writeFileSync(path.join(staging, CATALOG_FILE), JSON.stringify(catalog, null, 2) + '\n');
     const hadOutput = statSync(outDir, { throwIfNoEntry: false }) !== undefined;
     if (hadOutput) renameSync(outDir, previous);
@@ -150,7 +194,8 @@ export function syncVersions(catalog: Catalog, cacheDir: string, outDir: string)
 
   const commits = new Set(catalog.versions.map((v) => v.commit));
   for (const entry of readdirSync(cacheDir)) {
-    if (!(COMMIT.test(entry) && commits.has(entry))) rmSync(path.join(cacheDir, entry), { recursive: true, force: true });
+    if (!(COMMIT.test(entry) && commits.has(entry)))
+      rmSync(path.join(cacheDir, entry), { recursive: true, force: true });
   }
   return manifests;
 }
@@ -160,14 +205,16 @@ export function readCatalog(contentDir: string): Catalog {
   try {
     return JSON.parse(readFileSync(file, 'utf8')) as Catalog;
   } catch (error) {
-    throw new Error(`cannot read the Glaux documentation catalog at ${file}; run \`pnpm docs:sync\` first (${String(error)})`, { cause: error });
+    throw new Error(
+      `cannot read the Glaux documentation catalog at ${file}; run \`pnpm docs:sync\` first (${String(error)})`,
+      { cause: error },
+    );
   }
 }
 
 export function defaultVersion(catalog: Catalog): Version {
   return catalog.versions.find((v) => v.id === catalog.default)!;
 }
-
 
 export interface SyncedPage {
   version: string;
@@ -180,8 +227,15 @@ export interface SyncedPage {
 /** Every page of every version below `contentDir`, as the manifests list them. */
 export function syncedPages(contentDir: string): SyncedPage[] {
   return readCatalog(contentDir).versions.flatMap(({ id: version }) =>
-    Object.entries(readManifest(path.join(contentDir, version, 'manifest.json')).languages).flatMap(([lang, pages]) =>
-      Object.values(pages).map(({ id, title, description }) => ({ version, lang, id, title, ...(description ? { description } : {}) })),
+    Object.entries(readManifest(path.join(contentDir, version, 'manifest.json')).languages).flatMap(
+      ([lang, pages]) =>
+        Object.values(pages).map(({ id, title, description }) => ({
+          version,
+          lang,
+          id,
+          title,
+          ...(description ? { description } : {}),
+        })),
     ),
   );
 }

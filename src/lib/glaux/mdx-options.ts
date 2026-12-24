@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
 import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
 import type { DefaultMDXOptions } from 'fumadocs-mdx/config';
 import { createHighlighter, type ShikiTransformer } from 'shiki';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import type { Pluggable } from 'unified';
+
 import { remarkGithubAlerts } from './remark-github-alerts.ts';
 import { remarkGlauxAnchors } from './remark-glaux-anchors.ts';
 import { remarkGlauxFigures } from './remark-glaux-figures.ts';

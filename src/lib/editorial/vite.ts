@@ -1,17 +1,19 @@
+import { createReadStream, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+
 import { compile } from '@mdx-js/mdx';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
-import { createReadStream, readFileSync, statSync } from 'node:fs';
+import type { Plugin } from 'vite';
+
 import { glauxCodePlugin } from '../glaux/mdx-options.ts';
 import { assetRange } from './asset-range.ts';
-import { remarkAssetSize } from './remark-asset-size.ts';
-import path from 'node:path';
-import type { Plugin } from 'vite';
 import {
   loadContent,
   resolveContentAssets,
   type ContentAsset,
   type ContentEntry,
 } from './content.ts';
+import { remarkAssetSize } from './remark-asset-size.ts';
 
 const catalogId = 'virtual:editorial';
 const bodyPrefix = 'virtual:editorial-body/';
@@ -73,7 +75,10 @@ export function editorialPlugin(contentRoot = path.resolve('content/editorial'))
       return String(
         await compile(
           { path: entry.file, value: entry.body },
-          { ...options, remarkPlugins: [...(options.remarkPlugins ?? []), [remarkAssetSize, assets]] },
+          {
+            ...options,
+            remarkPlugins: [...(options.remarkPlugins ?? []), [remarkAssetSize, assets]],
+          },
         ),
       );
     },
@@ -96,7 +101,8 @@ export function editorialPlugin(contentRoot = path.resolve('content/editorial'))
           // React instances and breaks hooks ("Invalid hook call").
           for (const environment of Object.values(server.environments))
             for (const [id, module] of environment.moduleGraph.idToModuleMap)
-              if (id.startsWith('\0virtual:editorial')) environment.moduleGraph.invalidateModule(module);
+              if (id.startsWith('\0virtual:editorial'))
+                environment.moduleGraph.invalidateModule(module);
           server.ws.send({ type: 'full-reload' });
         } catch (error) {
           server.config.logger.error(String(error));

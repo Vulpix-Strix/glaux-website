@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router';
+
 import { EditorialListing } from '@/components/editorial/listing';
 import { parseArticleSearch, validateArticleSearch } from '@/lib/editorial/catalog';
-import { isLocale } from '@/paraglide/runtime';
 import { pageHead } from '@/lib/landing/metadata';
 import { m } from '@/paraglide/messages';
+import { isLocale } from '@/paraglide/runtime';
 
 export const Route = createFileRoute('/$lang/news/')({
   validateSearch: validateArticleSearch,

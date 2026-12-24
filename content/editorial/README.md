@@ -25,8 +25,8 @@ Every article starts with a block of settings between two `---` lines:
 ```yaml
 ---
 id: my-first-article
-title: "My first article"
-description: "One or two sentences. Search results and social posts show this."
+title: 'My first article'
+description: 'One or two sentences. Search results and social posts show this.'
 status: draft
 date: 2026-11-02
 categories: [development, devlog]
@@ -43,7 +43,7 @@ series:
 ```
 
 | Setting       | What it does                                                                                                                                         |
-|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`          | Name that ties the article to its translations and to its image folder. Both language versions use the same `id`. Do not change it after publishing. |
 | `title`       | The headline.                                                                                                                                        |
 | `description` | A short summary. It can stay empty while the article is a draft, but not once published.                                                             |
@@ -92,7 +92,7 @@ The reference `asset:<id>/<file>` never changes, so you do not edit it when you 
 The cover and the link preview are separate on purpose.
 
 | `cover` | `ogImage` | Top of the article | Link preview (social networks, chat apps) |
-|---------|-----------|--------------------|-------------------------------------------|
+| ------- | --------- | ------------------ | ----------------------------------------- |
 | no      | no        | no picture         | generated card                            |
 | yes     | no        | the cover          | generated card                            |
 | yes     | yes       | the cover          | your `ogImage`                            |

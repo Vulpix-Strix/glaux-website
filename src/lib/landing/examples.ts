@@ -49,4 +49,5 @@ export const languageExamples = {
 };
 
 // The mise glaux task invokes cargo run -p glaux in Glaux's mise.toml.
-export const buildCommands = '$ git clone https://github.com/Vulpix-Strix/glaux.git\n$ cd glaux\n$ mise run glaux';
+export const buildCommands =
+  '$ git clone https://github.com/Vulpix-Strix/glaux.git\n$ cd glaux\n$ mise run glaux';

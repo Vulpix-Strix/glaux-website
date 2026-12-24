@@ -1,8 +1,9 @@
 import { createStartHandler, defaultStreamHandler } from '@tanstack/react-start/server';
 import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
-import { paraglideMiddleware } from './paraglide/server.js';
-import { isLocale } from './paraglide/runtime.js';
+
 import { isPublishedLanguage } from './lib/i18n';
+import { isLocale } from './paraglide/runtime.js';
+import { paraglideMiddleware } from './paraglide/server.js';
 
 const handleRequest = createStartHandler(defaultStreamHandler);
 

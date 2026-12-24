@@ -1,11 +1,13 @@
-import { useRef, useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
-import type { Locale } from '@/paraglide/runtime';
-import { m } from '@/paraglide/messages';
-import { documentationLinks, landingNavigation, repositoryUrl } from '@/lib/landing/navigation';
+import { useRef, useState, type ReactNode } from 'react';
+
 import { Wordmark } from '@/components/brand/wordmark';
 import { Button, Container } from '@/components/site/primitives';
+import { documentationLinks, landingNavigation, repositoryUrl } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
+import { m } from '@/paraglide/messages';
+import type { Locale } from '@/paraglide/runtime';
+
 import { Action } from './primitives';
 
 export function LanguageLink({
@@ -29,7 +31,8 @@ export function LanguageLink({
       aria-current={current === language ? 'page' : undefined}
       className="inline-grid min-h-11 min-w-11 place-items-center text-[13px] font-semibold text-gx-muted aria-current:bg-gx-accent-subtle aria-current:text-gx-text"
       onClick={(event) => {
-        if (language !== current) track('language_changed', { from_language: current, to_language: language });
+        if (language !== current)
+          track('language_changed', { from_language: current, to_language: language });
         event.currentTarget.href = `/${language}${page}${preserveHash ? window.location.hash : ''}`;
       }}
     >
@@ -123,7 +126,11 @@ export function SiteHeader({
             )}
           </div>
           {children}
-          <Action href={`${home}#download`} primary onClick={() => track('download_clicked', { source: 'header' })}>
+          <Action
+            href={`${home}#download`}
+            primary
+            onClick={() => track('download_clicked', { source: 'header' })}
+          >
             {m.landing_download()}
           </Action>
         </div>
@@ -133,13 +140,7 @@ export function SiteHeader({
 }
 const footerNav =
   'flex flex-col items-start [&_h2]:mb-3 [&_h2]:font-gx-sans [&_h2]:text-xs [&_h2]:leading-4 [&_h2]:font-bold [&_h2]:tracking-[.08em] [&_h2]:text-gx-muted [&_h2]:uppercase [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:text-[15px] [&_a]:text-gx-text';
-export function SiteFooter({
-  lang,
-  page = '',
-}: {
-  lang: Locale;
-  page?: string;
-}) {
+export function SiteFooter({ lang, page = '' }: { lang: Locale; page?: string }) {
   const home = page ? `/${lang}` : '';
   const otherLanguage = lang === 'en' ? 'es' : 'en';
   return (
@@ -175,7 +176,10 @@ export function SiteFooter({
             <h2>{m.landing_footer_project()}</h2>
             <ul>
               <li>
-                <a href={repositoryUrl} onClick={() => track('github_clicked', { source: 'footer' })}>
+                <a
+                  href={repositoryUrl}
+                  onClick={() => track('github_clicked', { source: 'footer' })}
+                >
                   GitHub
                 </a>
               </li>
@@ -198,7 +202,10 @@ export function SiteFooter({
             <h2>{m.landing_footer_site()}</h2>
             <ul>
               <li>
-                <a href={`${home}#download`} onClick={() => track('download_clicked', { source: 'footer' })}>
+                <a
+                  href={`${home}#download`}
+                  onClick={() => track('download_clicked', { source: 'footer' })}
+                >
                   {m.landing_download()}
                 </a>
               </li>
@@ -233,7 +240,8 @@ export function SiteFooter({
         <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-gx-border pt-6 text-xs leading-5 text-gx-muted [&_a]:text-gx-accent">
           <span>glauxconsole.dev · {m.landing_footer_license()}</span>
           <span>
-            {m.landing_footer_attribution()} <a href={`/${lang}/credits`}>{m.landing_footer_credits()}</a>
+            {m.landing_footer_attribution()}{' '}
+            <a href={`/${lang}/credits`}>{m.landing_footer_credits()}</a>
           </span>
         </div>
       </Container>

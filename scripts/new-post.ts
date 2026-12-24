@@ -1,7 +1,8 @@
+import path from 'node:path';
 // Usage: pnpm new:post --title "My article" [--lang es|en|both] [--section blog|news] [--id my-article]
 // Creates a draft in content/editorial. Defaults: Spanish, blog. The title is asked for when missing.
 import { createInterface } from 'node:readline/promises';
-import path from 'node:path';
+
 import { createPost, type NewPost } from '../src/lib/editorial/scaffold.ts';
 
 const root = path.join(import.meta.dirname, '../content/editorial');

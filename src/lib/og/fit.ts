@@ -1,6 +1,7 @@
-import { container } from 'takumi-js/helpers';
 import { measure } from 'takumi-js';
+import { container } from 'takumi-js/helpers';
 import type { Renderer } from 'takumi-js/node';
+
 import { titleNode, titleSlot } from './card.ts';
 import { ogHeight, ogWidth, type OgEntry } from './model.ts';
 import { minTitleSize } from './theme.ts';

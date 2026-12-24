@@ -1,7 +1,8 @@
-import { absoluteUrl } from '../site.ts';
 import { locales, type Locale } from '@/paraglide/runtime';
+
 import { m } from '../../paraglide/messages.js';
 import { ogHeight, ogImagePath, ogWidth } from '../og/model.ts';
+import { absoluteUrl } from '../site.ts';
 
 /**
  * Head tags of a page that exists in every landing language at `/{lang}{page}`; `page` is '' for the
@@ -55,14 +56,17 @@ export function pageHead(
     links: [
       { rel: 'canonical', href: absoluteUrl(`/${lang}${page}`) },
       ...languages.map((language) => ({
-        rel: 'alternate', hrefLang: language, href: absoluteUrl(`/${language}${page}`),
+        rel: 'alternate',
+        hrefLang: language,
+        href: absoluteUrl(`/${language}${page}`),
       })),
       { rel: 'alternate', hrefLang: 'x-default', href: absoluteUrl(`/en${page}`) },
     ],
   };
 }
 
-export const landingHead = (lang: Locale) => pageHead(lang, '', {
+export const landingHead = (lang: Locale) =>
+  pageHead(lang, '', {
     title: m.landing_title({}, { locale: lang }),
     description: m.landing_description({}, { locale: lang }),
   });

@@ -25,9 +25,16 @@ export function git(cwd: string, ...args: string[]): string {
       GIT_TERMINAL_PROMPT: '0',
       GIT_ASKPASS: '',
     };
-    return execFileSync('git', ['-c', 'credential.helper=', '-c', 'core.askPass=', '-c', 'http.extraHeader=', ...args], {
-      cwd, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
-    }).trim();
+    return execFileSync(
+      'git',
+      ['-c', 'credential.helper=', '-c', 'core.askPass=', '-c', 'http.extraHeader=', ...args],
+      {
+        cwd,
+        env,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    ).trim();
   } catch (error) {
     const detail = String((error as { stderr?: Buffer | string }).stderr ?? error).trim();
     throw new Error(`git ${args[0]} failed in ${cwd}: ${detail}`, { cause: error });
@@ -52,15 +59,29 @@ export function localCommit(dir: string): string | undefined {
  */
 export function fetchDocs(revision: Revision, cacheDir: string, docsOnly = true): string {
   const docs = path.join(cacheDir, 'docs');
-  const atCommit = () => existsSync(path.join(cacheDir, '.git')) && localCommit(cacheDir) === revision.commit;
-  if (!(atCommit() && statSync(docs, { throwIfNoEntry: false })?.isDirectory() && git(cacheDir, 'status', '--porcelain', '--', ...(docsOnly ? ['docs'] : [])) === '')) {
+  const atCommit = () =>
+    existsSync(path.join(cacheDir, '.git')) && localCommit(cacheDir) === revision.commit;
+  if (!(
+    atCommit() &&
+    statSync(docs, { throwIfNoEntry: false })?.isDirectory() &&
+    git(cacheDir, 'status', '--porcelain', '--', ...(docsOnly ? ['docs'] : [])) === ''
+  )) {
     rmSync(cacheDir, { recursive: true, force: true });
     mkdirSync(cacheDir, { recursive: true });
     git(cacheDir, 'init', '--quiet');
     git(cacheDir, 'remote', 'add', 'origin', revision.repository);
     if (docsOnly) git(cacheDir, 'sparse-checkout', 'set', 'docs');
     try {
-      git(cacheDir, 'fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', revision.commit);
+      git(
+        cacheDir,
+        'fetch',
+        '--quiet',
+        '--depth',
+        '1',
+        '--filter=blob:none',
+        'origin',
+        revision.commit,
+      );
       git(cacheDir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
     } catch (error) {
       rmSync(cacheDir, { recursive: true, force: true });

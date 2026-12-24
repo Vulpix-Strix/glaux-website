@@ -1,8 +1,9 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { articles } from 'virtual:editorial';
+
 import { rssFeed } from '@/lib/editorial/catalog';
-import { isLocale } from '@/paraglide/runtime';
 import { siteUrl } from '@/lib/site';
+import { isLocale } from '@/paraglide/runtime';
 export const Route = createFileRoute('/$lang/news/rss.xml')({
   server: {
     handlers: {

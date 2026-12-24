@@ -1,8 +1,11 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { expect, test } from 'vitest';
+
 import { syncDocs } from '@/lib/glaux/sync';
+
 import { digest, fixtures, glauxDocs, root, tempDir, walk, writeTree } from './helpers.ts';
 
 const haveGlaux = existsSync(glauxDocs);
@@ -27,23 +30,29 @@ test('every page of the manual is incorporated, including every published id', r
   const published = readFileSync(path.join(glauxDocs, 'ids.lock'), 'utf8')
     .split('\n')
     .filter((l) => l && !l.startsWith('#'));
-  for (const id of published) expect(manifest.languages.en[id], `published id ${id} has no page`).toBeTruthy();
+  for (const id of published)
+    expect(manifest.languages.en[id], `published id ${id} has no page`).toBeTruthy();
 });
 
-test('every glaux:// link of the manual resolves, with real headings for its fragments', real, () => {
-  const manifest = syncDocs(glauxDocs, tempDir());
-  const pages = manifest.languages.en;
-  let checked = 0;
-  for (const file of walk(path.join(glauxDocs, 'en'))) {
-    for (const [, target] of readFileSync(file, 'utf8').matchAll(/\]\(glaux:\/\/([^)\s]+)\)/g)) {
-      const [id, fragment] = target.split('#');
-      expect(pages[id], `${file}: ${target}`).toBeTruthy();
-      if (fragment) expect(pages[id].anchors.includes(fragment), `${file}: ${target}`).toBeTruthy();
-      checked++;
+test(
+  'every glaux:// link of the manual resolves, with real headings for its fragments',
+  real,
+  () => {
+    const manifest = syncDocs(glauxDocs, tempDir());
+    const pages = manifest.languages.en;
+    let checked = 0;
+    for (const file of walk(path.join(glauxDocs, 'en'))) {
+      for (const [, target] of readFileSync(file, 'utf8').matchAll(/\]\(glaux:\/\/([^)\s]+)\)/g)) {
+        const [id, fragment] = target.split('#');
+        expect(pages[id], `${file}: ${target}`).toBeTruthy();
+        if (fragment)
+          expect(pages[id].anchors.includes(fragment), `${file}: ${target}`).toBeTruthy();
+        checked++;
+      }
     }
-  }
-  expect(checked > 20).toBeTruthy();
-});
+    expect(checked > 20).toBeTruthy();
+  },
+);
 
 test('generated pages get the title as frontmatter and keep the rest of the text', () => {
   const out = tempDir();
@@ -59,7 +68,12 @@ test('tables, code blocks and alerts reach the generated files untouched', () =>
   syncDocs(fixtures, out);
   const source = readFileSync(path.join(fixtures, 'en/guide/index.md'), 'utf8');
   const page = readFileSync(path.join(out, 'en/guide/index.md'), 'utf8');
-  for (const piece of ['| `x`   | Column      |', '```luau\nlocal x = 1', '```rhai\nlet x = 1;', '> [!CAUTION]\n> Be careful.']) {
+  for (const piece of [
+    '| `x`   | Column      |',
+    '```luau\nlocal x = 1',
+    '```rhai\nlet x = 1;',
+    '> [!CAUTION]\n> Be careful.',
+  ]) {
     expect(source.includes(piece) && page.includes(piece), piece).toBeTruthy();
   }
 });
@@ -77,9 +91,15 @@ test('every folder of the manual lists exactly what it holds, guide section firs
   const out = tempDir();
   const manifest = syncDocs(glauxDocs, out);
   const lang = path.join(out, 'en');
-  const folders = [lang, ...walk(lang).filter((f) => f.endsWith('.md')).map((f) => path.dirname(f))];
+  const folders = [
+    lang,
+    ...walk(lang)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => path.dirname(f)),
+  ];
   for (const folder of new Set(folders)) {
-    const listed = JSON.parse(readFileSync(path.join(folder, 'meta.json'), 'utf8')).pages as string[];
+    const listed = JSON.parse(readFileSync(path.join(folder, 'meta.json'), 'utf8'))
+      .pages as string[];
     const held = readdirSync(folder, { withFileTypes: true })
       .filter((e) => e.isDirectory() || (e.name.endsWith('.md') && e.name !== 'index.md'))
       .map((e) => e.name.replace(/\.md$/, ''));
@@ -107,12 +127,15 @@ const english = { 'en/guide/a.md': '# A\n\nFirst.\n', 'en/guide/b.md': '# B\n\nS
 
 test('a published id without a page is an error', () => {
   const src = writeTree(tempDir(), { ...english, 'ids.lock': '# header\nguide/a\nguide/gone\n' });
-  expect(() => syncDocs(src, tempDir())).toThrow(/ids\.lock: guide\/gone was published but has no en page/);
+  expect(() => syncDocs(src, tempDir())).toThrow(
+    /ids\.lock: guide\/gone was published but has no en page/,
+  );
 });
 
 test('every problem is listed at once, with the file and line', () => {
   const src = writeTree(tempDir(), {
-    'en/a.md': '# A\n\nSee [x](glaux://missing) and\n\n[y](glaux://a#nope).\n\n[ref]: glaux://also-missing\n',
+    'en/a.md':
+      '# A\n\nSee [x](glaux://missing) and\n\n[y](glaux://a#nope).\n\n[ref]: glaux://also-missing\n',
   });
   let message = '';
   try {
@@ -127,7 +150,8 @@ test('every problem is listed at once, with the file and line', () => {
 });
 
 test('an image must be a file in assets', () => {
-  const page = '# A\n\n![ok](../../assets/a.png)\n\n![gone](../../assets/gone.png)\n\n![out](../../a.png)\n\n![web](https://example.com/a.png)\n';
+  const page =
+    '# A\n\n![ok](../../assets/a.png)\n\n![gone](../../assets/gone.png)\n\n![out](../../a.png)\n\n![web](https://example.com/a.png)\n';
   const src = writeTree(tempDir(), { 'en/guide/a.md': page, 'a.png': '', 'assets/a.png': '' });
   expect(() => syncDocs(src, tempDir())).toThrow(
     /2 problem.*\n.*en\/guide\/a\.md:5: no image at .*gone\.png.*\n.*en\/guide\/a\.md:7: no image at .*missing-image/,
@@ -158,18 +182,28 @@ test('English is required, because it is the fallback', () => {
 
 test('a translation needs an original, and untranslated pages are reported, not copied', () => {
   const out = tempDir();
-  const src = writeTree(tempDir(), { ...english, 'es/guide/a.md': '# A\n\nPrimero. Ver [b](glaux://guide/b).\n' });
+  const src = writeTree(tempDir(), {
+    ...english,
+    'es/guide/a.md': '# A\n\nPrimero. Ver [b](glaux://guide/b).\n',
+  });
   const manifest = syncDocs(src, out);
   expect(manifest.missing).toStrictEqual({ es: ['guide/b'] });
   expect(existsSync(path.join(out, 'es/guide/a.md'))).toBeTruthy();
-  expect(!existsSync(path.join(out, 'es/guide/b.md')), 'English text is not passed off as Spanish').toBeTruthy();
+  expect(
+    !existsSync(path.join(out, 'es/guide/b.md')),
+    'English text is not passed off as Spanish',
+  ).toBeTruthy();
   // The order is complete for the language, the folder file lists only what it has.
   expect(manifest.order.es).toStrictEqual(['guide/a', 'guide/b']);
-  expect(JSON.parse(readFileSync(path.join(out, 'es/guide/meta.json'), 'utf8'))).toStrictEqual({ pages: ['a'] });
+  expect(JSON.parse(readFileSync(path.join(out, 'es/guide/meta.json'), 'utf8'))).toStrictEqual({
+    pages: ['a'],
+  });
   expect(readFileSync(path.join(out, 'es/guide/a.md'), 'utf8')).toMatch(/^---\ntitle: "A"/);
 
   writeTree(src, { 'es/guide/orphan.md': '# O\n\nHuérfana.\n' });
-  expect(() => syncDocs(src, tempDir())).toThrow(/es\/guide\/orphan\.md: there is no en page with this id/);
+  expect(() => syncDocs(src, tempDir())).toThrow(
+    /es\/guide\/orphan\.md: there is no en page with this id/,
+  );
 });
 
 test('a translation may reorder what it links, using its own index', () => {

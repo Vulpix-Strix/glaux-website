@@ -1,12 +1,23 @@
-import { STABLE, latestRelease, type Catalog, type Version, type VersionKind } from '../glaux/catalog.ts';
+import {
+  STABLE,
+  latestRelease,
+  type Catalog,
+  type Version,
+  type VersionKind,
+} from '../glaux/catalog.ts';
 
 /**
  * The files of one version of the synced documentation, with paths relative to the version,
  * so the `dir` i18n parser reads their first segment as the language.
  */
-export function versionSource<S extends { files: { path: string }[] }>(source: S, version: string): S {
+export function versionSource<S extends { files: { path: string }[] }>(
+  source: S,
+  version: string,
+): S {
   const prefix = `${version}/`;
-  const files = source.files.filter((file) => file.path.startsWith(prefix)).map((file) => ({ ...file, path: file.path.slice(prefix.length) }));
+  const files = source.files
+    .filter((file) => file.path.startsWith(prefix))
+    .map((file) => ({ ...file, path: file.path.slice(prefix.length) }));
   return { ...source, files };
 }
 
@@ -27,7 +38,11 @@ export interface DocsPages {
  * URLs without a version redirect to a page that exists, and everything else is not found.
  * Every redirect names a version and a page it has, so following one never redirects again.
  */
-export function resolveDocsPath(catalog: Catalog, segments: string[], pages: DocsPages): DocsTarget {
+export function resolveDocsPath(
+  catalog: Catalog,
+  segments: string[],
+  pages: DocsPages,
+): DocsTarget {
   const [first, ...rest] = segments;
   const toPage = (version: string, slugs: string[]): DocsTarget => {
     if (pages.has(version, slugs)) return { kind: 'redirect', segments: [version, ...slugs] };
@@ -43,7 +58,8 @@ export function resolveDocsPath(catalog: Catalog, segments: string[], pages: Doc
   return toPage(catalog.default, segments);
 }
 
-export const recommended = (catalog: Catalog): Version => catalog.versions.find((v) => v.id === catalog.default)!;
+export const recommended = (catalog: Catalog): Version =>
+  catalog.versions.find((v) => v.id === catalog.default)!;
 
 export interface VersionOption {
   id: string;
@@ -66,6 +82,12 @@ export function versionOptions(
 ): VersionOption[] {
   return catalog.versions.map((v) => {
     const href = pageUrl(v.id, id);
-    return { id: v.id, kind: v.kind, recommended: v.id === catalog.default, href: href ?? homeUrl(v.id), hasPage: href !== undefined };
+    return {
+      id: v.id,
+      kind: v.kind,
+      recommended: v.id === catalog.default,
+      href: href ?? homeUrl(v.id),
+      hasPage: href !== undefined,
+    };
   });
 }

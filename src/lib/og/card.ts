@@ -1,5 +1,6 @@
-import { container, image, text } from 'takumi-js/helpers';
 import type { Declarations, Node } from 'takumi-js';
+import { container, image, text } from 'takumi-js/helpers';
+
 import { siteUrl } from '../site.ts';
 import { ogHeight, ogWidth, type OgEntry } from './model.ts';
 import { accents, colors, column, fonts, hues, layout, titleTiers, topBar } from './theme.ts';
@@ -17,7 +18,8 @@ export interface TitleSlot {
 
 const domain = new URL(siteUrl).host;
 const isDevlog = (entry: OgEntry) => entry.devlog !== undefined;
-const isApiName = (entry: OgEntry) => /^\/docs\/[^/]+\/api\//.test(entry.page) && /^[\w.:]+$/.test(entry.title);
+const isApiName = (entry: OgEntry) =>
+  /^\/docs\/[^/]+\/api\//.test(entry.page) && /^[\w.:]+$/.test(entry.title);
 // A devlog without a cover shows its number as a large numeral behind the title.
 const hasNumeral = (entry: OgEntry, withCover: boolean) => isDevlog(entry) && !withCover;
 
@@ -40,8 +42,14 @@ export function titleSlot(entry: OgEntry, withCover: boolean): TitleSlot {
     maxLines: landing ? 2 : withCover ? 5 : 4,
     height: column.body - taken,
     tiers: landing
-      ? withCover ? titleTiers.landingCover : titleTiers.landing
-      : withCover ? titleTiers.cover : numeral ? titleTiers.numeral : titleTiers.plain,
+      ? withCover
+        ? titleTiers.landingCover
+        : titleTiers.landing
+      : withCover
+        ? titleTiers.cover
+        : numeral
+          ? titleTiers.numeral
+          : titleTiers.plain,
   };
 }
 
@@ -76,53 +84,103 @@ function header(entry: OgEntry): Node {
   return flex({ alignItems: 'center', gap: 18, height: layout.header, flexShrink: 0 }, [
     ...(entry.kind === 'landing'
       ? []
-      : [text('glaux', { fontFamily: fonts.pixel, fontSize: 36, lineHeight: '36px', color: colors.text })]),
-    text(entry.path, { fontFamily: fonts.pixel, fontSize: 27, lineHeight: '27px', color: accent, whiteSpace: 'nowrap' }),
+      : [
+          text('glaux', {
+            fontFamily: fonts.pixel,
+            fontSize: 36,
+            lineHeight: '36px',
+            color: colors.text,
+          }),
+        ]),
+    text(entry.path, {
+      fontFamily: fonts.pixel,
+      fontSize: 27,
+      lineHeight: '27px',
+      color: accent,
+      whiteSpace: 'nowrap',
+    }),
     container({ style: { width: 14, height: 27, marginLeft: -12, background: accent } }),
   ]);
 }
 
 const wordmark = (): Node =>
   flex({ alignItems: 'flex-end', gap: 10 }, [
-    text('glaux', { fontFamily: fonts.pixel, fontSize: wordmarkHeight, lineHeight: `${wordmarkHeight}px`, color: colors.text }),
+    text('glaux', {
+      fontFamily: fonts.pixel,
+      fontSize: wordmarkHeight,
+      lineHeight: `${wordmarkHeight}px`,
+      color: colors.text,
+    }),
     container({ style: { width: 40, height: 72, marginBottom: 6, background: colors.cyan } }),
   ]);
 
 function footer(entry: OgEntry, withCover: boolean): Node {
   const chip = entry.category && hues[entry.category.hue];
   const showDomain = !withCover || entry.kind === 'landing';
-  return flex({ alignItems: 'center', gap: 20, height: layout.footer, marginTop: layout.footerGap, flexShrink: 0 }, [
-    ...(chip && entry.category
-      ? [
-          flex(
-            { alignItems: 'center', height: layout.footer, padding: '0 16px', borderRadius: 2, background: chip.bg },
-            [
-              text(entry.category.label, {
-                color: chip.fg,
-                fontSize: 22,
-                lineHeight: '22px',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-              }),
-            ],
-          ),
-        ]
-      : []),
-    ...(entry.meta
-      ? [text(withCover ? entry.meta.compact : entry.meta.full, { fontSize: 24, lineHeight: '28px', color: colors.muted, whiteSpace: 'nowrap' })]
-      : []),
-    container({ style: { flexGrow: 1 } }),
-    ...(showDomain
-      ? [text(domain, { fontFamily: fonts.mono, fontSize: 22, lineHeight: '28px', color: colors.muted, whiteSpace: 'nowrap' })]
-      : []),
-  ]);
+  return flex(
+    {
+      alignItems: 'center',
+      gap: 20,
+      height: layout.footer,
+      marginTop: layout.footerGap,
+      flexShrink: 0,
+    },
+    [
+      ...(chip && entry.category
+        ? [
+            flex(
+              {
+                alignItems: 'center',
+                height: layout.footer,
+                padding: '0 16px',
+                borderRadius: 2,
+                background: chip.bg,
+              },
+              [
+                text(entry.category.label, {
+                  color: chip.fg,
+                  fontSize: 22,
+                  lineHeight: '22px',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  whiteSpace: 'nowrap',
+                }),
+              ],
+            ),
+          ]
+        : []),
+      ...(entry.meta
+        ? [
+            text(withCover ? entry.meta.compact : entry.meta.full, {
+              fontSize: 24,
+              lineHeight: '28px',
+              color: colors.muted,
+              whiteSpace: 'nowrap',
+            }),
+          ]
+        : []),
+      container({ style: { flexGrow: 1 } }),
+      ...(showDomain
+        ? [
+            text(domain, {
+              fontFamily: fonts.mono,
+              fontSize: 22,
+              lineHeight: '28px',
+              color: colors.muted,
+              whiteSpace: 'nowrap',
+            }),
+          ]
+        : []),
+    ],
+  );
 }
 
 function coverFrame(file: Uint8Array): Node {
   const corner = (position: Declarations): Node =>
-    container({ style: { position: 'absolute', width: 6, height: 6, background: colors.bg, ...position } });
+    container({
+      style: { position: 'absolute', width: 6, height: 6, background: colors.bg, ...position },
+    });
   const [width, height] = layout.cover.inner;
   return flex(
     {
@@ -135,7 +193,12 @@ function coverFrame(file: Uint8Array): Node {
       background: colors.borderStrong,
     },
     [
-      image({ src: file, width, height, style: { width, height, objectFit: 'cover', imageRendering: 'pixelated' } }),
+      image({
+        src: file,
+        width,
+        height,
+        style: { width, height, objectFit: 'cover', imageRendering: 'pixelated' },
+      }),
       corner({ left: 0, top: 0 }),
       corner({ right: 0, top: 0 }),
       corner({ left: 0, bottom: 0 }),
@@ -180,20 +243,51 @@ export function buildCard(entry: OgEntry, { titleSize, cover }: CardPlan): Node 
             }),
           ]
         : []),
-      flex({ position: 'relative', flexDirection: 'column', flexGrow: 1, flexBasis: 0, minWidth: 0 }, [
-        header(entry),
-        flex({ flexDirection: 'column', justifyContent: 'flex-end', flexGrow: 1, flexBasis: 0, minHeight: 0, gap: layout.bodyGap }, [
-          ...(entry.kind === 'landing' ? [wordmark()] : []),
-          ...(isDevlog(entry)
-            ? [text(`DEVLOG #${String(entry.devlog).padStart(2, '0')}`, { fontFamily: fonts.pixel, fontSize: 36, lineHeight: '36px', color: hues.lime.fg })]
-            : []),
-          container({ style: { display: 'flex', maxWidth: slot.width }, children: [titleNode(entry, titleSize, slot.maxLines)] }),
-          ...(entry.subtitle
-            ? [text(entry.subtitle, { maxWidth: 820, fontSize: 30, lineHeight: `${subtitleLine}px`, color: colors.muted, lineClamp: subtitleLines })]
-            : []),
-        ]),
-        footer(entry, withCover),
-      ]),
+      flex(
+        { position: 'relative', flexDirection: 'column', flexGrow: 1, flexBasis: 0, minWidth: 0 },
+        [
+          header(entry),
+          flex(
+            {
+              flexDirection: 'column',
+              justifyContent: 'flex-end',
+              flexGrow: 1,
+              flexBasis: 0,
+              minHeight: 0,
+              gap: layout.bodyGap,
+            },
+            [
+              ...(entry.kind === 'landing' ? [wordmark()] : []),
+              ...(isDevlog(entry)
+                ? [
+                    text(`DEVLOG #${String(entry.devlog).padStart(2, '0')}`, {
+                      fontFamily: fonts.pixel,
+                      fontSize: 36,
+                      lineHeight: '36px',
+                      color: hues.lime.fg,
+                    }),
+                  ]
+                : []),
+              container({
+                style: { display: 'flex', maxWidth: slot.width },
+                children: [titleNode(entry, titleSize, slot.maxLines)],
+              }),
+              ...(entry.subtitle
+                ? [
+                    text(entry.subtitle, {
+                      maxWidth: 820,
+                      fontSize: 30,
+                      lineHeight: `${subtitleLine}px`,
+                      color: colors.muted,
+                      lineClamp: subtitleLines,
+                    }),
+                  ]
+                : []),
+            ],
+          ),
+          footer(entry, withCover),
+        ],
+      ),
       ...(cover ? [coverFrame(cover)] : []),
     ],
   );

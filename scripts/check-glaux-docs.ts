@@ -2,6 +2,7 @@
 // `pnpm docs:sync` wrote, each in a full checkout of its commit.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
+
 import { fetchDocs } from '../src/lib/glaux/checkout.ts';
 import { readCatalog } from '../src/lib/glaux/versions.ts';
 

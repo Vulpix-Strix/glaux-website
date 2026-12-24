@@ -1,8 +1,9 @@
+import { formatArticleDate } from '@/lib/editorial/format';
 import type { Article } from '@/lib/editorial/model';
 import { articleUrl } from '@/lib/editorial/model';
-import { EventCard } from './blocks/event';
-import { formatArticleDate } from '@/lib/editorial/format';
 import { m } from '@/paraglide/messages';
+
+import { EventCard } from './blocks/event';
 
 const categoryColors = {
   announcements: 'bg-gx-accent-subtle text-gx-accent',
@@ -99,7 +100,7 @@ export function ArticleCard({
           <span className="font-gx-pixel text-lg text-gx-muted">#{article.number}</span>
         )}
         <h2
-          className={`text-balance font-semibold tracking-tight ${featured ? 'text-3xl leading-tight sm:text-4xl' : 'text-xl leading-7'}`}
+          className={`font-semibold tracking-tight text-balance ${featured ? 'text-3xl leading-tight sm:text-4xl' : 'text-xl leading-7'}`}
         >
           <a className="hover:text-gx-accent hover:underline" href={articleUrl(article)}>
             {article.title}

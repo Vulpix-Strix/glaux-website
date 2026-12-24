@@ -1,9 +1,9 @@
+import { pageHead } from '../landing/metadata.ts';
+import { ogImagePath } from '../og/model.ts';
+import { absoluteUrl } from '../site.ts';
+import { articleTranslations } from './catalog.ts';
 import type { Article } from './model.ts';
 import { articleUrl } from './model.ts';
-import { articleTranslations } from './catalog.ts';
-import { pageHead } from '../landing/metadata.ts';
-import { absoluteUrl } from '../site.ts';
-import { ogImagePath } from '../og/model.ts';
 export function articleHead(article: Article, articles: Article[]) {
   const head = pageHead(article.lang, `/${article.section}/${article.slug}`, {
     title: `${article.title} — Glaux`,

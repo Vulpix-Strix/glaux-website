@@ -2,7 +2,9 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+
 import { parseAllDocuments } from 'yaml';
+
 import type { LicenseText } from './glaux.ts';
 
 /**
@@ -68,7 +70,12 @@ export type NpmOverrides = Record<string, OverrideText[]>;
 // ---- reading pnpm ---------------------------------------------------------------------
 
 const pnpm = (root: string, ...args: string[]) =>
-  execFileSync('pnpm', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
+  execFileSync('pnpm', args, {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 1 << 28,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
 
 export function readPnpm(root: string) {
   return {
@@ -78,7 +85,8 @@ export function readPnpm(root: string) {
   };
 }
 
-const stripParens = (license: string) => (/^\([^()]*\)$/.test(license) ? license.slice(1, -1) : license);
+const stripParens = (license: string) =>
+  /^\([^()]*\)$/.test(license) ? license.slice(1, -1) : license;
 
 function cleanRepository(url: string | undefined): string | undefined {
   if (!url) return undefined;
@@ -107,20 +115,32 @@ interface SbomComponent {
 export function readComponents(sbomJson: string, licensesJson: string): Component[] {
   const sbom = JSON.parse(sbomJson);
   const root = sbom.metadata.component['bom-ref'];
-  const direct = new Set<string>(sbom.dependencies.find((d: { ref: string }) => d.ref === root)?.dependsOn ?? []);
+  const direct = new Set<string>(
+    sbom.dependencies.find((d: { ref: string }) => d.ref === root)?.dependsOn ?? [],
+  );
 
   const dirs = new Map<string, string>();
-  for (const group of Object.values<{ name: string; versions: string[]; paths: string[] }[]>(JSON.parse(licensesJson))) {
+  for (const group of Object.values<{ name: string; versions: string[]; paths: string[] }[]>(
+    JSON.parse(licensesJson),
+  )) {
     for (const pkg of group) {
-      if (pkg.versions.length !== pkg.paths.length) throw new Error(`pnpm licenses lists ${pkg.paths.length} paths for ${pkg.versions.length} versions of ${pkg.name}`);
-      pkg.versions.forEach((version, index) => dirs.set(`${pkg.name}@${version}`, pkg.paths[index]));
+      if (pkg.versions.length !== pkg.paths.length)
+        throw new Error(
+          `pnpm licenses lists ${pkg.paths.length} paths for ${pkg.versions.length} versions of ${pkg.name}`,
+        );
+      pkg.versions.forEach((version, index) =>
+        dirs.set(`${pkg.name}@${version}`, pkg.paths[index]),
+      );
     }
   }
 
   return sbom.components.map((c: SbomComponent): Component => {
     const name = c.group ? `${c.group}/${c.name}` : c.name;
     const dir = dirs.get(`${name}@${c.version}`);
-    if (!dir) throw new Error(`${name}@${c.version} is in the SBOM but pnpm does not know where it is installed`);
+    if (!dir)
+      throw new Error(
+        `${name}@${c.version} is in the SBOM but pnpm does not know where it is installed`,
+      );
     const declared = c.licenses?.[0];
     const license = declared?.expression ?? declared?.license?.id ?? declared?.license?.name;
     if (!license) throw new Error(`${name}@${c.version} declares no license`);
@@ -130,7 +150,9 @@ export function readComponents(sbomJson: string, licensesJson: string): Componen
       version: c.version,
       license: stripParens(license),
       ...(c.authors?.[0]?.name ? { author: c.authors[0].name } : {}),
-      ...(cleanRepository(reference('vcs') ?? reference('website')) ? { repository: cleanRepository(reference('vcs') ?? reference('website')) } : {}),
+      ...(cleanRepository(reference('vcs') ?? reference('website'))
+        ? { repository: cleanRepository(reference('vcs') ?? reference('website')) }
+        : {}),
       scope: c.scope === 'excluded' ? 'dev' : 'runtime',
       direct: direct.has(c['bom-ref']),
       dir,
@@ -149,7 +171,8 @@ export function readLockfile(text: string): Lockfile {
 
 // ---- platform policy ------------------------------------------------------------------
 
-const PLATFORM = /(?<=^|[-/])(darwin|linux|linuxmusl|win32|windows|android|freebsd|openbsd|netbsd|openharmony|sunos|aix|wasm32)(?=-|$)/;
+const PLATFORM =
+  /(?<=^|[-/])(darwin|linux|linuxmusl|win32|windows|android|freebsd|openbsd|netbsd|openharmony|sunos|aix|wasm32)(?=-|$)/;
 
 /** `@esbuild/darwin-arm64` and `@esbuild/linux-x64` are both `@esbuild/<platform>`. */
 export function familyOf(name: string): string {
@@ -165,9 +188,12 @@ const allows = (list: string[] | undefined, value: string) => {
 
 /** Whether pnpm installs this package on the reference platform. */
 export const installsOnReference = (pkg: LockPackage) =>
-  allows(pkg.os, REFERENCE.os) && allows(pkg.cpu, REFERENCE.cpu) && allows(pkg.libc, REFERENCE.libc);
+  allows(pkg.os, REFERENCE.os) &&
+  allows(pkg.cpu, REFERENCE.cpu) &&
+  allows(pkg.libc, REFERENCE.libc);
 
-const isRestricted = (pkg: LockPackage) => Boolean(pkg.os?.length || pkg.cpu?.length || pkg.libc?.length);
+const isRestricted = (pkg: LockPackage) =>
+  Boolean(pkg.os?.length || pkg.cpu?.length || pkg.libc?.length);
 
 const split = (key: string) => {
   const at = key.lastIndexOf('@');
@@ -201,7 +227,8 @@ interface Candidate {
 export function chooseEntries(components: Component[], lockfile: Lockfile) {
   const key = (c: { name: string; version: string }) => `${c.name}@${c.version}`;
   const restricted = new Map<string, LockPackage>();
-  for (const [id, pkg] of Object.entries(lockfile.packages)) if (isRestricted(pkg)) restricted.set(id, pkg);
+  for (const [id, pkg] of Object.entries(lockfile.packages))
+    if (isRestricted(pkg)) restricted.set(id, pkg);
 
   const groupOf = (id: string) => {
     const { name, version } = split(id);
@@ -219,7 +246,12 @@ export function chooseEntries(components: Component[], lockfile: Lockfile) {
   for (const component of [...components].sort((a, b) => (key(a) < key(b) ? -1 : 1))) {
     const id = key(component);
     if (!restricted.has(id)) {
-      candidates.set(id, { name: component.name, version: component.version, rep: component, variants: [] });
+      candidates.set(id, {
+        name: component.name,
+        version: component.version,
+        rep: component,
+        variants: [],
+      });
       continue;
     }
     const group = groups.get(groupOf(id))!;
@@ -227,14 +259,24 @@ export function chooseEntries(components: Component[], lockfile: Lockfile) {
     if (!group.eligible) continue;
     // Several installed variants describe the same entry; the first one in order is kept.
     if (!candidates.has(`${name}@${component.version}`)) {
-      candidates.set(`${name}@${component.version}`, { name, version: component.version, rep: component, variants: [...group.variants] });
+      candidates.set(`${name}@${component.version}`, {
+        name,
+        version: component.version,
+        rep: component,
+        variants: [...group.variants],
+      });
     }
   }
   // Decided by the lockfile, not by what is installed, so every machine reports the same.
-  const omitted = [...groups].filter(([, group]) => !group.eligible).map(([id]) => id).sort();
+  const omitted = [...groups]
+    .filter(([, group]) => !group.eligible)
+    .map(([id]) => id)
+    .sort();
   for (const [id, group] of groups) {
     if (group.eligible && !candidates.has(id)) {
-      throw new Error(`${id} is installed on the reference platform but no variant of it is installed here, so its license cannot be read. Run pnpm install`);
+      throw new Error(
+        `${id} is installed on the reference platform but no variant of it is installed here, so its license cannot be read. Run pnpm install`,
+      );
     }
   }
 
@@ -254,7 +296,8 @@ export function chooseEntries(components: Component[], lockfile: Lockfile) {
   }
 
   const foldedInto = new Map<string, string>();
-  const finalHost = (id: string): string => (foldedInto.has(id) ? finalHost(foldedInto.get(id)!) : id);
+  const finalHost = (id: string): string =>
+    foldedInto.has(id) ? finalHost(foldedInto.get(id)!) : id;
   for (const [id, candidate] of candidates) {
     if (!candidate.variants.length) continue;
     const parents = [...(hosts.get(id) ?? [])].map(finalHost);
@@ -267,7 +310,9 @@ export function chooseEntries(components: Component[], lockfile: Lockfile) {
     const host = finalHost(id);
     binaries.set(host, [...(binaries.get(host) ?? []), candidates.get(id)!.name]);
   }
-  const entries = [...candidates].filter(([id]) => !foldedInto.has(id)).map(([id, c]) => ({ ...c, binaries: (binaries.get(id) ?? []).sort() }));
+  const entries = [...candidates]
+    .filter(([id]) => !foldedInto.has(id))
+    .map(([id, c]) => ({ ...c, binaries: (binaries.get(id) ?? []).sort() }));
   return { entries, omitted };
 }
 
@@ -278,11 +323,17 @@ const LEGAL_FILE = /^(licen[cs]e|copying|unlicen[cs]e|notice)([^a-z].*)?$/i;
 const clean = (content: string) => content.replace(/\r\n/g, '\n').replace(/\s+$/, '');
 
 /** The legal files a package ships. A README is never taken for one. */
-export function legalFiles(dir: string): { file: string; kind: 'license' | 'notice'; content: string }[] {
+export function legalFiles(
+  dir: string,
+): { file: string; kind: 'license' | 'notice'; content: string }[] {
   return readdirSync(dir)
     .filter((file) => LEGAL_FILE.test(file) && statSync(path.join(dir, file)).isFile())
     .sort()
-    .map((file) => ({ file, kind: /^notice/i.test(file) ? ('notice' as const) : ('license' as const), content: clean(readFileSync(path.join(dir, file), 'utf8')) }))
+    .map((file) => ({
+      file,
+      kind: /^notice/i.test(file) ? ('notice' as const) : ('license' as const),
+      content: clean(readFileSync(path.join(dir, file), 'utf8')),
+    }))
     .filter((found) => found.content !== '');
 }
 
@@ -290,15 +341,25 @@ export function parseOverrides(json: string): NpmOverrides {
   const data = JSON.parse(json);
   const out: NpmOverrides = {};
   for (const [pkg, texts] of Object.entries<Record<string, string>[]>(data.npm ?? {})) {
-    if (!Array.isArray(texts) || texts.length === 0) throw new Error(`overrides: ${pkg} needs at least one text`);
+    if (!Array.isArray(texts) || texts.length === 0)
+      throw new Error(`overrides: ${pkg} needs at least one text`);
     out[pkg] = texts.map((text) => {
       for (const field of ['kind', 'title', 'file', 'source']) {
-        if (typeof text[field] !== 'string' || text[field] === '') throw new Error(`overrides: ${pkg} has a text without \`${field}\``);
+        if (typeof text[field] !== 'string' || text[field] === '')
+          throw new Error(`overrides: ${pkg} has a text without \`${field}\``);
       }
-      if (!['license', 'notice'].includes(text.kind)) throw new Error(`overrides: ${pkg} has a text of unknown kind \`${text.kind}\``);
-      if (!/^https:\/\/\S+$/.test(text.source)) throw new Error(`overrides: the source of ${pkg} must be an https URL`);
+      if (!['license', 'notice'].includes(text.kind))
+        throw new Error(`overrides: ${pkg} has a text of unknown kind \`${text.kind}\``);
+      if (!/^https:\/\/\S+$/.test(text.source))
+        throw new Error(`overrides: the source of ${pkg} must be an https URL`);
       // `retrieved` and `note` document where the text came from and are not published.
-      return { kind: text.kind, title: text.title, ...(text.spdx ? { spdx: text.spdx } : {}), file: text.file, source: text.source };
+      return {
+        kind: text.kind,
+        title: text.title,
+        ...(text.spdx ? { spdx: text.spdx } : {}),
+        file: text.file,
+        source: text.source,
+      };
     });
   }
   return out;
@@ -315,7 +376,12 @@ export interface NpmInventory {
  * package, or taken from an override that names its official source. An entry with neither is an
  * error, and so is an override that is not needed, so none outlives a package update.
  */
-export function buildNpm(components: Component[], lockfile: Lockfile, overrides: NpmOverrides, readOverride: (file: string) => string): NpmInventory {
+export function buildNpm(
+  components: Component[],
+  lockfile: Lockfile,
+  overrides: NpmOverrides,
+  readOverride: (file: string) => string,
+): NpmInventory {
   const { entries: chosen, omitted } = chooseEntries(components, lockfile);
   const texts: NpmText[] = [];
   const known = new Map<string, number>();
@@ -331,13 +397,29 @@ export function buildNpm(components: Component[], lockfile: Lockfile, overrides:
     const id = `${name}@${version}`;
     const found = legalFiles(rep.dir);
     const override = overrides[id];
-    if (found.length && override) throw new Error(`overrides: ${id} ships its own license text, so the override is not needed`);
+    if (found.length && override)
+      throw new Error(`overrides: ${id} ships its own license text, so the override is not needed`);
     if (override) used.add(id);
     const text_ids = found.length
       ? found.map(({ file, kind, content }) =>
-          add({ kind, title: file, ...(found.length === 1 && /^[A-Za-z0-9.+-]+$/.test(rep.license) ? { spdx: rep.license } : {}), content }),
+          add({
+            kind,
+            title: file,
+            ...(found.length === 1 && /^[A-Za-z0-9.+-]+$/.test(rep.license)
+              ? { spdx: rep.license }
+              : {}),
+            content,
+          }),
         )
-      : (override ?? []).map((text) => add({ kind: text.kind, title: text.title, ...(text.spdx ? { spdx: text.spdx } : {}), content: clean(readOverride(text.file)), source: text.source }));
+      : (override ?? []).map((text) =>
+          add({
+            kind: text.kind,
+            title: text.title,
+            ...(text.spdx ? { spdx: text.spdx } : {}),
+            content: clean(readOverride(text.file)),
+            source: text.source,
+          }),
+        );
     if (text_ids.length === 0) missing.push(id);
     return {
       name,
@@ -352,8 +434,14 @@ export function buildNpm(components: Component[], lockfile: Lockfile, overrides:
     };
   });
 
-  if (missing.length) throw new Error(`no license text for ${missing.join(', ')}. Add the official text to credits/overrides.json with its source`);
+  if (missing.length)
+    throw new Error(
+      `no license text for ${missing.join(', ')}. Add the official text to credits/overrides.json with its source`,
+    );
   const stale = Object.keys(overrides).filter((id) => !used.has(id));
-  if (stale.length) throw new Error(`overrides for ${stale.join(', ')} match no package without a license text. Remove them or check the package version`);
+  if (stale.length)
+    throw new Error(
+      `overrides for ${stale.join(', ')} match no package without a license text. Remove them or check the package version`,
+    );
   return { entries, texts, omitted };
 }

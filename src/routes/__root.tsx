@@ -1,11 +1,20 @@
-import { createRootRoute, HeadContent, Outlet, Scripts, useParams, useRouterState } from '@tanstack/react-router';
-import * as React from 'react';
-import appCss from '@/styles/app.css?url';
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useParams,
+  useRouterState,
+} from '@tanstack/react-router';
 import { RootProvider } from 'fumadocs-ui/provider/tanstack';
-import { siteI18nProvider } from '@/lib/fumadocs-i18n';
-import { baseLocale, isLocale } from '@/paraglide/runtime';
-import { initializePostHog } from '@/lib/posthog';
+import * as React from 'react';
+
 import { searchVersion } from '@/lib/docs/catalog';
+import { siteI18nProvider } from '@/lib/fumadocs-i18n';
+import { initializePostHog } from '@/lib/posthog';
+import { baseLocale, isLocale } from '@/paraglide/runtime';
+
+import appCss from '@/styles/app.css?url';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -48,8 +57,12 @@ function RootComponent() {
       <head>
         <HeadContent />
       </head>
-      <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={siteI18nProvider(lang)} theme={{ hotKey: false }} search={{ options: { defaultTag: version, allowClear: false } }}>
+      <body className="flex min-h-screen flex-col">
+        <RootProvider
+          i18n={siteI18nProvider(lang)}
+          theme={{ hotKey: false }}
+          search={{ options: { defaultTag: version, allowClear: false } }}
+        >
           <Outlet />
         </RootProvider>
         <Scripts />

@@ -1,7 +1,9 @@
 // Build-time only: creates the MDX file of a new article.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { parse } from 'yaml';
+
 import { sections, type EditorialSection } from './model.ts';
 
 export const languages = ['es', 'en'] as const;
@@ -43,13 +45,15 @@ export function createPost(root: string, post: NewPost): string[] {
   const slug = slugify(title);
   if (!slugPattern.test(slug)) throw new Error('The title must contain letters or numbers');
   const id = post.id ?? slug;
-  if (!slugPattern.test(id)) throw new Error(`Invalid id: ${id}. Use lowercase letters, numbers and hyphens`);
+  if (!slugPattern.test(id))
+    throw new Error(`Invalid id: ${id}. Use lowercase letters, numbers and hyphens`);
 
   const targets = (lang === 'both' ? languages : [lang]).map((code) => {
     const dir = path.join(root, code, section);
     const file = path.join(dir, `${slug}.mdx`);
     if (existsSync(file)) throw new Error(`${file} already exists`);
-    if (existingIds(dir).has(id)) throw new Error(`The id "${id}" is already used in ${code}/${section}`);
+    if (existingIds(dir).has(id))
+      throw new Error(`The id "${id}" is already used in ${code}/${section}`);
     return { dir, file };
   });
 

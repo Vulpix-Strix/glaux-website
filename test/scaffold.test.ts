@@ -1,9 +1,12 @@
-import { expect, test } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { tempDir } from './helpers.ts';
+
+import { expect, test } from 'vitest';
+
 import { loadContent, parseContent } from '@/lib/editorial/content';
 import { createPost, slugify } from '@/lib/editorial/scaffold';
+
+import { tempDir } from './helpers.ts';
 
 const title = 'Construyendo Glaux: una consola que nunca existió';
 
@@ -16,7 +19,9 @@ test('slugs drop accents and special characters', () => {
 test('a post with only a title is a Spanish blog draft that the catalog accepts', () => {
   const root = tempDir();
   const [file] = createPost(root, { title });
-  expect(file).toBe(path.join(root, 'es/blog/construyendo-glaux-una-consola-que-nunca-existio.mdx'));
+  expect(file).toBe(
+    path.join(root, 'es/blog/construyendo-glaux-una-consola-que-nunca-existio.mdx'),
+  );
   const { article } = parseContent(file, root);
   expect(article).toMatchObject({
     id: 'construyendo-glaux-una-consola-que-nunca-existio',
@@ -42,7 +47,12 @@ test('titles with quotes and colons stay valid frontmatter', () => {
 
 test('both languages share one id, and section and id can be chosen', () => {
   const root = tempDir();
-  const files = createPost(root, { title: 'Release notes', lang: 'both', section: 'news', id: 'release-1' });
+  const files = createPost(root, {
+    title: 'Release notes',
+    lang: 'both',
+    section: 'news',
+    id: 'release-1',
+  });
   expect(files.map((file) => path.relative(root, file))).toStrictEqual([
     'es/news/release-notes.mdx',
     'en/news/release-notes.mdx',

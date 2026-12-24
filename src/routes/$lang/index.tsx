@@ -1,7 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
+
 import { LandingPage } from '@/components/landing/page';
-import { isLocale } from '@/paraglide/runtime';
 import { landingHead } from '@/lib/landing/metadata';
+import { isLocale } from '@/paraglide/runtime';
+
 import landingCss from '@/styles/landing.css?url';
 
 export const Route = createFileRoute('/$lang/')({

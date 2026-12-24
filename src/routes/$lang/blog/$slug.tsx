@@ -1,9 +1,10 @@
-import { use, Suspense } from 'react';
 import { createFileRoute } from '@tanstack/react-router';
+import { use, Suspense } from 'react';
 import { articles } from 'virtual:editorial';
+
 import { EditorialArticle } from '@/components/editorial/article';
-import { articleHead } from '@/lib/editorial/metadata';
 import { articleLoader, loadArticleBody } from '@/lib/editorial/loader';
+import { articleHead } from '@/lib/editorial/metadata';
 
 export const Route = createFileRoute('/$lang/blog/$slug')({
   loader: articleLoader('blog'),

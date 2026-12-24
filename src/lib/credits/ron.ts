@@ -16,7 +16,9 @@ export interface Editorial {
   authors: Record<string, string>;
 }
 
-export type EditorialItem = { type: 'person'; role: string; name: string } | { type: 'message'; text: string };
+export type EditorialItem =
+  | { type: 'person'; role: string; name: string }
+  | { type: 'message'; text: string };
 
 class Reader {
   at = 0;
@@ -36,7 +38,7 @@ class Reader {
       const rest = this.text.slice(this.at);
       const space = /^\s+/.exec(rest);
       if (space) this.at += space[0].length;
-      else if (rest.startsWith('//')) this.at += (rest.indexOf('\n') + 1 || rest.length);
+      else if (rest.startsWith('//')) this.at += rest.indexOf('\n') + 1 || rest.length;
       else if (rest.startsWith('/*')) {
         const end = rest.indexOf('*/');
         if (end < 0) this.fail('unterminated comment');
@@ -51,7 +53,10 @@ class Reader {
   }
 
   eat(char: string) {
-    if (this.peek() !== char) this.fail(`expected \`${char}\`, found ${this.text[this.at] ? `\`${this.text[this.at]}\`` : 'the end'}`);
+    if (this.peek() !== char)
+      this.fail(
+        `expected \`${char}\`, found ${this.text[this.at] ? `\`${this.text[this.at]}\`` : 'the end'}`,
+      );
     this.at += 1;
   }
 
@@ -74,7 +79,15 @@ class Reader {
         continue;
       }
       const escape = this.text[this.at++];
-      const simple: Record<string, string> = { n: '\n', t: '\t', r: '\r', '\\': '\\', '"': '"', "'": "'", '0': '\0' };
+      const simple: Record<string, string> = {
+        n: '\n',
+        t: '\t',
+        r: '\r',
+        '\\': '\\',
+        '"': '"',
+        "'": "'",
+        '0': '\0',
+      };
       if (escape in simple) out += simple[escape];
       else if (escape === 'u' && this.text[this.at] === '{') {
         const end = this.text.indexOf('}', this.at);
@@ -105,14 +118,17 @@ class Reader {
     }
     if (char === '{') {
       this.at += 1;
-      return { map: this.list('}', () => {
-        const key = this.string();
-        this.eat(':');
-        return [key, this.value()] as [string, Ron];
-      }) };
+      return {
+        map: this.list('}', () => {
+          const key = this.string();
+          this.eat(':');
+          return [key, this.value()] as [string, Ron];
+        }),
+      };
     }
     const name = char === '(' ? undefined : this.ident();
-    if (name === undefined && char !== '(') this.fail(`unexpected ${char ? `\`${char}\`` : 'end of file'}`);
+    if (name === undefined && char !== '(')
+      this.fail(`unexpected ${char ? `\`${char}\`` : 'end of file'}`);
     if (this.peek() !== '(') return { name: name!, args: [] };
     this.at += 1;
     // A named value is a struct when it starts with `field:` and a tuple variant otherwise.
@@ -146,7 +162,8 @@ const isStruct = (value: Ron): value is { name?: string; fields: Record<string, 
 function struct(value: Ron, allowed: string[], where: string) {
   if (!isStruct(value)) throw new Error(`credits.ron: ${where} must be a struct`);
   for (const key of Object.keys(value.fields)) {
-    if (!allowed.includes(key)) throw new Error(`credits.ron: unknown field \`${key}\` in ${where}`);
+    if (!allowed.includes(key))
+      throw new Error(`credits.ron: unknown field \`${key}\` in ${where}`);
   }
   return value;
 }
@@ -179,7 +196,12 @@ export function parseEditorial(source: string): Editorial {
         title: text(fields.title, `${where}.title`),
         items: items.map((item, at): EditorialItem => {
           const label = `${where}.items[${at}]`;
-          if (typeof item !== 'object' || Array.isArray(item) || !('name' in item) || item.name === undefined) {
+          if (
+            typeof item !== 'object' ||
+            Array.isArray(item) ||
+            !('name' in item) ||
+            item.name === undefined
+          ) {
             throw new Error(`credits.ron: ${label} must be Person(...) or Message(...)`);
           }
           if (item.name === 'Message' && 'args' in item && item.args.length === 1) {
@@ -187,12 +209,18 @@ export function parseEditorial(source: string): Editorial {
           }
           if (item.name === 'Person' && 'fields' in item) {
             const person = struct(item, ['role', 'name'], label);
-            return { type: 'person', role: text(person.fields.role, `${label}.role`), name: text(person.fields.name, `${label}.name`) };
+            return {
+              type: 'person',
+              role: text(person.fields.role, `${label}.role`),
+              name: text(person.fields.name, `${label}.name`),
+            };
           }
           throw new Error(`credits.ron: ${label} must be Person(role, name) or Message(text)`);
         }),
       };
     }),
-    authors: Object.fromEntries(authors.map.map(([name, author]) => [name, text(author, `authors["${name}"]`)])),
+    authors: Object.fromEntries(
+      authors.map.map(([name, author]) => [name, text(author, `authors["${name}"]`)]),
+    ),
   };
 }

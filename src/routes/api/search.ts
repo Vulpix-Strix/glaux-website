@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { catalog, getSource, isVersion } from '@/lib/docs/source';
 import { createFromSource } from 'fumadocs-core/search/server';
+
+import { catalog, getSource, isVersion } from '@/lib/docs/source';
 
 type SearchServer = ReturnType<typeof createFromSource>;
 const servers = new Map<string, SearchServer>();

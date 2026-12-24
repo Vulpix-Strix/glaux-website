@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+
 import type { EditorialImage } from '@/lib/editorial/model';
 import { m } from '@/paraglide/messages';
 export function ImageComparison({
@@ -18,7 +19,11 @@ export function ImageComparison({
     <figure className="not-prose my-8">
       <div
         className="relative overflow-hidden rounded-lg border border-gx-border"
-        style={before.width && before.height ? { aspectRatio: `${before.width}/${before.height}` } : undefined}
+        style={
+          before.width && before.height
+            ? { aspectRatio: `${before.width}/${before.height}` }
+            : undefined
+        }
       >
         <img
           src={before.src}
