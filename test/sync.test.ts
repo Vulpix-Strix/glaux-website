@@ -126,6 +126,22 @@ test('every problem is listed at once, with the file and line', () => {
   expect(message).toMatch(/en\/a\.md:7: .*also-missing/);
 });
 
+test('an image must be a file in assets', () => {
+  const page = '# A\n\n![ok](../../assets/a.png)\n\n![gone](../../assets/gone.png)\n\n![out](../../a.png)\n\n![web](https://example.com/a.png)\n';
+  const src = writeTree(tempDir(), { 'en/guide/a.md': page, 'a.png': '', 'assets/a.png': '' });
+  expect(() => syncDocs(src, tempDir())).toThrow(
+    /2 problem.*\n.*en\/guide\/a\.md:5: no image at .*gone\.png.*\n.*en\/guide\/a\.md:7: no image at .*missing-image/,
+  );
+});
+
+test('a figure is not the description of its page', () => {
+  const src = writeTree(tempDir(), {
+    'en/a.md': '# A\n\n![Logo](../assets/a.png)\n\nThe ![b](../assets/a.png) summary.\n',
+    'assets/a.png': '',
+  });
+  expect(syncDocs(src, tempDir()).languages.en.a.description).toBe('The b summary.');
+});
+
 test('a failed sync does not touch the earlier output', () => {
   const out = tempDir();
   syncDocs(fixtures, out);

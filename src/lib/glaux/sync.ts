@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { Definition, Heading, Root } from 'mdast';
+import type { Definition, Heading, Nodes, Root } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
@@ -33,7 +33,12 @@ interface ParsedPage {
   links: LinkRef[];
   /** Link targets that only exist as reference definitions. They are checked but order nothing. */
   definitions: LinkRef[];
+  /** The images the page names, without those on other sites. */
+  images: LinkRef[];
 }
+
+/** Whether Glaux draws `node` as a figure: a paragraph with only an image in it. */
+const isFigure = (node: Nodes) => node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image';
 
 function markdownFiles(dir: string, base = dir): string[] {
   return readdirSync(dir, { withFileTypes: true })
@@ -52,7 +57,7 @@ function parsePage(id: string, source: string, label: string): ParsedPage {
   const tree = parser.parse(source) as Root;
   const title = tree.children.find((n): n is Heading => n.type === 'heading' && n.depth === 1);
   if (!title?.position) throw new Error(`${label}: the page has no level 1 heading`);
-  const summary = tree.children.find((n) => n.type === 'paragraph');
+  const summary = tree.children.find((n) => n.type === 'paragraph' && !isFigure(n));
   // Glaux only knows the headings at the top level of the page. The first level 1 heading
   // becomes the page title, not a heading of the body.
   const headings = tree.children.filter((n): n is Heading => n.type === 'heading' && n !== title);
@@ -68,9 +73,11 @@ function parsePage(id: string, source: string, label: string): ParsedPage {
     unused.push({ target: node.url, line: node.position?.start.line ?? 0 });
   });
   const links: LinkRef[] = [];
+  const images: LinkRef[] = [];
   visit(tree, (node) => {
     const line = node.position?.start.line ?? 0;
     if (node.type === 'link') links.push({ target: node.url, line });
+    if (node.type === 'image' && !/^https?:/.test(node.url)) images.push({ target: node.url, line });
     if (node.type === 'linkReference') {
       const target = definitions.get(node.identifier);
       if (target !== undefined) links.push({ target, line });
@@ -92,6 +99,7 @@ function parsePage(id: string, source: string, label: string): ParsedPage {
     body: body.replace(/^\s+/, ''),
     links,
     definitions: unused,
+    images,
   };
 }
 
@@ -134,7 +142,7 @@ function publishedIds(sourceDir: string): string[] {
  * Fumadocs, to `out`. The source is only read. Returns what was written.
  *
  * Fails, listing every problem, when a published page is missing, a translation has
- * no original, or a link or heading fragment does not resolve.
+ * no original, or a link, heading fragment or image does not resolve.
  */
 export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions = {}): Manifest {
   if (!statSync(sourceDir, { throwIfNoEntry: false })?.isDirectory()) {
@@ -180,13 +188,19 @@ export function syncDocs(sourceDir: string, outDir: string, options: SyncOptions
       }
       manifest.missing[lang] = Object.keys(english).filter((id) => !manifest.languages[lang][id]);
     }
-    for (const [id, { links, definitions }] of Object.entries(parsed[lang])) {
+    for (const [id, { links, definitions, images }] of Object.entries(parsed[lang])) {
       for (const { target, line } of [...links, ...definitions]) {
         try {
           resolveLink(target, { manifest, lang, version: options.source?.version ?? DEVELOPMENT, pageId: id });
         } catch (error) {
           if (!(error instanceof GlauxLinkError)) throw error;
           problems.add(`${lang}/${id}.md:${line}`, `${error.message} (${error.code})`);
+        }
+      }
+      for (const { target, line } of images) {
+        const file = path.posix.join(lang, path.posix.dirname(id), decodeURI(target));
+        if (!file.startsWith('assets/') || !statSync(path.join(sourceDir, file), { throwIfNoEntry: false })?.isFile()) {
+          problems.add(`${lang}/${id}.md:${line}`, `no image at ${target} in assets/ (missing-image)`);
         }
       }
     }
