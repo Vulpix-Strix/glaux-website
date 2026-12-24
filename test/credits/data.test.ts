@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 
 import { OUT_DIR, OVERRIDES_FILE, OVERRIDES_TEXTS } from '@/lib/credits/generate';
 
-import { root } from './helpers.ts';
+import { root } from '../support/files.ts';
 
 // What is committed in public/credits. That it matches the sources is `pnpm credits:check`.
 const read = (name: string) => JSON.parse(readFileSync(path.join(root, OUT_DIR, name), 'utf8'));

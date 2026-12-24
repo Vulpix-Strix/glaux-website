@@ -7,7 +7,9 @@ import { expect, test } from 'vitest';
 import { assignAnchors, glauxAnchor } from '@/lib/glaux/anchor';
 import { syncDocs } from '@/lib/glaux/sync';
 
-import { fixtures, glauxDocs, render, tempDir } from './helpers.ts';
+import { fixtures, tempDir } from '../support/files.ts';
+import { render } from '../support/render.ts';
+import { glauxDocs } from '../support/synced.ts';
 
 const real = { skip: !existsSync(glauxDocs) };
 

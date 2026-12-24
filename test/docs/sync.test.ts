@@ -6,7 +6,8 @@ import { expect, test } from 'vitest';
 
 import { syncDocs } from '@/lib/glaux/sync';
 
-import { digest, fixtures, glauxDocs, root, tempDir, walk, writeTree } from './helpers.ts';
+import { digest, fixtures, root, tempDir, walk, writeTree } from '../support/files.ts';
+import { glauxDocs } from '../support/synced.ts';
 
 const haveGlaux = existsSync(glauxDocs);
 const real = { skip: !haveGlaux };

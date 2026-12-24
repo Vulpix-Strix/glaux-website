@@ -5,7 +5,7 @@ import { assert, expect, test } from 'vitest';
 
 import { editorialPlugin } from '@/lib/editorial/vite';
 
-import { tempDir, writeTree, root } from './helpers.ts';
+import { tempDir, writeTree, root } from '../support/files.ts';
 
 test('the production MDX pipeline compiles published articles and emits only their assets', async () => {
   const dir = writeTree(tempDir(), {

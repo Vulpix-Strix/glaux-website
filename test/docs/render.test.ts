@@ -4,7 +4,8 @@ import { expect, test } from 'vitest';
 
 import { syncDocs } from '@/lib/glaux/sync';
 
-import { fixtures, render, tempDir, writeTree } from './helpers.ts';
+import { fixtures, tempDir, writeTree } from '../support/files.ts';
+import { render } from '../support/render.ts';
 
 const out = path.join(tempDir(), 'dev');
 syncDocs(fixtures, out);

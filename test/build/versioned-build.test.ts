@@ -14,9 +14,9 @@ import { afterAll, beforeAll, expect, test } from 'vitest';
 
 import { DEVELOPMENT, discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
 
-import { gitRepository, github, release } from '../glaux-fixture.ts';
-import { fixtures, root, tempDir } from '../helpers.ts';
-import { startWorker, type LocalWorker } from './worker.ts';
+import { fixtures, root, tempDir } from '../support/files.ts';
+import { gitRepository, github, release } from '../support/git.ts';
+import { startWorker, type LocalWorker } from './serve.ts';
 
 // Builds the real site from a copy of this checkout whose documentation comes from a simulated Glaux
 // with two releases and main, then serves it. The credits of Glaux are copied from this checkout, so sync or build it first.

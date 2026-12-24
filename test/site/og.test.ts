@@ -11,7 +11,7 @@ import { ogHeight, ogImagePath, ogWidth, type OgEntry } from '@/lib/og/model';
 import { pngSize } from '@/lib/og/png';
 import { createOgRenderer } from '@/lib/og/render';
 
-import { root, tempDir, writeTree } from './helpers.ts';
+import { root, tempDir, writeTree } from '../support/files.ts';
 
 const screenshot = path.join(root, 'public/images/landing/signal-lost-gameplay.png');
 const article = (title: string, extra = '') =>

@@ -7,7 +7,7 @@ import { absoluteUrl } from '@/lib/site';
 import { m } from '@/paraglide/messages';
 import { isLocale, locales } from '@/paraglide/runtime';
 
-import { publishedDocs } from './helpers.ts';
+import { publishedDocs } from '../support/synced.ts';
 
 test('only English docs are published; the HTML shell also supports Spanish', () => {
   expect(languages).toStrictEqual(['en']);

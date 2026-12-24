@@ -4,8 +4,8 @@ import path from 'node:path';
 import { build, type Plugin } from 'vite';
 import { assert, expect, test } from 'vitest';
 
-import defineConfig from '../vite.config.ts';
-import { root } from './helpers.ts';
+import defineConfig from '../../vite.config.ts';
+import { root } from '../support/files.ts';
 
 test('the actual Vite MDX plugins compile independent content without a Glaux manifest', async () => {
   const cache = path.join(root, '.cache');

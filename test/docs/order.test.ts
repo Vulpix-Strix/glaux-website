@@ -5,7 +5,8 @@ import { expect, test } from 'vitest';
 import { folderOrders, orderPages } from '@/lib/glaux/order';
 import { syncDocs } from '@/lib/glaux/sync';
 
-import { glauxDocs, tempDir } from './helpers.ts';
+import { tempDir } from '../support/files.ts';
+import { glauxDocs } from '../support/synced.ts';
 
 // The cases mirror the tests of `order` in apps/glaux/src/system/workspace/docs/nav/tests.rs: the
 // website must list pages the way the Glaux documentation browser does.

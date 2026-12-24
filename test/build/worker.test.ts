@@ -6,8 +6,8 @@ import { loadContent, resolveContentAssets } from '@/lib/editorial/content';
 import { readCatalog } from '@/lib/glaux/versions';
 import { pngSize } from '@/lib/og/png';
 
-import { root } from '../helpers.ts';
-import { startWorker, type LocalWorker } from './worker.ts';
+import { root } from '../support/files.ts';
+import { startWorker, type LocalWorker } from './serve.ts';
 
 // Serves the output of `pnpm build` and checks the real content of the site, without deploying.
 const editorial = path.join(root, 'content/editorial');

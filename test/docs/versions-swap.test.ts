@@ -6,8 +6,8 @@ import { expect, test, vi } from 'vitest';
 
 import { DEVELOPMENT, syncVersions } from '@/lib/glaux/versions';
 
-import { gitRepository } from './glaux-fixture.ts';
-import { digest, tempDir } from './helpers.ts';
+import { digest, tempDir } from '../support/files.ts';
+import { gitRepository } from '../support/git.ts';
 
 // Fails the rename that moves the new output into place, once.
 const failing = vi.hoisted(() => ({ staging: undefined as string | undefined }));

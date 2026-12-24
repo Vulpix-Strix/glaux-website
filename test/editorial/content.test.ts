@@ -18,7 +18,7 @@ import { loadContent, parseContent, resolveContentAssets } from '@/lib/editorial
 import { articleHead } from '@/lib/editorial/metadata';
 import type { Article } from '@/lib/editorial/model';
 
-import { tempDir, writeTree } from './helpers.ts';
+import { tempDir, writeTree } from '../support/files.ts';
 const frontmatter = (extra = '') =>
   `---\nid: example\ntitle: Test article\ndescription: Test fixture only\nstatus: published\ndate: 2026-10-01\ncategories: [devlog]\n${extra}---\n\n## A heading\n\nA paragraph for testing.\n`;
 function article(overrides: Partial<Article> = {}): Article {

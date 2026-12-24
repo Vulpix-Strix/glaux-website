@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 
 import { parseEditorial, parseRon } from '@/lib/credits/ron';
 
-import { glauxCredits } from './helpers.ts';
+import { glauxCredits } from '../support/synced.ts';
 
 const SAMPLE = `// Editorial credits.
 (

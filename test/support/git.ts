@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 
 import type { Release } from '@/lib/glaux/versions';
 
-import { tempDir, writeTree } from './helpers.ts';
+import { tempDir, writeTree } from './files.ts';
 
 /** A local Git repository that answers fetches by commit hash, as GitHub does. */
 export function gitRepository() {

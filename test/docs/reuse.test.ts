@@ -8,8 +8,8 @@ import { GLAUX_FILES } from '@/lib/credits/glaux';
 import { reusableCatalog } from '@/lib/glaux/reuse';
 import { DEVELOPMENT, syncVersions, type Catalog } from '@/lib/glaux/versions';
 
-import { gitRepository } from './glaux-fixture.ts';
-import { tempDir, writeTree } from './helpers.ts';
+import { tempDir, writeTree } from '../support/files.ts';
+import { gitRepository } from '../support/git.ts';
 
 /** What a complete sync of two versions leaves. */
 function synced() {

@@ -7,7 +7,7 @@ import { familyCounts, filterEntries, licenseFamilies, licenseFamily } from '@/l
 import { pageHead } from '@/lib/landing/metadata';
 import { m } from '@/paraglide/messages';
 
-import { root } from './helpers.ts';
+import { root } from '../support/files.ts';
 
 const read = (name: string) =>
   JSON.parse(readFileSync(path.join(root, 'public/credits', name), 'utf8'));

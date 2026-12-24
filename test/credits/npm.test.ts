@@ -12,7 +12,7 @@ import {
 } from '@/lib/credits/npm';
 import type { Component, Lockfile } from '@/lib/credits/npm';
 
-import { tempDir, writeTree } from './helpers.ts';
+import { tempDir, writeTree } from '../support/files.ts';
 
 const component = (
   name: string,

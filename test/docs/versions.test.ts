@@ -11,8 +11,8 @@ import {
   syncVersions,
 } from '@/lib/glaux/versions';
 
-import { gitRepository, github, release } from './glaux-fixture.ts';
-import { digest, tempDir } from './helpers.ts';
+import { digest, tempDir } from '../support/files.ts';
+import { gitRepository, github, release } from '../support/git.ts';
 
 /** A Glaux repository with three documentation revisions: two tagged releases and `main`. */
 function glauxRepository() {

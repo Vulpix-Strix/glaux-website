@@ -6,7 +6,7 @@ import { assert, expect, test } from 'vitest';
 import { imageSize } from '@/lib/editorial/image-size';
 import { editorialPlugin } from '@/lib/editorial/vite';
 
-import { tempDir, writeTree, root } from './helpers.ts';
+import { tempDir, writeTree, root } from '../support/files.ts';
 
 function png(width: number, height: number) {
   const bytes = Buffer.alloc(33);

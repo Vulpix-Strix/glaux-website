@@ -6,7 +6,7 @@ import { expect, test } from 'vitest';
 import { loadContent, parseContent } from '@/lib/editorial/content';
 import { createPost, slugify } from '@/lib/editorial/scaffold';
 
-import { tempDir } from './helpers.ts';
+import { tempDir } from '../support/files.ts';
 
 const title = 'Construyendo Glaux: una consola que nunca existió';
 
