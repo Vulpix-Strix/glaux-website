@@ -447,20 +447,8 @@
       ]
     },
     {
-      "name": "@fumadocs/base-ui",
-      "version": "16.17.7",
-      "license": "MIT",
-      "author": "Fuma Nama",
-      "repository": "https://github.com/fuma-nama/fumadocs",
-      "scope": "runtime",
-      "direct": true,
-      "text_ids": [
-        13
-      ]
-    },
-    {
       "name": "@fumadocs/tailwind",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "license": "MIT",
       "author": "Fuma Nama",
       "repository": "https://github.com/fuma-nama/fumadocs",
@@ -483,6 +471,18 @@
       ]
     },
     {
+      "name": "@fumari/oxc-wasm",
+      "version": "0.1.0",
+      "license": "MIT",
+      "author": "Fuma Nama",
+      "repository": "https://github.com/fuma-nama/fumadocs",
+      "scope": "runtime",
+      "direct": false,
+      "text_ids": [
+        15
+      ]
+    },
+    {
       "name": "@img/colour",
       "version": "1.1.0",
       "license": "MIT",
@@ -490,7 +490,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        15
+        16
       ]
     },
     {
@@ -502,7 +502,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        16
+        17
       ]
     },
     {
@@ -514,7 +514,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        17
+        18
       ]
     },
     {
@@ -524,7 +524,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        18
+        19
       ]
     },
     {
@@ -535,7 +535,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        17
+        18
       ]
     },
     {
@@ -547,7 +547,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        19
+        20
       ]
     },
     {
@@ -559,7 +559,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        19
+        20
       ]
     },
     {
@@ -571,7 +571,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        20
+        21
       ]
     },
     {
@@ -583,7 +583,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        19
+        20
       ]
     },
     {
@@ -595,7 +595,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        19
+        20
       ]
     },
     {
@@ -607,7 +607,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        21
+        22
       ]
     },
     {
@@ -618,7 +618,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        22
+        23
       ]
     },
     {
@@ -630,7 +630,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        23
+        24
       ]
     },
     {
@@ -642,7 +642,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        24
+        25
       ]
     },
     {
@@ -654,7 +654,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        24
+        25
       ]
     },
     {
@@ -666,7 +666,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        24
+        25
       ]
     },
     {
@@ -678,7 +678,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        24
+        25
       ]
     },
     {
@@ -690,7 +690,18 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        25
+        26
+      ]
+    },
+    {
+      "name": "@pierre/highlights",
+      "version": "0.7.0",
+      "license": "Apache-2.0",
+      "scope": "runtime",
+      "direct": false,
+      "text_ids": [
+        27,
+        28
       ]
     },
     {
@@ -702,7 +713,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        26
+        29
       ]
     },
     {
@@ -714,7 +725,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        27
+        30
       ]
     },
     {
@@ -726,7 +737,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        27
+        30
       ]
     },
     {
@@ -737,7 +748,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        28
+        31
       ]
     },
     {
@@ -748,7 +759,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        28
+        31
       ]
     },
     {
@@ -759,7 +770,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        28
+        31
       ]
     },
     {
@@ -770,7 +781,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        29
+        32
       ]
     },
     {
@@ -781,91 +792,91 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        29
+        32
       ]
     },
     {
       "name": "@shikijs/core",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Pine Wu <octref@gmail.com>; Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/engine-javascript",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/engine-oniguruma",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/langs",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/primitive",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/themes",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
       "name": "@shikijs/types",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        30
+        33
       ]
     },
     {
@@ -877,7 +888,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        31
+        34
       ]
     },
     {
@@ -889,7 +900,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        32
+        35
       ]
     },
     {
@@ -901,7 +912,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -913,7 +924,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        34
+        37
       ]
     },
     {
@@ -925,7 +936,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        35
+        38
       ]
     },
     {
@@ -936,7 +947,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        36
+        39
       ]
     },
     {
@@ -947,7 +958,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        36
+        39
       ]
     },
     {
@@ -961,7 +972,7 @@
         "@tailwindcss/oxide-<platform>"
       ],
       "text_ids": [
-        36
+        39
       ]
     },
     {
@@ -972,7 +983,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        36
+        39
       ]
     },
     {
@@ -987,8 +998,8 @@
         "@takumi-rs/core-<platform>"
       ],
       "text_ids": [
-        37,
-        38
+        40,
+        41
       ]
     },
     {
@@ -1000,8 +1011,8 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        37,
-        38
+        40,
+        41
       ]
     },
     {
@@ -1013,8 +1024,8 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        37,
-        38
+        40,
+        41
       ]
     },
     {
@@ -1026,7 +1037,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1038,7 +1049,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1050,7 +1061,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1062,7 +1073,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1074,7 +1085,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1086,7 +1097,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1098,7 +1109,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        40
+        43
       ]
     },
     {
@@ -1110,7 +1121,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1122,7 +1133,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1134,7 +1145,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1146,7 +1157,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1158,7 +1169,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1170,7 +1181,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1182,7 +1193,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1194,7 +1205,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1206,7 +1217,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1218,7 +1229,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        40
+        43
       ]
     },
     {
@@ -1230,7 +1241,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        39
+        42
       ]
     },
     {
@@ -1241,7 +1252,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1252,7 +1263,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1263,7 +1274,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1274,7 +1285,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1285,7 +1296,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1296,7 +1307,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1307,7 +1318,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1318,7 +1329,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1329,7 +1340,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1340,7 +1351,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1351,7 +1362,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1362,7 +1373,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1373,7 +1384,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1384,7 +1395,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1395,7 +1406,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1406,7 +1417,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1417,7 +1428,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1428,7 +1439,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        41
+        44
       ]
     },
     {
@@ -1440,7 +1451,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        42
+        45
       ]
     },
     {
@@ -1452,7 +1463,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        43
+        46
       ]
     },
     {
@@ -1463,7 +1474,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        44
+        47
       ]
     },
     {
@@ -1474,18 +1485,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        44
-      ]
-    },
-    {
-      "name": "@yuku-toolchain/types",
-      "version": "0.19.0",
-      "license": "MIT",
-      "repository": "https://github.com/yuku-toolchain/yuku",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        45
+        47
       ]
     },
     {
@@ -1496,7 +1496,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        46
+        48
       ]
     },
     {
@@ -1507,7 +1507,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        47
+        49
       ]
     },
     {
@@ -1519,7 +1519,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        48
+        50
       ]
     },
     {
@@ -1530,7 +1530,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        49
+        51
       ]
     },
     {
@@ -1541,7 +1541,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        50
+        52
       ]
     },
     {
@@ -1553,7 +1553,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        51
+        53
       ]
     },
     {
@@ -1565,7 +1565,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        52
+        54
       ]
     },
     {
@@ -1577,7 +1577,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        53
+        55
       ]
     },
     {
@@ -1589,7 +1589,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1600,7 +1600,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        38
+        41
       ]
     },
     {
@@ -1611,7 +1611,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        55
+        57
       ]
     },
     {
@@ -1623,7 +1623,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        56
+        58
       ]
     },
     {
@@ -1635,7 +1635,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        57
+        59
       ]
     },
     {
@@ -1647,7 +1647,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1659,7 +1659,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        58
+        60
       ]
     },
     {
@@ -1670,7 +1670,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -1682,7 +1682,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1694,7 +1694,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1706,7 +1706,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1718,7 +1718,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1730,7 +1730,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        59
+        61
       ]
     },
     {
@@ -1742,7 +1742,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        60
+        62
       ]
     },
     {
@@ -1754,18 +1754,18 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        61
+        63
       ]
     },
     {
       "name": "cn",
-      "version": "0.4.0",
+      "version": "0.5.2",
       "license": "MIT",
       "repository": "https://github.com/shadcn-ui/cn",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        62
+        64
       ]
     },
     {
@@ -1777,7 +1777,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -1789,7 +1789,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -1801,7 +1801,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        66
       ]
     },
     {
@@ -1813,19 +1813,19 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        65
+        67
       ]
     },
     {
       "name": "compute-scroll-into-view",
-      "version": "3.1.1",
+      "version": "3.2.2",
       "license": "MIT",
       "author": "Cody Olsen",
       "repository": "https://github.com/scroll-into-view/compute-scroll-into-view",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        66
+        68
       ]
     },
     {
@@ -1836,7 +1836,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        67
+        69
       ]
     },
     {
@@ -1848,7 +1848,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        68
+        70
       ]
     },
     {
@@ -1859,7 +1859,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        69
+        71
       ]
     },
     {
@@ -1871,7 +1871,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        70
+        72
       ]
     },
     {
@@ -1883,7 +1883,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        71
+        73
       ]
     },
     {
@@ -1895,7 +1895,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        72
+        74
       ]
     },
     {
@@ -1907,7 +1907,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        73
+        75
       ]
     },
     {
@@ -1919,7 +1919,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -1931,7 +1931,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        77
       ]
     },
     {
@@ -1943,7 +1943,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        55
+        57
       ]
     },
     {
@@ -1955,7 +1955,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        76
+        78
       ]
     },
     {
@@ -1967,7 +1967,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        77
+        79
       ]
     },
     {
@@ -1979,7 +1979,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        78
+        80
       ]
     },
     {
@@ -1990,7 +1990,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        79
+        81
       ]
     },
     {
@@ -2002,8 +2002,8 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        38,
-        80
+        41,
+        82
       ]
     },
     {
@@ -2014,7 +2014,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        81
+        83
       ]
     },
     {
@@ -2025,7 +2025,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        81
+        83
       ]
     },
     {
@@ -2037,7 +2037,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        82
+        84
       ]
     },
     {
@@ -2049,7 +2049,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        83
+        85
       ]
     },
     {
@@ -2060,7 +2060,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        84
+        86
       ]
     },
     {
@@ -2072,7 +2072,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        85
+        87
       ]
     },
     {
@@ -2084,7 +2084,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        88
       ]
     },
     {
@@ -2096,7 +2096,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        87
+        89
       ]
     },
     {
@@ -2110,7 +2110,7 @@
         "@esbuild/<platform>"
       ],
       "text_ids": [
-        88
+        90
       ]
     },
     {
@@ -2122,7 +2122,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        61
+        63
       ]
     },
     {
@@ -2134,7 +2134,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -2146,7 +2146,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        91
       ]
     },
     {
@@ -2158,7 +2158,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2170,7 +2170,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2182,7 +2182,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2194,7 +2194,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2206,7 +2206,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        87
+        89
       ]
     },
     {
@@ -2218,7 +2218,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        91
+        93
       ]
     },
     {
@@ -2230,7 +2230,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        88
       ]
     },
     {
@@ -2242,7 +2242,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        92
+        94
       ]
     },
     {
@@ -2253,7 +2253,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        93
+        95
       ]
     },
     {
@@ -2264,7 +2264,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        94
+        96
       ]
     },
     {
@@ -2276,7 +2276,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        95
+        97
       ]
     },
     {
@@ -2288,7 +2288,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        96
+        98
       ]
     },
     {
@@ -2300,7 +2300,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        97
+        99
       ]
     },
     {
@@ -2312,7 +2312,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        98
+        100
       ]
     },
     {
@@ -2324,24 +2324,12 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        99
-      ]
-    },
-    {
-      "name": "framer-motion",
-      "version": "14.5.0",
-      "license": "MIT",
-      "author": "Matt Perry",
-      "repository": "https://github.com/motiondivision/motion/",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        100
+        101
       ]
     },
     {
       "name": "fumadocs-core",
-      "version": "16.17.7",
+      "version": "17.0.5",
       "license": "MIT",
       "author": "Fuma Nama",
       "repository": "https://github.com/fuma-nama/fumadocs",
@@ -2353,7 +2341,19 @@
     },
     {
       "name": "fumadocs-mdx",
-      "version": "15.4.9",
+      "version": "16.1.6",
+      "license": "MIT",
+      "author": "Fuma Nama",
+      "repository": "https://github.com/fuma-nama/fumadocs",
+      "scope": "runtime",
+      "direct": true,
+      "text_ids": [
+        13
+      ]
+    },
+    {
+      "name": "fumadocs-ui",
+      "version": "17.0.5",
       "license": "MIT",
       "author": "Fuma Nama",
       "repository": "https://github.com/fuma-nama/fumadocs",
@@ -2372,7 +2372,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        101
+        102
       ]
     },
     {
@@ -2384,7 +2384,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        102
+        103
       ]
     },
     {
@@ -2396,7 +2396,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        103
+        104
       ]
     },
     {
@@ -2407,7 +2407,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        104
+        105
       ]
     },
     {
@@ -2419,7 +2419,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        105
+        106
       ]
     },
     {
@@ -2431,7 +2431,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2443,19 +2443,19 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
       "name": "hast-util-to-html",
-      "version": "9.0.5",
+      "version": "9.0.7",
       "license": "MIT",
       "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
       "repository": "https://github.com/syntax-tree/hast-util-to-html",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2467,7 +2467,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2479,7 +2479,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2491,7 +2491,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2503,7 +2503,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2514,7 +2514,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        106
+        107
       ]
     },
     {
@@ -2526,7 +2526,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2538,7 +2538,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2550,7 +2550,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2562,7 +2562,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2574,7 +2574,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -2585,7 +2585,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -2596,7 +2596,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -2608,7 +2608,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        109
+        110
       ]
     },
     {
@@ -2620,7 +2620,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        110
+        111
       ]
     },
     {
@@ -2632,7 +2632,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        111
+        112
       ]
     },
     {
@@ -2644,7 +2644,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        112
+        113
       ]
     },
     {
@@ -2656,7 +2656,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        75
+        77
       ]
     },
     {
@@ -2668,7 +2668,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        113
+        114
       ]
     },
     {
@@ -2682,7 +2682,7 @@
         "lightningcss-<platform>"
       ],
       "text_ids": [
-        114
+        115
       ]
     },
     {
@@ -2694,7 +2694,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -2706,7 +2706,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
@@ -2718,7 +2718,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        117
+        118
       ]
     },
     {
@@ -2730,7 +2730,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        118
+        119
       ]
     },
     {
@@ -2739,10 +2739,10 @@
       "license": "MIT",
       "author": "Rich Harris",
       "repository": "https://github.com/Rich-Harris/magic-string",
-      "scope": "runtime",
+      "scope": "dev",
       "direct": false,
       "text_ids": [
-        118
+        119
       ]
     },
     {
@@ -2751,10 +2751,10 @@
       "license": "MIT",
       "author": "Rich Harris",
       "repository": "https://github.com/made-in-common/magic-string",
-      "scope": "dev",
+      "scope": "runtime",
       "direct": false,
       "text_ids": [
-        118
+        119
       ]
     },
     {
@@ -2766,7 +2766,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -2778,7 +2778,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2790,7 +2790,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2802,7 +2802,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2814,7 +2814,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2826,7 +2826,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2838,7 +2838,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2850,7 +2850,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2862,7 +2862,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2874,7 +2874,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2886,7 +2886,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2898,7 +2898,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2910,7 +2910,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2922,7 +2922,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -2934,7 +2934,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        119
+        120
       ]
     },
     {
@@ -2946,7 +2946,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -2958,7 +2958,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2970,7 +2970,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        54
+        56
       ]
     },
     {
@@ -2982,7 +2982,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -2994,7 +2994,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3006,7 +3006,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        88
       ]
     },
     {
@@ -3018,7 +3018,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3030,7 +3030,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3042,7 +3042,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3054,7 +3054,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3066,7 +3066,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3078,7 +3078,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3090,7 +3090,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3102,7 +3102,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3114,7 +3114,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3126,7 +3126,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        92
       ]
     },
     {
@@ -3138,7 +3138,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3150,7 +3150,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3162,7 +3162,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3174,7 +3174,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3186,7 +3186,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3198,7 +3198,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3210,7 +3210,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3222,7 +3222,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3234,7 +3234,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3246,7 +3246,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3258,7 +3258,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3270,7 +3270,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3282,7 +3282,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3294,7 +3294,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3306,7 +3306,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3318,7 +3318,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3330,7 +3330,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3342,7 +3342,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3354,7 +3354,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3366,7 +3366,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3378,7 +3378,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3390,7 +3390,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3402,7 +3402,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3427,42 +3427,6 @@
       "direct": false,
       "text_ids": [
         5
-      ]
-    },
-    {
-      "name": "motion-dom",
-      "version": "14.5.0",
-      "license": "MIT",
-      "author": "Matt Perry",
-      "repository": "https://github.com/motiondivision/motion",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        120
-      ]
-    },
-    {
-      "name": "motion-utils",
-      "version": "14.1.1",
-      "license": "MIT",
-      "author": "Matt Perry",
-      "repository": "https://github.com/motiondivision/motion",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        120
-      ]
-    },
-    {
-      "name": "motion",
-      "version": "14.5.0",
-      "license": "MIT",
-      "author": "Matt Perry",
-      "repository": "https://github.com/motiondivision/motion",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        120
       ]
     },
     {
@@ -3571,7 +3535,7 @@
         "@oxc-minify/binding-<platform>"
       ],
       "text_ids": [
-        25
+        26
       ]
     },
     {
@@ -3586,7 +3550,7 @@
         "@oxlint/binding-<platform>"
       ],
       "text_ids": [
-        25
+        26
       ]
     },
     {
@@ -3668,7 +3632,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        28
+        31
       ]
     },
     {
@@ -3893,7 +3857,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3929,7 +3893,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -3994,7 +3958,7 @@
     },
     {
       "name": "scroll-into-view-if-needed",
-      "version": "3.1.0",
+      "version": "3.2.1",
       "license": "MIT",
       "author": "Cody Olsen",
       "repository": "https://github.com/scroll-into-view/scroll-into-view-if-needed",
@@ -4013,7 +3977,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
@@ -4025,7 +3989,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
@@ -4069,14 +4033,14 @@
     },
     {
       "name": "shiki",
-      "version": "4.5.0",
+      "version": "4.8.2",
       "license": "MIT",
       "author": "Pine Wu <octref@gmail.com>; Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/shikijs/shiki",
       "scope": "runtime",
-      "direct": false,
+      "direct": true,
       "text_ids": [
-        30
+        33
       ]
     },
     {
@@ -4124,7 +4088,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -4135,7 +4099,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -4146,7 +4110,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -4158,7 +4122,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -4194,7 +4158,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        33
+        36
       ]
     },
     {
@@ -4205,7 +4169,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        36
+        39
       ]
     },
     {
@@ -4217,8 +4181,8 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        37,
-        38
+        40,
+        41
       ]
     },
     {
@@ -4250,6 +4214,18 @@
       "license": "MIT",
       "author": "James Garbutt (https://github.com/43081j)",
       "repository": "https://github.com/tinylibs/tinyexec",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        157
+      ]
+    },
+    {
+      "name": "tinyexec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "author": "James Garbutt (https://github.com/43081j)",
+      "repository": "https://github.com/tinylibs/tinyexec",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
@@ -4277,7 +4253,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -4328,7 +4304,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -4361,7 +4337,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -4397,7 +4373,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        88
       ]
     },
     {
@@ -4409,19 +4385,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        54
-      ]
-    },
-    {
-      "name": "unist-util-remove-position",
-      "version": "5.0.0",
-      "license": "MIT",
-      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
-      "repository": "https://github.com/syntax-tree/unist-util-remove-position",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        63
+        56
       ]
     },
     {
@@ -4433,7 +4397,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -4445,7 +4409,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -4457,7 +4421,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -4469,7 +4433,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -4584,7 +4548,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        76
       ]
     },
     {
@@ -4643,7 +4607,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     },
     {
@@ -4742,7 +4706,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        24
+        25
       ]
     },
     {
@@ -4754,7 +4718,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
@@ -4790,48 +4754,12 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        27
-      ]
-    },
-    {
-      "name": "yuku-analyzer",
-      "version": "0.19.0",
-      "license": "MIT",
-      "repository": "https://github.com/yuku-toolchain/yuku",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        45
-      ]
-    },
-    {
-      "name": "yuku-ast",
-      "version": "0.19.0",
-      "license": "MIT",
-      "repository": "https://github.com/yuku-toolchain/yuku",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        45
-      ]
-    },
-    {
-      "name": "yuku-core",
-      "version": "0.19.0",
-      "license": "MIT",
-      "repository": "https://github.com/yuku-toolchain/yuku",
-      "scope": "runtime",
-      "direct": false,
-      "binaries": [
-        "@yuku-core/binding-<platform>"
-      ],
-      "text_ids": [
-        45
+        30
       ]
     },
     {
       "name": "zbsearch",
-      "version": "4.0.1",
+      "version": "4.0.6",
       "license": "Apache-2.0",
       "author": "Michele Riva",
       "repository": "https://github.com/micheleriva/zbsearch",
@@ -4874,7 +4802,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        65
       ]
     }
   ],

@@ -1,7 +1,7 @@
 import { compile } from '@mdx-js/mdx';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { createReadStream, readFileSync, statSync } from 'node:fs';
-import { glauxCodeOptions } from '../glaux/mdx-options.ts';
+import { glauxCodePlugin } from '../glaux/mdx-options.ts';
 import { assetRange } from './asset-range.ts';
 import { remarkAssetSize } from './remark-asset-size.ts';
 import path from 'node:path';
@@ -65,10 +65,11 @@ export function editorialPlugin(contentRoot = path.resolve('content/editorial'))
       if (!entry) throw new Error('Unknown or unpublished editorial module');
       const options = await applyMdxPreset({
         remarkImageOptions: false,
-        rehypeCodeOptions: glauxCodeOptions,
+        rehypeCodeOptions: false,
+        rehypePlugins: [glauxCodePlugin],
         remarkHeadingOptions: { generateToc: true },
         remarkNpmOptions: false,
-      })('bundler');
+      })();
       return String(
         await compile(
           { path: entry.file, value: entry.body },

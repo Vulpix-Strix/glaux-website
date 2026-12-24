@@ -97,7 +97,7 @@ const creditsEditorial = (): Plugin => {
     },
     test: {
       // Its image viewer imports CSS, which only Vite can load.
-      server: { deps: { inline: [/@fumadocs\/base-ui/] } },
+      server: { deps: { inline: [/fumadocs-ui/] } },
     },
     resolve: {
       tsconfigPaths: true,

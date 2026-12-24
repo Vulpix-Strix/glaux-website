@@ -1,46 +1,6 @@
 {
   "$comment": "Texts for npm packages that ship none. Each one is copied unchanged from the official repository of the package, at a commit pinned in `source`. See credits/README.md.",
   "npm": {
-    "yuku-core@0.19.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE",
-        "spdx": "MIT",
-        "file": "yuku-LICENSE.txt",
-        "source": "https://github.com/yuku-toolchain/yuku/blob/f8496bd8dfd52ae528ade3bfe4c1ea57d1bde635/LICENSE",
-        "retrieved": "2026-10-28"
-      }
-    ],
-    "yuku-ast@0.19.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE",
-        "spdx": "MIT",
-        "file": "yuku-LICENSE.txt",
-        "source": "https://github.com/yuku-toolchain/yuku/blob/f8496bd8dfd52ae528ade3bfe4c1ea57d1bde635/LICENSE",
-        "retrieved": "2026-10-28"
-      }
-    ],
-    "yuku-analyzer@0.19.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE",
-        "spdx": "MIT",
-        "file": "yuku-LICENSE.txt",
-        "source": "https://github.com/yuku-toolchain/yuku/blob/f8496bd8dfd52ae528ade3bfe4c1ea57d1bde635/LICENSE",
-        "retrieved": "2026-10-28"
-      }
-    ],
-    "@yuku-toolchain/types@0.19.0": [
-      {
-        "kind": "license",
-        "title": "LICENSE",
-        "spdx": "MIT",
-        "file": "yuku-LICENSE.txt",
-        "source": "https://github.com/yuku-toolchain/yuku/blob/f8496bd8dfd52ae528ade3bfe4c1ea57d1bde635/LICENSE",
-        "retrieved": "2026-10-28"
-      }
-    ],
     "react-remove-scroll-bar@2.3.8": [
       {
         "kind": "license",
@@ -275,6 +235,16 @@
         "spdx": "Apache-2.0",
         "file": "workers-sdk-LICENSE-APACHE.txt",
         "source": "https://github.com/cloudflare/workers-sdk/blob/5ef4788da6772ffaf71be38a9f3726126803e417/LICENSE-APACHE",
+        "retrieved": "2026-12-24"
+      }
+    ],
+    "fumadocs-ui@17.0.5": [
+      {
+        "kind": "license",
+        "title": "LICENSE",
+        "spdx": "MIT",
+        "file": "fumadocs-LICENSE.txt",
+        "source": "https://github.com/fuma-nama/fumadocs/blob/789e95aef0cba017f2dbee1e92d4ae24f8f4b235/LICENSE",
         "retrieved": "2026-12-24"
       }
     ]

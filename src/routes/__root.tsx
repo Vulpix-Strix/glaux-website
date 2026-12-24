@@ -49,7 +49,7 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={siteI18nProvider(lang)} search={{ options: { defaultTag: version, allowClear: false } }}>
+        <RootProvider i18n={siteI18nProvider(lang)} theme={{ hotKey: false }} search={{ options: { defaultTag: version, allowClear: false } }}>
           <Outlet />
         </RootProvider>
         <Scripts />

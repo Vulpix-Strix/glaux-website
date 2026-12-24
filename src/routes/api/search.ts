@@ -9,10 +9,7 @@ const servers = new Map<string, SearchServer>();
 function searchServer(version: string): SearchServer {
   let server = servers.get(version);
   if (!server) {
-    server = createFromSource(getSource(version), {
-      // https://docs.orama.com/docs/orama-js/supported-languages
-      localeMap: { en: { language: 'english' } },
-    });
+    server = createFromSource(getSource(version));
     servers.set(version, server);
   }
   return server;

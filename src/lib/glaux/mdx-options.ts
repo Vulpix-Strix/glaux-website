@@ -1,7 +1,11 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
-import type { DefaultMDXOptions, MDXPresetOptions } from 'fumadocs-mdx/config';
+import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
+import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
+import type { DefaultMDXOptions } from 'fumadocs-mdx/config';
+import { createHighlighter, type ShikiTransformer } from 'shiki';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import type { Pluggable } from 'unified';
 import { remarkGithubAlerts } from './remark-github-alerts.ts';
 import { remarkGlauxAnchors } from './remark-glaux-anchors.ts';
 import { remarkGlauxFigures } from './remark-glaux-figures.ts';
@@ -15,28 +19,42 @@ const rhaiGrammar = JSON.parse(
   readFileSync(path.join(import.meta.dirname, 'grammars/rhai.tmLanguage.json'), 'utf8'),
 );
 
-/** Syntax highlighting shared by the imported manual and local editorial MDX. */
-export const glauxCodeOptions: DefaultMDXOptions['rehypeCodeOptions'] = {
-  ...rehypeCodeDefaultOptions,
-  langs: [{ ...rhaiGrammar, name: 'rhai' }],
-  // The page tells Luau and Rhai samples apart by this attribute.
-  transformers: [
-    ...(rehypeCodeDefaultOptions.transformers ?? []),
-    {
-      pre(node) {
-        node.properties['data-language'] = this.options.lang;
-      },
-    },
-  ],
+// Fumadocs highlights with Highlights by default, which cannot load a TextMate grammar.
+const highlighter = createShikiHighlighter(
+  () =>
+    createHighlighter({
+      themes: [],
+      langs: [{ ...rhaiGrammar, name: 'rhai' }],
+      engine: createJavaScriptRegexEngine(),
+    }),
+  { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+);
+
+/** The page tells Luau and Rhai samples apart by this attribute. */
+const languageAttribute: ShikiTransformer = {
+  pre(node) {
+    node.properties['data-language'] = this.options.lang;
+  },
 };
+
+/**
+ * Syntax highlighting shared by the imported manual and local editorial MDX. It replaces the
+ * plugin of the Fumadocs preset, which `rehypeCodeOptions: false` turns off.
+ */
+export const glauxCodePlugin: Pluggable = [
+  rehypeCodeFromHighlighter,
+  ({ transformers }: { transformers: ShikiTransformer[] }) =>
+    highlighter.override({ transformers: [...transformers, languageAttribute] }),
+];
 
 /**
  * MDX options for the Glaux pages below `contentDir`, which holds one directory per version.
  * Fumadocs adds its own plugins (GFM, headings, code) around these.
  */
-export function glauxMdxOptions(contentDir: string): MDXPresetOptions {
+export function glauxMdxOptions(contentDir: string): DefaultMDXOptions {
   return {
-    rehypeCodeOptions: glauxCodeOptions,
+    rehypeCodeOptions: false,
+    rehypePlugins: [glauxCodePlugin],
     // Glaux images are local files; never fetch a remote one to measure it during a build.
     remarkImageOptions: { external: false },
     remarkPlugins: [

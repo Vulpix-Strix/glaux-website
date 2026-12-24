@@ -62,7 +62,11 @@ export const digest = (dir: string) =>
  * Fumadocs' components. `versionDir` is the output of `syncDocs`, read as one version of its parent.
  */
 export async function render(versionDir: string, id: string, lang = 'en') {
-  const options = await applyMdxPreset(glauxMdxOptions(path.dirname(versionDir)))('runtime');
+  const options = await applyMdxPreset({
+    ...glauxMdxOptions(path.dirname(versionDir)),
+    // `evaluate` has no bundler to import the images, so they keep their URL.
+    remarkImageOptions: { external: false, useImport: false },
+  })();
   const file = path.join(versionDir, lang, `${id}.md`);
   const { default: Content } = await evaluate(
     // The loader that compiles the site's pages has taken the frontmatter off by now.
