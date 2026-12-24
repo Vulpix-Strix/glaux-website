@@ -43,7 +43,6 @@ test('the first holder of an anchor keeps it and repeats get another unique id',
   const { anchors, ids, title } = assignAnchors('Title', ['Same', 'Same', 'Same 2', 'Same']);
   expect(title).toBe('title');
   expect(anchors).toStrictEqual(['same', 'same-2']);
-  // `same-2` is a real heading, so the repeats skip it.
   expect(ids).toStrictEqual(['same', 'same-3', 'same-2', 'same-4']);
 });
 
@@ -85,7 +84,7 @@ test('the rendered headings carry the ids Glaux computes', async () => {
   expect(id("Don(?:'|&#x27;)t panic")).toBe('don-t-panic');
   expect(id('snake_case_name')).toBe('snake-case-name');
   expect(id('Año nuevo')).toBe('año-nuevo');
-  expect(id('Same')).toBe('same'); // the first one
+  expect(id('Same')).toBe('same');
   expect(id('Same 2')).toBe('same-2');
   expect(id('Anchors &amp; titles')).toBe('anchors-titles-2'); // the title owns `anchors-titles`
   expect(id('!!!')).toBe('section');

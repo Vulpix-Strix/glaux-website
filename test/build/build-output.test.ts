@@ -10,7 +10,6 @@ import { absoluteUrl } from '@/lib/site';
 
 import { root, walk } from '../support/files.ts';
 
-// Reads the output of `pnpm build`, so it fails until the site is built. CI builds before testing.
 const client = path.join(root, '.cloudflare/output/v1/workers/default/assets');
 test('the build emits a card for every published page and each prerendered page points to its own', () => {
   expect(

@@ -93,7 +93,6 @@ test('links resolve in the language of the page', () => {
   expect(resolveLink('glaux://api/graphics/spr#parametros', es)).toBe(
     '/es/docs/v0.2.0/api/graphics/spr#parametros',
   );
-  // The Spanish headings are the ones that count, not the English ones.
   expect(() => resolveLink('glaux://api/graphics/spr#parameters', es)).toThrow(
     /no heading with anchor #parameters/,
   );

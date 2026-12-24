@@ -7,7 +7,6 @@ import { preview } from 'vite';
 
 export type LocalWorker = Awaited<ReturnType<typeof startWorker>>;
 
-/** Serves the Worker that `pnpm build` wrote below `root`, in the Workers runtime. */
 export async function startWorker(root: string) {
   assert.ok(
     existsSync(path.join(root, '.cloudflare/output/v1/config.json')),
@@ -40,7 +39,6 @@ export async function startWorker(root: string) {
     return response;
   }
 
-  /** The status of `pathname`, without following redirects. */
   const status = async (pathname: string) =>
     (await fetch(`${origin}${pathname}`, { redirect: 'manual' })).status;
 

@@ -116,7 +116,6 @@ test('native packages are folded into the package that uses them when the licens
 
 test('the inventory is the same whichever platform installed it', () => {
   expect(shape(mac())).toStrictEqual(shape(linux()));
-  // What linux never installs is reported even where it is installed, and even where it is not.
   expect(shape(mac()).omitted).toStrictEqual(['fsevents@2.3.3']);
   expect(shape(linux()).omitted).toStrictEqual(['fsevents@2.3.3']);
 });

@@ -47,7 +47,6 @@ test('a cover is optional and only present when the article declares one', () =>
 
 test('documentation entries follow the manual of every version and only cover published languages', () => {
   const entries = collectOgEntries(ogContent()).filter((entry) => entry.kind === 'docs');
-  // Every version has its own cards, and a page only one version has is only in that version.
   expect(entries.map((entry) => entry.page).sort()).toStrictEqual([
     '/docs/dev/api/graphics/spr',
     '/docs/dev/guide',

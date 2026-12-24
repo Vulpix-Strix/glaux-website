@@ -7,7 +7,6 @@ export const screenshot = path.join(root, 'public/images/landing/signal-lost-gam
 const article = (title: string, extra = '') =>
   `---\nid: ${title.toLowerCase().replace(/\W+/g, '-')}\ntitle: ${title}\ndescription: Test fixture only\nstatus: published\ndate: 2026-10-01\ncategories: [development]\n${extra}---\n\nBody.\n`;
 
-/** Published and draft articles in both languages, and a manual with two versions. */
 export function ogContent() {
   const dir = tempDir();
   const editorial = writeTree(path.join(dir, 'editorial'), {

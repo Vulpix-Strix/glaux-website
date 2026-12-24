@@ -11,7 +11,6 @@ import { DEVELOPMENT, syncVersions, type Catalog } from '@/lib/glaux/versions';
 import { tempDir, writeTree } from '../support/files.ts';
 import { gitRepository } from '../support/git.ts';
 
-/** What a complete sync of two versions leaves. */
 function synced() {
   const { repo, commit } = gitRepository();
   const first = commit('first', { 'docs/en/guide/index.md': '# Guide\n\nFirst.\n' });

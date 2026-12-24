@@ -14,7 +14,6 @@ import {
 import { digest, tempDir } from '../support/files.ts';
 import { gitRepository, github, release } from '../support/git.ts';
 
-/** A Glaux repository with three documentation revisions: two tagged releases and `main`. */
 function glauxRepository() {
   const { repo, git, commit } = gitRepository();
   const revision = (name: string) => ({

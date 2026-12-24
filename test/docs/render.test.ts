@@ -20,7 +20,6 @@ test('plain Markdown keeps its tables, code blocks, nested headings and images',
   expect(html).toMatch(/<img[^>]*alt="A local dot"/);
 });
 
-/** The light-theme color of the token with this text in the first code block of `html` that has it. */
 const tokenColor = (html: string, token: string) =>
   new RegExp(`--shiki-light:(#[0-9A-Fa-f]{6})[^"]*"[^>]*>${token}</span>`).exec(html)?.[1];
 
@@ -34,7 +33,7 @@ test('Luau and Rhai blocks are highlighted with their own grammars', async () =>
   expect(html).not.toMatch(/Language `\w+` is not/);
   const keyword = tokenColor(html, 'local');
   expect(keyword && keyword !== tokenColor(html, 't'), 'Luau keywords are colored').toBeTruthy();
-  // `switch` is Rhai but not Rust, so Rust's grammar (the old stand-in) left it as plain text.
+  // Rust's grammar would leave `switch`, a Rhai keyword, as plain text.
   expect(tokenColor(html, 'switch')).toBe(keyword);
   expect(tokenColor(html, 'let')).toBe(keyword);
 });
@@ -48,7 +47,6 @@ test('all five GFM alerts become callouts and no marker text is left', async () 
     expect(html, title).toMatch(new RegExp(`>${title}<`));
   }
   expect(html).not.toMatch(/\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/);
-  // A plain quote stays a blockquote.
   expect(html.match(/<blockquote/g)?.length).toBe(1);
 });
 
@@ -73,7 +71,6 @@ test('a broken glaux:// link fails the compilation of the page, even when the sy
   writeFileSync(page, original + '\nSee [x](glaux://a#nope).\n');
   await expect(render(dir, 'a')).rejects.toThrow(/no heading with anchor #nope/);
 
-  // Headings that changed since the sync step would make ids and manifest disagree.
   writeFileSync(page, original + '\n## Added later\n');
   await expect(render(dir, 'a')).rejects.toThrow(
     /do not match the anchors recorded by the sync step/,

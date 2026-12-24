@@ -49,7 +49,6 @@ export const release = (
   ...extra,
 });
 
-/** Answers the GitHub releases API with `releases`, one page of 100 at a time, and records the URLs asked for. */
 export function github(releases: Release[], status = 200) {
   const urls: string[] = [];
   const fetchImpl = ((url: string) => {

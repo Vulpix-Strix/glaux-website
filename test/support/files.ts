@@ -8,7 +8,6 @@ export const fixtures = path.join(root, 'test/fixtures/docs');
 
 export const tempDir = () => mkdtempSync(path.join(tmpdir(), 'glaux-website-'));
 
-/** Writes `files` (path below `dir` -> contents) and returns `dir`. */
 export function writeTree(dir: string, files: Record<string, string | Buffer>): string {
   for (const [file, text] of Object.entries(files)) {
     mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
@@ -23,7 +22,6 @@ export function walk(dir: string): string[] {
   );
 }
 
-/** A hash per file below `dir`, to compare two trees byte for byte. */
 export const digest = (dir: string) =>
   walk(dir)
     .sort()

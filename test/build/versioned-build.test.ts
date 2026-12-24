@@ -19,8 +19,6 @@ import { fixtures, root, tempDir, writeTree } from '../support/files.ts';
 import { gitRepository, github, release } from '../support/git.ts';
 import { startWorker, type LocalWorker } from './serve.ts';
 
-// Builds the real site from a copy of this checkout whose documentation comes from a simulated Glaux
-// with two releases and main, then serves it. The credits of Glaux are copied from this checkout, so sync or build it first.
 const credits = ['editorial.json', 'glaux.json', 'glaux-texts.json'].map(
   (name) => `public/credits/${name}`,
 );
@@ -143,7 +141,6 @@ afterAll(async () => {
 const html = async (pathname: string) => (await worker.request(pathname)).text();
 const location = async (pathname: string) =>
   new URL((await worker.request(pathname, 307)).headers.get('location')!, worker.origin).pathname;
-/** The first segment after `/en/docs/` of every manual link. */
 const linkedVersions = (page: string) =>
   new Set([...page.matchAll(/href="\/en\/docs\/([^"/#]*)/g)].map((match) => match[1]));
 
@@ -185,7 +182,6 @@ test('each version has its own navigation, links and images', async () => {
   };
   for (const [version, page] of Object.entries(pages)) {
     expect(linkedVersions(page), version).toStrictEqual(new Set([version]));
-    // glaux:// links keep the version and the fragment.
     expect(page).toContain(`href="/en/docs/${version}/guide/getting-started#first-steps"`);
   }
   expect(pages['v0.1.0']).toContain('href="/en/docs/v0.1.0/guide/removed"');

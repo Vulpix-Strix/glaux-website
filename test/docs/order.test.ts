@@ -11,7 +11,6 @@ import { publishedDocs } from '../support/synced.ts';
 // The cases mirror the tests of `order` in apps/glaux/src/system/workspace/docs/nav/tests.rs: the
 // website must list pages the way the Glaux documentation browser does.
 
-/** `{ id: [links in order] }` from `id -> ids it links to`. */
 const links = (pages: Record<string, string[]>) =>
   Object.fromEntries(Object.entries(pages).map(([id, to]) => [id, to.map((t) => `glaux://${t}`)]));
 

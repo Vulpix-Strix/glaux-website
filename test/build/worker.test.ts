@@ -14,7 +14,6 @@ import { root } from '../support/files.ts';
 import { headingById } from '../support/html.ts';
 import { startWorker, type LocalWorker } from './serve.ts';
 
-// Serves the output of `pnpm build` and checks the real content of the site, without deploying.
 const editorial = path.join(root, 'content/editorial');
 const catalog = readCatalog(path.join(root, 'content/glaux'));
 const version = catalog.default;

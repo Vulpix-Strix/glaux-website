@@ -23,7 +23,6 @@ const catalogOf = (...versions: Version[]): Catalog => ({
   versions,
 });
 
-/** Pages per version, by their slugs joined with `/`. */
 function pagesOf(pages: Record<string, string[]>): DocsPages {
   return {
     has: (v, slugs) => pages[v]?.includes(slugs.join('/')) ?? false,
@@ -64,7 +63,6 @@ test('a known version serves its own pages and nothing from another version', ()
 test('unknown versions and unknown pages are not found instead of redirecting', () => {
   expect(resolve(full, 'v9.9.9/guide')).toStrictEqual({ kind: 'not-found' });
   expect(resolve(full, 'missing')).toStrictEqual({ kind: 'not-found' });
-  // An old URL to a page the recommended version no longer has.
   expect(resolve(full, 'guide/removed-later')).toStrictEqual({ kind: 'not-found' });
   expect(resolve(full, 'stable/guide/only-on-main')).toStrictEqual({ kind: 'not-found' });
 });

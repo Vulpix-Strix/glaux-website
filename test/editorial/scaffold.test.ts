@@ -35,7 +35,6 @@ test('a post with only a title is a Spanish blog draft that the catalog accepts'
   expect(article.date).toBe(undefined);
   expect(loadContent(root, false)).toStrictEqual([]);
   expect(loadContent(root, true).length).toBe(1);
-  // No asset folder or other files are created up front.
   expect(existsSync(path.join(root, 'assets'))).toBe(false);
 });
 
@@ -68,9 +67,7 @@ test('existing files and duplicate ids are never overwritten', () => {
   expect(() => createPost(root, { title: 'First' })).toThrow(/already exists/);
   expect(() => createPost(root, { title: 'Second', id: 'first' })).toThrow(/already used/);
   expect(readFileSync(file, 'utf8')).toBe(original);
-  // The same id is fine in another section.
   expect(() => createPost(root, { title: 'Second', id: 'first', section: 'news' })).not.toThrow();
-  // A conflict in one language writes nothing in the other.
   createPost(root, { title: 'Third', lang: 'en' });
   expect(() => createPost(root, { title: 'Third', lang: 'both' })).toThrow(/already exists/);
   expect(existsSync(path.join(root, 'es/blog/third.mdx'))).toBe(false);

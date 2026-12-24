@@ -41,7 +41,6 @@ test('every page is synced, and each folder lists its own with the guide section
   const listed = (folder: string) =>
     JSON.parse(readFileSync(path.join(out, 'en', folder, 'meta.json'), 'utf8')).pages;
   expect(listed('')).toStrictEqual(['guide', 'api']);
-  // The index is the folder's own page, so it is not one of its children.
   expect(listed('guide')).toStrictEqual(['anchors']);
   expect(listed('api')).toStrictEqual(['thing']);
 });
