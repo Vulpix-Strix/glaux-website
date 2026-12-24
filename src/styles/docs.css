@@ -527,6 +527,37 @@
   outline-offset: 2px;
 }
 
+#nd-page .gx-docs-figure {
+  margin: 32px 0;
+}
+
+#nd-page .gx-docs-figure img {
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* The button that enlarges the image, without the box a scrollable table gets. */
+#nd-page .prose .gx-docs-figure [tabindex='0'] {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+}
+
+#nd-page .gx-docs-figure figcaption {
+  margin-top: 12px;
+  text-align: center;
+  font: 400 14px/20px var(--gx-sans);
+  color: var(--gx-muted);
+}
+
+/* The image viewer is outside the page, so this is not scoped to it. */
+.gx-docs-pixels {
+  image-rendering: pixelated;
+}
+
 #nd-page [data-kind] {
   margin: 20px 0;
   padding: 16px 20px;

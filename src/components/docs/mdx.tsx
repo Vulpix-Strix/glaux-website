@@ -1,6 +1,7 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import type { MDXComponents } from 'mdx/types';
 import { m } from '@/paraglide/messages';
+import { Figure } from './figure';
 import { ScriptLanguageFold, type PreProps, type ScriptLanguage } from './script-language';
 
 const isScriptLanguage = (value: unknown): value is ScriptLanguage => value === 'luau' || value === 'rhai';
@@ -35,6 +36,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ...defaultMdxComponents,
     pre: Pre,
     Callout,
+    Figure,
     ...components,
   } satisfies MDXComponents;
 }

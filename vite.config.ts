@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import { readFileSync } from 'node:fs';
@@ -93,6 +94,10 @@ const creditsEditorial = (): Plugin => {
           include: ['fumadocs-mdx/runtime/macro'],
         },
       },
+    },
+    test: {
+      // Its image viewer imports CSS, which only Vite can load.
+      server: { deps: { inline: [/@fumadocs\/base-ui/] } },
     },
     resolve: {
       tsconfigPaths: true,

@@ -23,6 +23,10 @@ const strings = (locale: Locale) => {
     'Prop(type table)': m.fumadocs_type_prop({}, options),
     'Type(type table)': m.fumadocs_type_type({}, options),
     'Default(type table)': m.fumadocs_type_default({}, options),
+    'Image Viewer(image zoom)(aria-label)': m.fumadocs_image_viewer({}, options),
+    'Close(image zoom)(aria-label)': m.fumadocs_image_close({}, options),
+    'Previous Image(image zoom)(aria-label)': m.fumadocs_image_previous({}, options),
+    'Next Image(image zoom)(aria-label)': m.fumadocs_image_next({}, options),
   };
 };
 

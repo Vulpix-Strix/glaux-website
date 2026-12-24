@@ -4,6 +4,7 @@ import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
 import type { DefaultMDXOptions, MDXPresetOptions } from 'fumadocs-mdx/config';
 import { remarkGithubAlerts } from './remark-github-alerts.ts';
 import { remarkGlauxAnchors } from './remark-glaux-anchors.ts';
+import { remarkGlauxFigures } from './remark-glaux-figures.ts';
 import { remarkGlauxLinks } from './remark-glaux-links.ts';
 
 /**
@@ -43,6 +44,7 @@ export function glauxMdxOptions(contentDir: string): MDXPresetOptions {
       // contents and the search index are built later and read the final ids.
       [remarkGlauxAnchors, { contentDir }],
       remarkGithubAlerts,
+      remarkGlauxFigures,
       [remarkGlauxLinks, { contentDir }],
     ],
   };

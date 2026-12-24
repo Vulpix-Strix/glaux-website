@@ -4,6 +4,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { catalog, docsPages, getDocsEntry, getSource, pageId } from '@/lib/docs/source';
 import { resolveDocsPath, versionOptions } from '@/lib/docs/versions';
 import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import {
   DocsBody,
   DocsPage,
@@ -122,7 +123,9 @@ function Content({ version, path, markdownUrl, sourceUrl }: ContentProps) {
         </Callout>
       )}
       <DocsBody>
-        <MDX components={components} />
+        <Lightbox>
+          <MDX components={components} />
+        </Lightbox>
       </DocsBody>
     </DocsPage>
   );

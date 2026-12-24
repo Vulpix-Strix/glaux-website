@@ -22,7 +22,7 @@ function glaux() {
   const { repo, git, commit } = gitRepository();
   const guide = (word: string, extra = '') =>
     `# Glaux guide\n\nThe ${word} revision of the guide.\n\nStart with [getting started](glaux://guide/getting-started#first-steps).\n${extra}`;
-  const gettingStarted = (word: string) => `# Getting started\n\nGetting started, ${word} edition.\n\n## First steps\n\n![Logo](../../assets/logo.png)\n`;
+  const gettingStarted = (word: string) => `# Getting started\n\nGetting started, ${word} edition.\n\n## First steps\n\n![Logo](../../assets/logo.png "The logo")\n`;
   const commits = {
     v010: commit('v0.1.0', {
       'docs/en/guide/index.md': guide('alphaword', '\nSee [the removed page](glaux://guide/removed).\n'),
@@ -143,6 +143,8 @@ test('each version has its own navigation, links and images', { skip: !ready }, 
     const bytes = Buffer.from(await (await worker.request(url!)).arrayBuffer());
     expect(bytes.subarray(-version.length).toString(), `${version} serves its own image`).toBe(version);
     images.set(version, url!);
+    // The image is alone in its paragraph, so it is a figure, twice the size of the file.
+    expect(page).toMatch(/<figure[^>]*><img[^>]*width="2" height="2"[^>]*\/?><figcaption>The logo<\/figcaption><\/figure>/);
   }
   expect(new Set(images.values()).size).toBe(3);
 });
