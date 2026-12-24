@@ -207,7 +207,7 @@
     },
     {
       "name": "@base-ui/react",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "license": "MIT",
       "author": "MUI Team",
       "repository": "https://github.com/mui/base-ui",
@@ -219,7 +219,7 @@
     },
     {
       "name": "@base-ui/utils",
-      "version": "0.5.0",
+      "version": "0.6.0",
       "license": "MIT",
       "author": "MUI Team",
       "repository": "https://github.com/mui/base-ui",
@@ -292,7 +292,7 @@
     },
     {
       "name": "@cloudflare/kv-asset-handler",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "license": "MIT OR Apache-2.0",
       "author": "wrangler@cloudflare.com",
       "repository": "https://github.com/cloudflare/workers-sdk",
@@ -317,13 +317,38 @@
     },
     {
       "name": "@cloudflare/vite-plugin",
-      "version": "1.66.0",
+      "version": "1.72.4",
       "license": "MIT",
       "repository": "https://github.com/cloudflare/workers-sdk",
       "scope": "dev",
       "direct": true,
       "text_ids": [
         5
+      ]
+    },
+    {
+      "name": "@cloudflare/workers-types",
+      "version": "5.20261217.1",
+      "license": "MIT OR Apache-2.0",
+      "author": "Cloudflare Workers DevProd Team <workers-devprod@cloudflare.com> (https://workers.cloudflare.com)",
+      "repository": "https://github.com/cloudflare/workerd",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        6
+      ]
+    },
+    {
+      "name": "@cloudflare/workers-utils",
+      "version": "0.67.1",
+      "license": "MIT OR Apache-2.0",
+      "author": "workers-devprod@cloudflare.com",
+      "repository": "https://github.com/cloudflare/workers-sdk",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        5,
+        6
       ]
     },
     {
@@ -387,7 +412,7 @@
     },
     {
       "name": "@fontsource-variable/hanken-grotesk",
-      "version": "5.3.0",
+      "version": "5.3.1",
       "license": "OFL-1.1",
       "author": "Google Inc.",
       "repository": "https://github.com/fontsource/font-files",
@@ -399,7 +424,7 @@
     },
     {
       "name": "@fontsource-variable/jetbrains-mono",
-      "version": "5.3.0",
+      "version": "5.3.1",
       "license": "OFL-1.1",
       "author": "Google Inc.",
       "repository": "https://github.com/fontsource/font-files",
@@ -658,7 +683,7 @@
     },
     {
       "name": "@oxc-project/types",
-      "version": "0.155.0",
+      "version": "0.163.0",
       "license": "MIT",
       "author": "Boshen and oxc contributors",
       "repository": "https://github.com/oxc-project/oxc",
@@ -706,7 +731,7 @@
     },
     {
       "name": "@posthog/browser-common",
-      "version": "0.10.1",
+      "version": "0.16.18",
       "license": "MIT",
       "repository": "https://github.com/PostHog/posthog-js",
       "scope": "runtime",
@@ -717,7 +742,7 @@
     },
     {
       "name": "@posthog/core",
-      "version": "1.61.2",
+      "version": "1.74.4",
       "license": "MIT",
       "repository": "https://github.com/PostHog/posthog-js",
       "scope": "runtime",
@@ -728,7 +753,7 @@
     },
     {
       "name": "@posthog/types",
-      "version": "1.418.0",
+      "version": "1.430.2",
       "license": "MIT",
       "repository": "https://github.com/PostHog/posthog-js",
       "scope": "runtime",
@@ -740,6 +765,17 @@
     {
       "name": "@rolldown/pluginutils",
       "version": "1.0.1",
+      "license": "MIT",
+      "repository": "https://github.com/rolldown/plugins",
+      "scope": "runtime",
+      "direct": false,
+      "text_ids": [
+        29
+      ]
+    },
+    {
+      "name": "@rolldown/pluginutils",
+      "version": "1.1.2",
       "license": "MIT",
       "repository": "https://github.com/rolldown/plugins",
       "scope": "runtime",
@@ -894,7 +930,18 @@
     },
     {
       "name": "@tailwindcss/node",
-      "version": "4.3.3",
+      "version": "4.3.5",
+      "license": "MIT",
+      "repository": "https://github.com/tailwindlabs/tailwindcss",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        36
+      ]
+    },
+    {
+      "name": "@tailwindcss/oxide-wasm32-wasi",
+      "version": "4.3.5",
       "license": "MIT",
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "scope": "dev",
@@ -905,7 +952,7 @@
     },
     {
       "name": "@tailwindcss/oxide",
-      "version": "4.3.3",
+      "version": "4.3.5",
       "license": "MIT",
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "scope": "dev",
@@ -919,7 +966,7 @@
     },
     {
       "name": "@tailwindcss/vite",
-      "version": "4.3.3",
+      "version": "4.3.5",
       "license": "MIT",
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "scope": "dev",
@@ -930,7 +977,7 @@
     },
     {
       "name": "@takumi-rs/core",
-      "version": "2.17.1",
+      "version": "2.23.2",
       "license": "MIT OR Apache-2.0",
       "author": "Kane Wang",
       "repository": "https://github.com/kane50613/takumi",
@@ -946,7 +993,7 @@
     },
     {
       "name": "@takumi-rs/helpers",
-      "version": "2.17.1",
+      "version": "2.23.2",
       "license": "MIT OR Apache-2.0",
       "author": "Kane Wang",
       "repository": "https://github.com/kane50613/takumi",
@@ -959,7 +1006,7 @@
     },
     {
       "name": "@takumi-rs/wasm",
-      "version": "2.17.1",
+      "version": "2.23.2",
       "license": "MIT OR Apache-2.0",
       "author": "Kane Wang",
       "repository": "https://github.com/kane50613/takumi",
@@ -972,7 +1019,7 @@
     },
     {
       "name": "@tanstack/history",
-      "version": "1.162.5",
+      "version": "1.162.6",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -984,7 +1031,7 @@
     },
     {
       "name": "@tanstack/react-router",
-      "version": "1.170.45",
+      "version": "1.172.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -996,7 +1043,7 @@
     },
     {
       "name": "@tanstack/react-start-client",
-      "version": "1.168.43",
+      "version": "1.168.48",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1008,7 +1055,7 @@
     },
     {
       "name": "@tanstack/react-start-rsc",
-      "version": "0.1.64",
+      "version": "0.1.72",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1020,7 +1067,7 @@
     },
     {
       "name": "@tanstack/react-start-server",
-      "version": "1.167.51",
+      "version": "1.167.55",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1032,7 +1079,7 @@
     },
     {
       "name": "@tanstack/react-start",
-      "version": "1.169.3",
+      "version": "1.170.3",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1056,7 +1103,7 @@
     },
     {
       "name": "@tanstack/router-core",
-      "version": "1.171.38",
+      "version": "1.173.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1068,7 +1115,7 @@
     },
     {
       "name": "@tanstack/router-generator",
-      "version": "1.167.45",
+      "version": "1.169.3",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1080,7 +1127,7 @@
     },
     {
       "name": "@tanstack/router-plugin",
-      "version": "1.168.47",
+      "version": "1.170.3",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1092,7 +1139,7 @@
     },
     {
       "name": "@tanstack/router-utils",
-      "version": "1.162.4",
+      "version": "1.163.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1104,7 +1151,7 @@
     },
     {
       "name": "@tanstack/start-client-core",
-      "version": "1.170.38",
+      "version": "1.170.42",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1116,7 +1163,7 @@
     },
     {
       "name": "@tanstack/start-fn-stubs",
-      "version": "1.162.0",
+      "version": "1.162.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1128,7 +1175,7 @@
     },
     {
       "name": "@tanstack/start-plugin-core",
-      "version": "1.171.54",
+      "version": "1.173.3",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1140,7 +1187,7 @@
     },
     {
       "name": "@tanstack/start-server-core",
-      "version": "1.169.44",
+      "version": "1.170.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1152,7 +1199,7 @@
     },
     {
       "name": "@tanstack/start-storage-context",
-      "version": "1.167.40",
+      "version": "1.167.44",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1176,7 +1223,7 @@
     },
     {
       "name": "@tanstack/virtual-file-routes",
-      "version": "1.162.0",
+      "version": "1.162.1",
       "license": "MIT",
       "author": "Tanner Linsley",
       "repository": "https://github.com/TanStack/router",
@@ -1287,7 +1334,7 @@
     },
     {
       "name": "@types/node",
-      "version": "26.6.5",
+      "version": "26.6.12",
       "license": "MIT",
       "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
       "scope": "dev",
@@ -1309,7 +1356,7 @@
     },
     {
       "name": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.4",
       "license": "MIT",
       "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
       "scope": "dev",
@@ -1352,6 +1399,39 @@
       ]
     },
     {
+      "name": "@types/ws",
+      "version": "8.5.10",
+      "license": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        41
+      ]
+    },
+    {
+      "name": "@types/yargs-parser",
+      "version": "21.0.3",
+      "license": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        41
+      ]
+    },
+    {
+      "name": "@types/yargs",
+      "version": "17.0.24",
+      "license": "MIT",
+      "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        41
+      ]
+    },
+    {
       "name": "@ungap/structured-clone",
       "version": "1.4.0",
       "license": "ISC",
@@ -1365,7 +1445,7 @@
     },
     {
       "name": "@vitejs/plugin-react",
-      "version": "6.1.2",
+      "version": "6.4.0",
       "license": "MIT",
       "author": "Evan You",
       "repository": "https://github.com/vitejs/vite-plugin-react",
@@ -1377,7 +1457,7 @@
     },
     {
       "name": "@vitest/mocker",
-      "version": "5.0.5",
+      "version": "5.1.2",
       "license": "MIT",
       "repository": "https://github.com/vitest-dev/vitest",
       "scope": "dev",
@@ -1388,7 +1468,7 @@
     },
     {
       "name": "@vitest/spy",
-      "version": "5.0.5",
+      "version": "5.1.2",
       "license": "MIT",
       "repository": "https://github.com/vitest-dev/vitest",
       "scope": "dev",
@@ -1535,18 +1615,6 @@
       ]
     },
     {
-      "name": "blake3-wasm",
-      "version": "2.1.5",
-      "license": "MIT",
-      "author": "Connor Peet <connor@peet.io>",
-      "repository": "https://github.com/connor4312/blake3",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        56
-      ]
-    },
-    {
       "name": "browserslist",
       "version": "4.29.4",
       "license": "MIT",
@@ -1555,7 +1623,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        57
+        56
       ]
     },
     {
@@ -1567,7 +1635,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        58
+        57
       ]
     },
     {
@@ -1591,7 +1659,18 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        59
+        58
+      ]
+    },
+    {
+      "name": "chalk",
+      "version": "5.3.0",
+      "license": "MIT",
+      "repository": "https://github.com/chalk/chalk",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        33
       ]
     },
     {
@@ -1651,7 +1730,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        60
+        59
       ]
     },
     {
@@ -1663,7 +1742,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        61
+        60
       ]
     },
     {
@@ -1675,7 +1754,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        62
+        61
       ]
     },
     {
@@ -1686,7 +1765,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        63
+        62
       ]
     },
     {
@@ -1710,7 +1789,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -1722,7 +1801,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        65
+        64
       ]
     },
     {
@@ -1734,7 +1813,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        66
+        65
       ]
     },
     {
@@ -1746,7 +1825,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        67
+        66
       ]
     },
     {
@@ -1757,7 +1836,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        68
+        67
       ]
     },
     {
@@ -1769,7 +1848,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        69
+        68
       ]
     },
     {
@@ -1780,7 +1859,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        70
+        69
       ]
     },
     {
@@ -1792,7 +1871,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        71
+        70
       ]
     },
     {
@@ -1804,7 +1883,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        72
+        71
       ]
     },
     {
@@ -1816,7 +1895,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        73
+        72
       ]
     },
     {
@@ -1828,7 +1907,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        74
+        73
       ]
     },
     {
@@ -1840,7 +1919,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -1852,7 +1931,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        76
+        75
       ]
     },
     {
@@ -1876,7 +1955,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        77
+        76
       ]
     },
     {
@@ -1886,6 +1965,18 @@
       "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
       "repository": "https://github.com/wooorm/devlop",
       "scope": "runtime",
+      "direct": false,
+      "text_ids": [
+        77
+      ]
+    },
+    {
+      "name": "devtools-protocol",
+      "version": "0.0.1182435",
+      "license": "BSD-3-Clause",
+      "author": "The Chromium Authors",
+      "repository": "https://github.com/ChromeDevTools/devtools-protocol",
+      "scope": "dev",
       "direct": false,
       "text_ids": [
         78
@@ -1904,7 +1995,7 @@
     },
     {
       "name": "dompurify",
-      "version": "3.4.17",
+      "version": "3.5.2",
       "license": "MPL-2.0 OR Apache-2.0",
       "author": "Dr.-Ing. Mario Heiderich, Cure53 <mario@cure53.de> (https://cure53.de/)",
       "repository": "https://github.com/cure53/DOMPurify",
@@ -1916,6 +2007,17 @@
       ]
     },
     {
+      "name": "dotenv",
+      "version": "16.3.1",
+      "license": "BSD-2-Clause",
+      "repository": "https://github.com/motdotla/dotenv",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        81
+      ]
+    },
+    {
       "name": "electron-to-chromium",
       "version": "1.5.463",
       "license": "ISC",
@@ -1924,7 +2026,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        81
+        82
       ]
     },
     {
@@ -1936,7 +2038,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        82
+        83
       ]
     },
     {
@@ -1947,7 +2049,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        83
+        84
       ]
     },
     {
@@ -1959,7 +2061,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        84
+        85
       ]
     },
     {
@@ -1971,7 +2073,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        85
+        86
       ]
     },
     {
@@ -1983,7 +2085,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        87
       ]
     },
     {
@@ -1997,7 +2099,7 @@
         "@esbuild/<platform>"
       ],
       "text_ids": [
-        87
+        88
       ]
     },
     {
@@ -2009,7 +2111,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        62
+        61
       ]
     },
     {
@@ -2033,7 +2135,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        88
+        89
       ]
     },
     {
@@ -2045,7 +2147,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2057,7 +2159,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2069,7 +2171,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2081,7 +2183,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2093,7 +2195,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        86
+        87
       ]
     },
     {
@@ -2105,7 +2207,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        90
+        91
       ]
     },
     {
@@ -2117,7 +2219,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        85
+        86
       ]
     },
     {
@@ -2129,7 +2231,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        91
+        92
       ]
     },
     {
@@ -2140,7 +2242,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        92
+        93
       ]
     },
     {
@@ -2151,7 +2253,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        93
+        94
       ]
     },
     {
@@ -2163,7 +2265,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        94
+        95
       ]
     },
     {
@@ -2175,7 +2277,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        95
+        96
       ]
     },
     {
@@ -2187,7 +2289,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        96
+        97
       ]
     },
     {
@@ -2199,7 +2301,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        97
+        98
       ]
     },
     {
@@ -2211,7 +2313,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        98
+        99
       ]
     },
     {
@@ -2223,7 +2325,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        99
+        100
       ]
     },
     {
@@ -2259,7 +2361,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        100
+        101
       ]
     },
     {
@@ -2271,7 +2373,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        101
+        102
       ]
     },
     {
@@ -2283,7 +2385,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        102
+        103
       ]
     },
     {
@@ -2294,7 +2396,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        103
+        104
       ]
     },
     {
@@ -2306,7 +2408,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        104
+        105
       ]
     },
     {
@@ -2318,7 +2420,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2330,7 +2432,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2342,7 +2444,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2354,7 +2456,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2366,7 +2468,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2378,7 +2480,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2390,7 +2492,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2401,7 +2503,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        105
+        106
       ]
     },
     {
@@ -2413,7 +2515,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2425,7 +2527,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2437,7 +2539,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2449,7 +2551,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2472,7 +2574,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        106
+        107
       ]
     },
     {
@@ -2483,7 +2585,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -2495,7 +2597,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        108
+        109
       ]
     },
     {
@@ -2507,7 +2609,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        109
+        110
       ]
     },
     {
@@ -2519,7 +2621,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        110
+        111
       ]
     },
     {
@@ -2531,7 +2633,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        111
+        112
       ]
     },
     {
@@ -2543,7 +2645,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        112
+        113
       ]
     },
     {
@@ -2555,7 +2657,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        76
+        75
       ]
     },
     {
@@ -2566,20 +2668,6 @@
       "repository": "https://github.com/kysely-org/kysely",
       "scope": "runtime",
       "direct": false,
-      "text_ids": [
-        113
-      ]
-    },
-    {
-      "name": "lightningcss",
-      "version": "1.32.0",
-      "license": "MPL-2.0",
-      "repository": "https://github.com/parcel-bundler/lightningcss",
-      "scope": "dev",
-      "direct": false,
-      "binaries": [
-        "lightningcss-<platform>"
-      ],
       "text_ids": [
         114
       ]
@@ -2595,7 +2683,7 @@
         "lightningcss-<platform>"
       ],
       "text_ids": [
-        114
+        115
       ]
     },
     {
@@ -2607,7 +2695,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -2619,19 +2707,19 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
       "name": "lucide-react",
-      "version": "1.61.0",
+      "version": "1.96.0",
       "license": "ISC",
       "author": "Eric Fennis",
       "repository": "https://github.com/lucide-icons/lucide",
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        117
+        118
       ]
     },
     {
@@ -2643,7 +2731,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        118
+        119
       ]
     },
     {
@@ -2655,7 +2743,19 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        118
+        119
+      ]
+    },
+    {
+      "name": "magic-string",
+      "version": "1.5.3",
+      "license": "MIT",
+      "author": "Rich Harris",
+      "repository": "https://github.com/made-in-common/magic-string",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        119
       ]
     },
     {
@@ -2679,7 +2779,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2691,7 +2791,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2703,7 +2803,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2715,7 +2815,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2727,7 +2827,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2739,7 +2839,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2751,7 +2851,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2763,7 +2863,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2775,7 +2875,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2787,7 +2887,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2799,7 +2899,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2811,7 +2911,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2823,7 +2923,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2835,7 +2935,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        119
+        120
       ]
     },
     {
@@ -2847,7 +2947,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -2859,7 +2959,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2883,7 +2983,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2895,7 +2995,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2907,7 +3007,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        85
+        86
       ]
     },
     {
@@ -2919,7 +3019,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2931,7 +3031,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2943,7 +3043,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2955,7 +3055,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2967,7 +3067,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -2979,7 +3079,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -2991,7 +3091,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -3003,7 +3103,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -3015,7 +3115,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -3027,7 +3127,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        89
+        90
       ]
     },
     {
@@ -3039,7 +3139,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3051,7 +3151,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3063,7 +3163,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3075,7 +3175,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3087,7 +3187,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3099,7 +3199,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3111,7 +3211,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3123,7 +3223,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3135,7 +3235,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3147,7 +3247,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3159,7 +3259,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3171,7 +3271,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3183,7 +3283,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3195,7 +3295,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3207,7 +3307,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3219,7 +3319,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3231,7 +3331,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3243,7 +3343,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3255,7 +3355,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3267,7 +3367,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3279,7 +3379,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3291,7 +3391,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3303,12 +3403,24 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
       "name": "miniflare",
-      "version": "5.20261023.1-beta",
+      "version": "5.20261217.0",
+      "license": "MIT",
+      "author": "MrBBot <me@mrbbot.dev>",
+      "repository": "https://github.com/cloudflare/workers-sdk",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        5
+      ]
+    },
+    {
+      "name": "miniflare",
+      "version": "5.20261217.1",
       "license": "MIT",
       "author": "MrBBot <me@mrbbot.dev>",
       "repository": "https://github.com/cloudflare/workers-sdk",
@@ -3327,7 +3439,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        120
+        121
       ]
     },
     {
@@ -3339,7 +3451,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        120
+        121
       ]
     },
     {
@@ -3351,7 +3463,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        120
+        121
       ]
     },
     {
@@ -3362,7 +3474,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        121
+        122
       ]
     },
     {
@@ -3374,7 +3486,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        122
+        123
       ]
     },
     {
@@ -3385,7 +3497,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        123
+        124
       ]
     },
     {
@@ -3397,7 +3509,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        124
+        125
       ]
     },
     {
@@ -3409,7 +3521,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        125
+        126
       ]
     },
     {
@@ -3421,7 +3533,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        126
+        127
       ]
     },
     {
@@ -3433,7 +3545,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        127
+        128
       ]
     },
     {
@@ -3445,7 +3557,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        128
+        129
       ]
     },
     {
@@ -3465,7 +3577,7 @@
     },
     {
       "name": "oxlint",
-      "version": "1.89.0",
+      "version": "1.99.0",
       "license": "MIT",
       "author": "Boshen and oxc contributors",
       "repository": "https://github.com/oxc-project/oxc",
@@ -3487,7 +3599,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        129
+        130
       ]
     },
     {
@@ -3498,7 +3610,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        130
+        131
       ]
     },
     {
@@ -3509,7 +3621,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        131
+        132
       ]
     },
     {
@@ -3521,7 +3633,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        132
+        133
       ]
     },
     {
@@ -3533,24 +3645,24 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        133
+        134
       ]
     },
     {
       "name": "postcss",
-      "version": "8.5.31",
+      "version": "8.5.35",
       "license": "MIT",
       "author": "Andrey Sitnik <andrey@sitnik.es>",
       "repository": "https://github.com/postcss/postcss",
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        134
+        135
       ]
     },
     {
       "name": "posthog-js",
-      "version": "1.441.2",
+      "version": "1.467.9",
       "license": "Apache-2.0 AND MIT",
       "author": "engineering@posthog.com",
       "repository": "https://github.com/PostHog/posthog-js",
@@ -3568,7 +3680,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        135
+        136
       ]
     },
     {
@@ -3580,7 +3692,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        136
+        137
       ]
     },
     {
@@ -3592,19 +3704,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        129
-      ]
-    },
-    {
-      "name": "query-selector-shadow-dom",
-      "version": "1.0.1",
-      "license": "MIT",
-      "author": "George Griffiths <GeorgeGriff>",
-      "repository": "https://github.com/webdriverio/query-selector-shadow-dom",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        137
+        130
       ]
     },
     {
@@ -3794,7 +3894,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3830,7 +3930,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -3870,7 +3970,7 @@
     },
     {
       "name": "rolldown",
-      "version": "1.2.15",
+      "version": "1.5.1",
       "license": "MIT",
       "repository": "https://github.com/rolldown/rolldown",
       "scope": "runtime",
@@ -3907,31 +4007,31 @@
     },
     {
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "author": "GitHub Inc.",
       "repository": "https://github.com/npm/node-semver",
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "license": "ISC",
       "author": "GitHub Inc.",
       "repository": "https://github.com/npm/node-semver",
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
       "name": "seroval-plugins",
-      "version": "1.6.12",
+      "version": "1.9.1",
       "license": "MIT",
       "author": "Alexis Munsayac",
       "repository": "https://github.com/lxsmnsyc/seroval",
@@ -3943,7 +4043,7 @@
     },
     {
       "name": "seroval",
-      "version": "1.6.12",
+      "version": "1.9.5",
       "license": "MIT",
       "author": "Alexis Munsayac",
       "repository": "https://github.com/lxsmnsyc/seroval",
@@ -3993,6 +4093,18 @@
       ]
     },
     {
+      "name": "source-map-js",
+      "version": "1.3.0",
+      "license": "BSD-3-Clause",
+      "author": "Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>",
+      "repository": "https://github.com/7rulnik/source-map-js",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        153
+      ]
+    },
+    {
       "name": "source-map",
       "version": "0.7.6",
       "license": "BSD-3-Clause",
@@ -4013,7 +4125,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -4024,7 +4136,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -4035,7 +4147,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -4047,7 +4159,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -4088,7 +4200,7 @@
     },
     {
       "name": "tailwindcss",
-      "version": "4.3.3",
+      "version": "4.3.5",
       "license": "MIT",
       "repository": "https://github.com/tailwindlabs/tailwindcss",
       "scope": "dev",
@@ -4099,7 +4211,7 @@
     },
     {
       "name": "takumi-js",
-      "version": "2.17.1",
+      "version": "2.23.2",
       "license": "MIT OR Apache-2.0",
       "author": "Kane Wang",
       "repository": "https://github.com/kane50613/takumi",
@@ -4124,7 +4236,7 @@
     },
     {
       "name": "tinybench",
-      "version": "6.2.2",
+      "version": "6.2.6",
       "license": "MIT",
       "repository": "https://github.com/tinylibs/tinybench",
       "scope": "dev",
@@ -4166,7 +4278,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        115
+        116
       ]
     },
     {
@@ -4195,7 +4307,7 @@
     },
     {
       "name": "typescript",
-      "version": "7.0.2",
+      "version": "7.1.2",
       "license": "Apache-2.0",
       "author": "Microsoft Corp.",
       "repository": "https://github.com/microsoft/TypeScript",
@@ -4217,7 +4329,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -4233,7 +4345,7 @@
     },
     {
       "name": "undici",
-      "version": "7.30.1",
+      "version": "8.13.1",
       "license": "MIT",
       "repository": "https://github.com/nodejs/undici",
       "scope": "dev",
@@ -4250,7 +4362,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        107
+        108
       ]
     },
     {
@@ -4286,7 +4398,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        85
+        86
       ]
     },
     {
@@ -4310,7 +4422,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -4322,7 +4434,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -4334,19 +4446,31 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
+      ]
+    },
+    {
+      "name": "unist-util-visit-parents",
+      "version": "6.1.0",
+      "license": "MIT",
+      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
+      "repository": "https://github.com/syntax-tree/unist-util-visit-parents",
+      "scope": "runtime",
+      "direct": false,
+      "text_ids": [
+        74
       ]
     },
     {
       "name": "unist-util-visit",
-      "version": "5.1.0",
+      "version": "5.2.0",
       "license": "MIT",
       "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
       "repository": "https://github.com/syntax-tree/unist-util-visit",
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        54
+        74
       ]
     },
     {
@@ -4362,7 +4486,7 @@
     },
     {
       "name": "unplugin",
-      "version": "3.4.0",
+      "version": "3.8.0",
       "license": "MIT",
       "repository": "https://github.com/unjs/unplugin",
       "scope": "runtime",
@@ -4461,7 +4585,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        75
+        74
       ]
     },
     {
@@ -4478,7 +4602,7 @@
     },
     {
       "name": "vite",
-      "version": "8.3.5",
+      "version": "8.4.5",
       "license": "MIT",
       "author": "Evan You",
       "repository": "https://github.com/vitejs/vite",
@@ -4501,7 +4625,7 @@
     },
     {
       "name": "vitest",
-      "version": "5.0.5",
+      "version": "5.1.2",
       "license": "MIT",
       "author": "Anthony Fu <anthonyfu117@hotmail.com>",
       "repository": "https://github.com/vitest-dev/vitest",
@@ -4520,7 +4644,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     },
     {
@@ -4573,7 +4697,7 @@
     },
     {
       "name": "workerd",
-      "version": "1.20261023.1",
+      "version": "1.20261217.1",
       "license": "Apache-2.0",
       "repository": "https://github.com/cloudflare/workerd",
       "scope": "dev",
@@ -4587,7 +4711,7 @@
     },
     {
       "name": "wrangler",
-      "version": "4.154.0",
+      "version": "4.177.0",
       "license": "MIT OR Apache-2.0",
       "author": "wrangler@cloudflare.com",
       "repository": "https://github.com/cloudflare/workers-sdk",
@@ -4600,19 +4724,7 @@
     },
     {
       "name": "ws",
-      "version": "8.21.0",
-      "license": "MIT",
-      "author": "Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)",
-      "repository": "https://github.com/websockets/ws",
-      "scope": "dev",
-      "direct": false,
-      "text_ids": [
-        178
-      ]
-    },
-    {
-      "name": "ws",
-      "version": "8.22.0",
+      "version": "8.23.1",
       "license": "MIT",
       "author": "Einar Otto Stangvik <einaros@gmail.com> (http://2x.io)",
       "repository": "https://github.com/websockets/ws",
@@ -4643,7 +4755,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        116
+        117
       ]
     },
     {
@@ -4732,6 +4844,18 @@
     },
     {
       "name": "zod",
+      "version": "4.6.6",
+      "license": "MIT",
+      "author": "Colin McDonnell <zod@colinhacks.com>",
+      "repository": "https://github.com/colinhacks/zod",
+      "scope": "dev",
+      "direct": false,
+      "text_ids": [
+        182
+      ]
+    },
+    {
+      "name": "zod",
       "version": "4.6.7",
       "license": "MIT",
       "author": "Colin McDonnell <zod@colinhacks.com>",
@@ -4751,12 +4875,13 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        64
+        63
       ]
     }
   ],
   "omitted": [
     "@img/sharp-webcontainers-<platform>@0.35.5",
-    "fsevents@2.3.3"
+    "fsevents@2.3.3",
+    "napi-<platform>@0.1.0"
   ]
 }

@@ -5,5 +5,3 @@ allowBuilds:
   core-js: false
   # Wrangler requires the platform workerd binary for local Worker execution.
   workerd: true
-minimumReleaseAgeExclude:
-  - '@cloudflare/vite-plugin@1.66.0'
