@@ -23,15 +23,15 @@ of Glaux's `apps/glaux/licenses/*.json`: each distinct text is stored once. The 
 ```bash
 pnpm credits:sync    # writes npm.json and npm-texts.json
 pnpm credits:check   # fails when they differ from what sync would write (runs in CI)
-pnpm credits:glaux   # writes the Glaux files; pnpm dev and pnpm build run it
+pnpm glaux:sync      # writes the Glaux files, with the documentation
 ```
 
 Run `sync` after `pnpm install` changes a dependency, and commit the result. It never runs during
 a build.
 
-`credits:glaux` reads Glaux at the commit of the documentation version the site shows, from the
-catalog `pnpm docs:sync` writes, and only `rom/credits.ron` and `apps/glaux/licenses/` are
-fetched. They are never edited, and the files it writes are not committed.
+`glaux:sync` reads Glaux at the commit of the documentation version the site shows, and only
+`rom/credits.ron` and `apps/glaux/licenses/` are fetched. They are never edited, and the files it
+writes are not committed.
 
 ## Where npm packages come from
 

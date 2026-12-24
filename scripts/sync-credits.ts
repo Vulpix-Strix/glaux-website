@@ -1,7 +1,7 @@
 // Usage: node scripts/sync-credits.ts [--check]
 // Writes the npm credits of public/credits/ from the installed packages. --check writes nothing
 // and fails when the files are not what it would write. The Glaux credits are written by
-// `pnpm credits:glaux` during the build.
+// `pnpm glaux:sync`.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 

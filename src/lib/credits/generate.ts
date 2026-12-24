@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { buildGlauxFiles, readGlauxFiles } from './glaux.ts';
+import { GLAUX_CREDITS_FILES, buildGlauxFiles, readGlauxFiles } from './glaux.ts';
 import type { GlauxSource } from './glaux.ts';
 import {
   REFERENCE,
@@ -43,8 +43,13 @@ export function generateNpm(root: string): Record<string, string> {
   };
 }
 
-/** The Glaux files, by name below {@link OUT_DIR}, from a checkout of its credit files. */
-export function generateGlaux(glauxDir: string, source: GlauxSource): Record<string, string> {
-  const glaux = buildGlauxFiles(readGlauxFiles(glauxDir), source);
-  return Object.fromEntries(Object.entries(glaux).map(([name, value]) => [name, json(value)]));
+/**
+ * Writes the Glaux files to `outDir` from a checkout of its credit files. `glaux.json` is removed
+ * first and written last, so an interrupted run is not taken for a complete one.
+ */
+export function writeGlauxCredits(glauxDir: string, source: GlauxSource, outDir: string): void {
+  const files = buildGlauxFiles(readGlauxFiles(glauxDir), source);
+  mkdirSync(outDir, { recursive: true });
+  rmSync(path.join(outDir, 'glaux.json'), { force: true });
+  for (const name of GLAUX_CREDITS_FILES) writeFileSync(path.join(outDir, name), json(files[name]));
 }

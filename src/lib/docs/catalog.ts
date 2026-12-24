@@ -1,7 +1,7 @@
 import catalogJson from '../../../content/glaux/versions.json';
 import type { Catalog } from '../glaux/catalog.ts';
 
-/** The versions `pnpm docs:sync` found, read at build time. */
+/** The versions `pnpm glaux:sync` found, read at build time. */
 export const catalog = catalogJson as Catalog;
 
 /**

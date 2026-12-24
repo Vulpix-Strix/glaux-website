@@ -37,8 +37,8 @@ jobs:
       - name: Check the npm credits
         run: pnpm credits:check
 
-      # `prebuild` discovers the Glaux releases and main on GitHub, syncs the documentation of each
-      # one and writes the Glaux credits of the default version. The steps below reuse that output.
+      # `prebuild` always syncs the documentation and credits of Glaux when `CI` is set. The steps
+      # below read what it wrote.
       - run: pnpm build
         env:
           GITHUB_TOKEN: ${{ github.token }}

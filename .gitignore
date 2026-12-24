@@ -16,7 +16,7 @@ node_modules
 .tanstack
 .idea/
 .source
-# generated from the Glaux repository by `pnpm docs:sync` and `pnpm credits:glaux`
+# generated from the Glaux repository by `pnpm glaux:sync`
 /content/glaux/
 /content/glaux.next/
 /content/glaux.previous/

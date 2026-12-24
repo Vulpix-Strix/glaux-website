@@ -39,7 +39,7 @@ export function readManifest(file: string): Manifest {
     return JSON.parse(readFileSync(file, 'utf8')) as Manifest;
   } catch (error) {
     throw new Error(
-      `cannot read the Glaux docs manifest at ${file}; run \`pnpm docs:sync\` first (${String(error)})`,
+      `cannot read the Glaux docs manifest at ${file}; run \`pnpm glaux:sync\` first (${String(error)})`,
       { cause: error },
     );
   }

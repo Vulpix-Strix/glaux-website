@@ -26,7 +26,7 @@ export const remarkGlauxAnchors: Plugin<[RemarkGlauxAnchorsOptions], Root> =
     const page = readManifest(manifestPath).languages[lang]?.[id];
     if (!page)
       return file.fail(
-        `${relative} is not in the manifest; run \`pnpm docs:sync\``,
+        `${relative} is not in the manifest; run \`pnpm glaux:sync\``,
         undefined,
         'remark-glaux-anchors:unknown-page',
       );
@@ -44,7 +44,7 @@ export const remarkGlauxAnchors: Plugin<[RemarkGlauxAnchorsOptions], Root> =
     );
     if (assigned.anchors.join(' ') !== page.anchors.join(' ')) {
       file.fail(
-        `the headings of ${relative} do not match the anchors recorded by the sync step; run \`pnpm docs:sync\``,
+        `the headings of ${relative} do not match the anchors recorded by the sync step; run \`pnpm glaux:sync\``,
         undefined,
         'remark-glaux-anchors:stale-manifest',
       );

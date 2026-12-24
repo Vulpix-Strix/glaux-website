@@ -11,7 +11,7 @@ import { catalog } from './catalog.ts';
 import { i18n } from './i18n.ts';
 import { versionSource, type DocsPages } from './versions.ts';
 
-// `content/glaux` is generated from the Glaux repository by `pnpm docs:sync`, one directory per
+// `content/glaux` is generated from the Glaux repository by `pnpm glaux:sync`, one directory per
 // version. A single collection covers them all, so a new release needs no configuration.
 export const docs = defineDocs({
   dir: 'content/glaux',

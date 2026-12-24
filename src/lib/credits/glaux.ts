@@ -12,6 +12,9 @@ export const GLAUX_FILES = {
   extra: 'apps/glaux/licenses/extra.json',
 } as const;
 
+/** The files {@link buildGlauxFiles} describes. `glaux.json` names the commit, so it is written last. */
+export const GLAUX_CREDITS_FILES = ['editorial.json', 'glaux-texts.json', 'glaux.json'] as const;
+
 const TEXT_KINDS = new Set(['license', 'template', 'notice']);
 
 export interface LicenseText {

@@ -22,7 +22,7 @@ import { CATALOG_FILE, defaultVersion, readCatalog } from '@/lib/glaux/versions'
 export const root = path.resolve(import.meta.dirname, '..');
 export const fixtures = path.join(root, 'test/fixtures/docs');
 /**
- * The version of the real manual the site shows, as the last `pnpm docs:sync` left it. Tests
+ * The version of the real manual the site shows, as the last `pnpm glaux:sync` left it. Tests
  * that need it are skipped locally before a sync, and fail in CI, which always builds first.
  */
 function publishedVersion() {
@@ -42,7 +42,7 @@ export const glauxDocs = published
   : missing;
 /** The synced output of the default version, `content/glaux/<version>`. */
 export const publishedDocs = published ? path.join(root, 'content/glaux', published.id) : missing;
-/** The Glaux credit files `pnpm credits:glaux` checked out for the default version. */
+/** The Glaux credit files `pnpm glaux:sync` checked out for the default version. */
 export const glauxCredits = published ? path.join(root, '.cache/glaux-credits') : missing;
 // Locally, tests of the real manual are skipped when a directory is missing. CI must run them all.
 if (process.env.CI)
