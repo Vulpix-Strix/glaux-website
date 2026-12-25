@@ -468,10 +468,11 @@
 }
 
 #nd-page [data-kind] {
+  --gx-callout: var(--callout-color);
   margin: 20px 0;
   padding: 16px 20px;
   border: 1px solid var(--gx-border);
-  border-inline-start: 4px solid var(--callout-color);
+  border-inline-start: 4px solid var(--gx-callout);
   border-radius: 8px;
   background: var(--gx-surface);
   font-size: 15px;
@@ -481,23 +482,47 @@
   display: none;
 }
 
+/* Fumadocs sets --callout-color inline, so each kind uses its own variables. */
+#nd-page [data-kind='note'] {
+  --gx-callout: var(--gx-info);
+  --gx-callout-text: var(--gx-info-text);
+}
+
 #nd-page [data-kind='tip'] {
-  --callout-color: var(--gx-success);
+  --gx-callout: var(--gx-success);
+  --gx-callout-text: var(--gx-success-text);
 }
 
 #nd-page [data-kind='important'] {
-  --callout-color: var(--tag-violet, #cc9ae7);
+  --gx-callout: var(--gx-important);
+  --gx-callout-text: var(--gx-important);
+}
+
+#nd-page [data-kind='warning'] {
+  --gx-callout: var(--gx-warning);
+  --gx-callout-text: var(--gx-warning-text);
 }
 
 #nd-page [data-kind='caution'] {
-  --callout-color: var(--gx-danger);
+  --gx-callout: var(--gx-danger);
+  --gx-callout-text: var(--gx-danger-text);
 }
 
-#nd-page [data-kind] > p {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+#nd-page .gx-callout-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--gx-callout);
+}
+
+#nd-page .gx-callout-title {
+  display: block;
+  color: var(--gx-callout-text);
   font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 #nd-page figure.shiki {

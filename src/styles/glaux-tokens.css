@@ -54,6 +54,7 @@
   --gx-info: #28ccdf;
   --gx-info-subtle: #26373c;
   --gx-info-text: #8aebf1;
+  --gx-important: #cc9ae7;
   --gx-scrim: #181215d9;
   color-scheme: dark;
 }
@@ -88,6 +89,7 @@
   --gx-info: #31699a;
   --gx-info-subtle: #ebf2f6;
   --gx-info-text: #2b5c8a;
+  --gx-important: #6b3a8a;
   --gx-scrim: #302c2e8c;
   color-scheme: light;
 }

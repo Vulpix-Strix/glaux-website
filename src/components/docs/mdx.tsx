@@ -1,4 +1,5 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
+import { Info, Lightbulb, MessageSquareWarning, OctagonAlert, TriangleAlert } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 
 import { m } from '@/paraglide/messages';
@@ -20,12 +21,12 @@ function Pre(props: PreProps) {
   );
 }
 
-const alertTitles: Record<string, () => string> = {
-  note: m.docs_alert_note,
-  tip: m.docs_alert_tip,
-  important: m.docs_alert_important,
-  warning: m.docs_alert_warning,
-  caution: m.docs_alert_caution,
+const alerts: Record<string, { title: () => string; Icon: typeof Info }> = {
+  note: { title: m.docs_alert_note, Icon: Info },
+  tip: { title: m.docs_alert_tip, Icon: Lightbulb },
+  important: { title: m.docs_alert_important, Icon: MessageSquareWarning },
+  warning: { title: m.docs_alert_warning, Icon: TriangleAlert },
+  caution: { title: m.docs_alert_caution, Icon: OctagonAlert },
 };
 
 /**
@@ -34,8 +35,16 @@ const alertTitles: Record<string, () => string> = {
  */
 function Callout(props: Parameters<typeof defaultMdxComponents.Callout>[0]) {
   const kind = typeof props.title === 'string' ? props.title.toLowerCase() : undefined;
-  const title = kind && alertTitles[kind] ? alertTitles[kind]() : props.title;
-  return <defaultMdxComponents.Callout data-kind={kind} {...props} title={title} />;
+  const alert = kind ? alerts[kind] : undefined;
+  if (!alert) return <defaultMdxComponents.Callout data-kind={kind} {...props} />;
+  return (
+    <defaultMdxComponents.Callout
+      data-kind={kind}
+      icon={<alert.Icon className="gx-callout-icon" aria-hidden="true" />}
+      {...props}
+      title={<span className="gx-callout-title">{alert.title()}</span>}
+    />
+  );
 }
 
 export function getMDXComponents(components?: MDXComponents) {
