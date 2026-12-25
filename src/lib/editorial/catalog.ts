@@ -51,6 +51,36 @@ export function queryArticles(articles: Article[], search: ArticleSearch, pageSi
     page,
   };
 }
+/**
+ * What a listing page shows. The first page of the whole section highlights a featured article and,
+ * in the blog, the three newest. They are moved to the front before paginating, so an old featured
+ * article is not listed again on a later page.
+ */
+export function arrangeListing(
+  published: Article[],
+  section: EditorialSection,
+  search: ArticleSearch,
+) {
+  const searching = Boolean(search.q || search.category);
+  const featured = searching
+    ? undefined
+    : (published.find((article) => article.featured) ?? published[0]);
+  const recent =
+    section === 'blog' && !searching
+      ? published.filter((article) => article !== featured).slice(0, 3)
+      : [];
+  const highlights = featured ? [featured, ...recent] : recent;
+  const ordered = [...highlights, ...published.filter((article) => !highlights.includes(article))];
+  const { items, ...pagination } = queryArticles(ordered, search);
+  const filtered = searching || pagination.page > 1;
+  return {
+    ...pagination,
+    filtered,
+    featured: filtered ? undefined : featured,
+    recent: filtered ? [] : recent,
+    items: filtered ? items : items.filter((article) => !highlights.includes(article)),
+  };
+}
 export function articleTranslations(articles: Article[], article: Article) {
   return articles.filter(
     (item) =>

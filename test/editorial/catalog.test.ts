@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 
 import {
   articleNeighbors,
+  arrangeListing,
   articleTranslations,
   articlesFor,
   parseArticleSearch,
@@ -99,4 +100,67 @@ test('search defaults do not introduce redirects on canonical list URLs', () => 
     category: 'devlog',
     page: 2,
   });
+});
+
+// Newest first, as `articlesFor` returns them. `post-1` is the oldest.
+const archive = (length: number, featured?: number) =>
+  Array.from({ length }, (_, i) =>
+    article({
+      id: `post-${length - i}`,
+      slug: `post-${length - i}`,
+      featured: length - i === featured,
+    }),
+  );
+const ids = (articles: Article[]) => articles.map((item) => item.id);
+
+function everyPage(published: Article[], section: 'blog' | 'news') {
+  const { pages } = arrangeListing(published, section, parseArticleSearch({}));
+  return Array.from({ length: pages }, (_, i) => {
+    const listing = arrangeListing(published, section, parseArticleSearch({ page: i + 1 }));
+    return ids([
+      ...(listing.featured ? [listing.featured] : []),
+      ...listing.recent,
+      ...listing.items,
+    ]);
+  });
+}
+
+test('every article is listed exactly once across pages, with or without an old featured one', () => {
+  for (const section of ['blog', 'news'] as const)
+    for (const featured of [undefined, 25, 2]) {
+      const published = archive(27, featured);
+      const listed = everyPage(published, section);
+      expect(listed.map((page) => page.length)).toStrictEqual([10, 10, 7]);
+      expect(listed.flat().sort()).toStrictEqual(ids(published).sort());
+    }
+});
+
+test('the first page highlights the featured article and, in the blog, three recent ones', () => {
+  const published = archive(27, 2);
+  const blog = arrangeListing(published, 'blog', parseArticleSearch({}));
+  expect(blog.featured?.id).toBe('post-2');
+  expect(ids(blog.recent)).toStrictEqual(['post-27', 'post-26', 'post-25']);
+  expect(ids(blog.items).at(0)).toBe('post-24');
+  const news = arrangeListing(published, 'news', parseArticleSearch({}));
+  expect(news.recent).toStrictEqual([]);
+  expect(ids(news.items).at(0)).toBe('post-27');
+  expect(arrangeListing(archive(3), 'news', parseArticleSearch({})).featured?.id).toBe('post-3');
+});
+
+test('searching or filtering lists plain results, the featured article in date order', () => {
+  const published = archive(12, 2);
+  for (const input of [{ q: 'fixture' }, { category: 'devlog' }]) {
+    const first = arrangeListing(published, 'blog', parseArticleSearch(input));
+    expect(first).toMatchObject({ filtered: true, featured: undefined, recent: [], pages: 2 });
+    const second = arrangeListing(published, 'blog', parseArticleSearch({ ...input, page: 2 }));
+    expect(ids([...first.items, ...second.items])).toStrictEqual(ids(published));
+  }
+});
+
+test('a page past the end shows the last one, highlighted again if it is the first', () => {
+  const short = arrangeListing(archive(8), 'blog', parseArticleSearch({ page: 5 }));
+  expect(short).toMatchObject({ page: 1, filtered: false });
+  expect(short.featured?.id).toBe('post-8');
+  const long = arrangeListing(archive(27), 'blog', parseArticleSearch({ page: 99 }));
+  expect(long).toMatchObject({ page: 3, filtered: true, featured: undefined });
 });
