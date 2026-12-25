@@ -38,9 +38,11 @@
     4px 4px
   );
 }
+/* The clip path also clips anything outside the box, so the outline is drawn inside. */
 .gx-pixel-button:focus-visible {
   outline-offset: -4px;
 }
+/* Dialogs are portaled to `body`, outside `.gx-editorial`. */
 @media (prefers-reduced-motion: reduce) {
   .gx-editorial *,
   .gx-editorial *::before,

@@ -54,6 +54,7 @@ export function articleHead(article: Article, articles: Article[]) {
           ]
         : []),
     ],
+    // Escaping `<` keeps article text from closing the script element.
     scripts: jsonLd
       ? [{ type: 'application/ld+json', children: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }]
       : [],

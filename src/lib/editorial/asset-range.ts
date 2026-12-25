@@ -1,3 +1,7 @@
+/**
+ * Reads a `Range` header with a single byte range. Returns nothing without a header and throws
+ * when the range is invalid or outside the file.
+ */
 export function assetRange(
   header: string | undefined,
   size: number,

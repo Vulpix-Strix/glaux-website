@@ -7,6 +7,7 @@
 
 .gx-docs {
   --gx-topbar-h: 64px;
+  /* Fumadocs places its sticky sidebar and table of contents below a banner of this height. */
   --fd-banner-height: var(--gx-topbar-h);
   --fd-layout-width: 1440px;
   padding-top: var(--gx-topbar-h);
@@ -149,7 +150,10 @@
   background: var(--gx-bg);
 }
 
-/* The wordmark lives in the top bar; the theme switch and language links too. */
+/*
+ * The top bar has the wordmark, the theme switch and the language links, so the sidebar hides its
+ * own. The third child is Fumadocs' footer with the last two.
+ */
 .gx-docs #nd-sidebar .gx-docs-home,
 .gx-docs #nd-sidebar > :nth-child(3) {
   display: none;
@@ -412,6 +416,7 @@
   font-size: 15px;
 }
 
+/* The thicker start border replaces Fumadocs' color bar. */
 #nd-page [data-kind] > div[role='none'] {
   display: none;
 }

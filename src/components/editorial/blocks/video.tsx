@@ -42,6 +42,7 @@ export function ArticleVideo({
       <video
         ref={(element) => {
           video.current = element;
+          // The metadata can load before hydration attaches `onLoadedMetadata`.
           if (element && element.readyState >= 1) setReady(true);
         }}
         onLoadedMetadata={() => setReady(true)}

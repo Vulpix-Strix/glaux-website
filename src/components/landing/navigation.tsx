@@ -33,6 +33,7 @@ export function LanguageLink({
       onClick={(event) => {
         if (language !== current)
           track('language_changed', { from_language: current, to_language: language });
+        // The fragment is only known in the browser, so it is added on click.
         event.currentTarget.href = `/${language}${page}${preserveHash ? window.location.hash : ''}`;
       }}
     >

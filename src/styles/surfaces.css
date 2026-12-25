@@ -6,6 +6,7 @@
     font: 400 16px/26px var(--gx-sans);
     -webkit-font-smoothing: antialiased;
     width: 100%;
+    /* `hidden` would make this a scroll container and stop sticky children from sticking. */
     overflow-x: clip;
   }
   :is(.glaux-landing, .gx-credits) :focus-visible {

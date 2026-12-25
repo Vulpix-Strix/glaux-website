@@ -152,6 +152,7 @@ export function readComponents(sbomJson: string, licensesJson: string): Componen
       ...(cleanRepository(reference('vcs') ?? reference('website'))
         ? { repository: cleanRepository(reference('vcs') ?? reference('website')) }
         : {}),
+      // pnpm marks development dependencies as `excluded` in the SBOM.
       scope: c.scope === 'excluded' ? 'dev' : 'runtime',
       direct: direct.has(c['bom-ref']),
       dir,

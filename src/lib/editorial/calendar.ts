@@ -47,6 +47,7 @@ export function calendarFile(event: CalendarEvent) {
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${uid}`,
+    // Using the start instead of the current time gives the server and the browser the same file.
     `DTSTAMP:${start}`,
     `DTSTART:${start}`,
     `DTEND:${end}`,
