@@ -23,8 +23,8 @@ export default {
       const asset = await env.ASSETS.fetch(request);
       if (asset.status !== 404) return asset;
     }
-    // Documentation URLs have both HTML and Markdown representations. Run the Worker
-    // first, then use prerendered HTML when available; Markdown goes through Start.
+    // Documentation URLs have both HTML and Markdown representations. Use the prerendered
+    // HTML when HTML is preferred; Markdown goes through Start.
     if (
       (request.method === 'GET' || request.method === 'HEAD') &&
       isPublishedLanguage(lang) &&

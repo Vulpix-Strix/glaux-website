@@ -10,8 +10,8 @@ import { LicenseTexts } from './license-texts';
 type ArtKind = 'font' | 'icons' | 'cursors' | 'palette';
 
 /**
- * Optional looks for the art in the inventory, by entry name. An entry with none (a new
- * one, say) renders from its own data alone.
+ * Extra presentation for known art, by inventory entry name. Other entries, such as new ones,
+ * render from their own data.
  */
 const artLooks: Record<string, { kind: ArtKind; tag: string }> = {
   'Pixel Code': { kind: 'font', tag: 'gx-tag-violet' },

@@ -2,7 +2,10 @@ import type { LicenseEntry, LicenseText } from './glaux.ts';
 import type { NpmEntry } from './npm.ts';
 import type { Editorial } from './ron.ts';
 
-/** The shapes of `public/credits/*.json`, which `pnpm credits:sync` writes. */
+/**
+ * The shapes of `public/credits/*.json`. `pnpm credits:sync` writes the npm files and
+ * `pnpm glaux:sync` the others.
+ */
 export interface ArtEntry extends LicenseEntry {
   author?: string;
 }

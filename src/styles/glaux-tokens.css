@@ -10,7 +10,7 @@
 }
 
 /*
- * Glaux design tokens, shared by the landing and the docs.
+ * Glaux design tokens for the landing, docs, editorial and credits pages.
  *
  * Palette values stay scoped to surfaces, so Fumadocs pages outside the
  * docs layout keep Fumadocs' own look. A surface opts in with `.glaux-landing`
@@ -110,7 +110,10 @@ body:has(.glaux-landing),
   color-scheme: light;
 }
 
-/* Fumadocs reads its own `--color-fd-*` tokens; point them at the Glaux ones inside the docs only. */
+/*
+ * Fumadocs reads its own `--color-fd-*` tokens. They point at the Glaux ones only on Glaux
+ * surfaces, so other Fumadocs pages keep their look.
+ */
 .glaux-theme,
 body:has(.glaux-landing) {
   --color-fd-background: var(--gx-bg);
@@ -135,7 +138,7 @@ body:has(.glaux-landing) {
   --color-fd-success: var(--gx-success);
   --color-fd-idea: var(--gx-warning);
 }
-/* Utilities resolve against the surface, so docs and editorial share light/dark tokens. */
+/* `inline` makes utilities resolve the variables on the element, so they follow its palette. */
 @theme inline {
   --color-gx-bg: var(--gx-bg);
   --color-gx-screen: var(--gx-screen);

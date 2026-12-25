@@ -29,7 +29,7 @@ export function HomeLink({ className, ...props }: ComponentProps<'a'>) {
 
 /**
  * The site bar of the docs, installed through the layout's `header` slot.
- * Search, theme and the navigation drawer are Fumadocs' own controls.
+ * Search and the navigation drawer come from the layout's slots.
  */
 export function DocsTopbar(props: ComponentProps<'header'>) {
   const { slots } = useDocsLayout();

@@ -12,7 +12,6 @@ const csrfMiddleware = createCsrfMiddleware({
 const llmMiddleware = createMiddleware().server(({ next, request }) => {
   const url = new URL(request.url);
 
-  // /<lang>/docs/<slugs>
   const [lang, section, ...slugs] = url.pathname.split('/').filter((v) => v.length > 0);
   if (
     isPublishedLanguage(lang) &&
@@ -22,7 +21,7 @@ const llmMiddleware = createMiddleware().server(({ next, request }) => {
   ) {
     url.pathname = getPageMarkdownUrl({ slugs, locale: lang }).url;
 
-    // this URL has two representations, selected by `Accept`
+    // The page and its Markdown share a URL and are selected by `Accept`.
     throw redirect({ href: url.href, headers: { Vary: 'Accept' } });
   }
 

@@ -14,7 +14,8 @@ import {
 
 /**
  * Where the generated credit data lives. It is served as it is, so a page never builds it. The
- * npm files are committed; the Glaux files are written by every build from the version it shows.
+ * npm files are committed; the Glaux files come from `pnpm glaux:sync`, which runs before every
+ * build.
  */
 export const OUT_DIR = 'public/credits';
 /** Hand-written overrides for npm packages that ship no license text, and the texts themselves. */

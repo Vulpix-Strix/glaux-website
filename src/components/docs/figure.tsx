@@ -11,7 +11,6 @@ interface FigureProps {
   /** Size of the image file. The Markdown plugin writes both as text. */
   width: string;
   height: string;
-  /** The caption. */
   title?: string;
 }
 

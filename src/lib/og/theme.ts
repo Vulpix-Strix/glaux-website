@@ -1,7 +1,7 @@
 import { ogHeight, ogWidth, type OgHue, type OgKind } from './model.ts';
 
-// These mirror `src/styles/glaux-tokens.css`, which the renderer cannot read. The hues for
-// chips pair a text color with a darker tint of it, as in the approved design.
+// Based on the dark palette of `src/styles/glaux-tokens.css`, which the renderer cannot read.
+// The hues for chips pair a text color with a darker tint of it.
 export const colors = {
   bg: '#181215',
   text: '#dff6f5',
@@ -78,7 +78,7 @@ export const column = {
   body: inner.height - layout.header - layout.footer - layout.footerGap,
 };
 
-/** Title size by title length, from the approved design: `[longest title, px]`. */
+/** Title size by title length: `[longest title, px]`. */
 export const titleTiers = {
   landingCover: [
     [20, 56],

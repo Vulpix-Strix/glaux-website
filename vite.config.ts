@@ -20,7 +20,7 @@ import { isPublishedLanguage } from './src/lib/i18n.ts';
 import { ogImages } from './src/lib/og/vite.ts';
 import { sitemap } from './src/lib/sitemap.ts';
 
-// Vite refuses to import files of `public/`, which is where `pnpm credits:sync` writes the credits
+// Vite refuses to import files of `public/`, which is where `pnpm glaux:sync` writes the credits
 // the site serves. This exposes the small editorial one to pages as a module, so it can be rendered
 // on the server, without keeping a second copy.
 const creditsEditorial = (): Plugin => {

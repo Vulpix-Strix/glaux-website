@@ -39,7 +39,7 @@ export function filterEntries<T extends CreditEntry>(
   );
 }
 
-/** How many entries of each family match `query`, so a chip never promises an empty list. */
+/** How many entries of each family match `query`, so each count matches the list its filter shows. */
 export function familyCounts(
   entries: readonly CreditEntry[],
   query: string,

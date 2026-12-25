@@ -11,6 +11,8 @@ export default defineConfig({
     compatibilityFlags: ['nodejs_compat'],
     assets: {
       htmlHandling: 'drop-trailing-slash',
+      // The routes where `server.ts` chooses between a static file, SSR or a redirect. Keep both
+      // in step.
       runWorkerFirst: [
         '/',
         '/en/docs',

@@ -1,8 +1,8 @@
 /*
  * Glaux look for the docs, on top of Fumadocs' own layout.
  *
- * Everything is scoped to `.glaux-theme`. Colors come from
- * `glaux-tokens.css`; Fumadocs' `--color-fd-*` tokens are already mapped to them there.
+ * Colors come from `glaux-tokens.css`, which also maps Fumadocs' `--color-fd-*` tokens to them.
+ * The focus and search dialog rules also apply to the landing.
  */
 
 .gx-docs {

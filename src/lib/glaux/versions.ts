@@ -55,7 +55,7 @@ export async function listReleases(
   const releases: Release[] = [];
   for (let page = 1; ; page++) {
     const url = `https://api.github.com/repos/${githubSlug(repository)}/releases?per_page=${PAGE_SIZE}&page=${page}`;
-    // Each page says whether there is another one.
+    // A short page is the last one, so pages are requested in order.
     // oxlint-disable-next-line no-await-in-loop
     const response = await fetchImpl(url, { headers });
     if (!response.ok) {

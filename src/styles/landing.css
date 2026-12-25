@@ -59,10 +59,10 @@
     background: var(--gx-screen);
   }
   /*
- * The shell capture is a 1448x1086 image whose text fills only its top-left corner.
- * Show that corner (1130x600) and let the browser smooth it: a nearest-neighbour
- * downscale of the whole image made the text unreadable.
- */
+   * The shell capture is a 1448x1086 image whose text fills only its top-left corner. Show that
+   * corner (1130x600) and let the browser smooth it, since a nearest-neighbor downscale of the
+   * whole image makes the text unreadable. `!important` overrides the inline aspect ratio.
+   */
   .gx-hero-shell .gx-image {
     aspect-ratio: 1130 / 600 !important;
     overflow: hidden;

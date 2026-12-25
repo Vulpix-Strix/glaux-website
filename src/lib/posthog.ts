@@ -55,7 +55,8 @@ export function initializePostHog(): void {
       api_host: config.host,
       // Pageviews come from history changes, which covers TanStack Router's client navigation.
       capture_pageview: 'history_change',
-      // Events are explicit. Nothing else is collected or loaded.
+      // The automatic features the site does not use are turned off. Other options keep the
+      // library's defaults, which include page leave events.
       autocapture: false,
       capture_dead_clicks: false,
       capture_heatmaps: false,
@@ -72,10 +73,7 @@ export function initializePostHog(): void {
   }
 }
 
-/**
- * Sends an event once. It does nothing during SSR, prerendering or without configuration.
- * `sendBeacon` lets events survive links that unload the page right after the click.
- */
+/** Uses `sendBeacon` so events survive links that unload the page right after the click. */
 export function track<E extends keyof AnalyticsEvents>(
   event: E,
   properties: AnalyticsEvents[E],

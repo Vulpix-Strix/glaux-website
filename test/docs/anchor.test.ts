@@ -65,7 +65,7 @@ test('the manifest records the anchors Glaux would find, not the ones Fumadocs w
   expect(page.title).toBe('Anchors & titles');
   expect(page.titleAnchor).toBe('anchors-titles');
   // The repeated title, the repeat of `Same` and the empty heading cannot be reached from Glaux;
-  // the quoted heading is not one in Glaux's eyes.
+  // Glaux does not read the quoted one as a heading.
   expect(page.anchors).toStrictEqual([
     'don-t-panic',
     'snake-case-name',

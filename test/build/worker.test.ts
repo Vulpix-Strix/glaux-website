@@ -75,7 +75,7 @@ test('editorial listings and feeds are served in both languages', async () => {
   }
 });
 
-// No article may be published yet. `versioned-build.test.ts` checks a published fixture.
+// There may be no published article yet. `versioned-build.test.ts` checks a published fixture.
 test('articles and their assets are served only when published', async () => {
   const entries = loadContent(editorial, true);
   const published = new Map();
