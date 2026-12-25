@@ -2,31 +2,12 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { EditorialListing } from '@/components/editorial/listing';
 import { parseArticleSearch, validateArticleSearch } from '@/lib/editorial/catalog';
-import { pageHead } from '@/lib/landing/metadata';
+import { listingHead } from '@/lib/editorial/listing-head';
 import { toSiteLocale } from '@/lib/locale';
-import { m } from '@/paraglide/messages';
 
 export const Route = createFileRoute('/$lang/blog/')({
   validateSearch: validateArticleSearch,
-  head: ({ params }) => {
-    const lang = toSiteLocale(params.lang);
-    const head = pageHead(lang, '/blog', {
-      title: `${m.editorial_blog({}, { locale: lang })} — Glaux`,
-      description: m.editorial_blog_lead({}, { locale: lang }),
-    });
-    return {
-      ...head,
-      links: [
-        ...head.links,
-        {
-          rel: 'alternate',
-          type: 'application/rss+xml',
-          title: `Glaux ${m.editorial_blog({}, { locale: lang })}`,
-          href: `/${lang}/blog/rss.xml`,
-        },
-      ],
-    };
-  },
+  head: ({ params }) => listingHead(toSiteLocale(params.lang), 'blog'),
   component: Page,
 });
 function Page() {
