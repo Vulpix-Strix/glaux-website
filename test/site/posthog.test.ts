@@ -11,6 +11,7 @@ const env = {
   VITE_PUBLIC_POSTHOG_PROJECT_TOKEN: 'test-token',
   VITE_PUBLIC_POSTHOG_HOST: 'https://ph.test',
 };
+const productionWindow = { location: { hostname: 'glauxconsole.dev' } };
 
 beforeEach(() => {
   vi.resetModules();
@@ -33,7 +34,7 @@ test.for([
   { where: 'during SSR', browser: false, token: env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN },
   { where: 'without configuration', browser: true, token: '' },
 ])('nothing is initialized or sent $where', async ({ browser, token }) => {
-  if (browser) vi.stubGlobal('window', {});
+  if (browser) vi.stubGlobal('window', productionWindow);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', token);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
   const { initializePostHog, track } = await import('@/lib/posthog');
@@ -43,8 +44,22 @@ test.for([
   expect(posthog.capture).not.toHaveBeenCalled();
 });
 
-test('initialization is explicit, once, and keeps pageviews only', async () => {
-  vi.stubGlobal('window', {});
+test.for(['localhost', '127.0.0.1', 'glaux-website.example.workers.dev'])(
+  'nothing is initialized or sent on %s',
+  async (hostname) => {
+    vi.stubGlobal('window', { location: { hostname } });
+    vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN);
+    vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
+    const { initializePostHog, track } = await import('@/lib/posthog');
+    initializePostHog();
+    track('download_clicked', { source: 'hero' });
+    expect(posthog.init).not.toHaveBeenCalled();
+    expect(posthog.capture).not.toHaveBeenCalled();
+  },
+);
+
+test('initialization is explicit, once, and keeps pageviews and web vitals only', async () => {
+  vi.stubGlobal('window', productionWindow);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
   const { initializePostHog } = await import('@/lib/posthog');
@@ -57,13 +72,15 @@ test('initialization is explicit, once, and keeps pageviews only', async () => {
     api_host: 'https://ph.test',
     capture_pageview: 'history_change',
     autocapture: false,
+    advanced_disable_flags: true,
+    capture_performance: { web_vitals: true },
     disable_session_recording: true,
     person_profiles: 'identified_only',
   });
 });
 
 test('events are sent once with their own properties, and SDK failures are swallowed', async () => {
-  vi.stubGlobal('window', {});
+  vi.stubGlobal('window', productionWindow);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
   const { initializePostHog, track } = await import('@/lib/posthog');
@@ -84,7 +101,7 @@ test('events are sent once with their own properties, and SDK failures are swall
 });
 
 test('a failing init leaves tracking disabled instead of throwing', async () => {
-  vi.stubGlobal('window', {});
+  vi.stubGlobal('window', productionWindow);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_PROJECT_TOKEN', env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN);
   vi.stubEnv('VITE_PUBLIC_POSTHOG_HOST', env.VITE_PUBLIC_POSTHOG_HOST);
   posthog.init.mockImplementationOnce(() => {

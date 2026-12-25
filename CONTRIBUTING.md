@@ -76,11 +76,11 @@ These commands have not been verified in production yet. A dashboard that still 
 
 All are optional.
 
-| Variable                            | Purpose                                                    |
-| ----------------------------------- | ---------------------------------------------------------- |
-| `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` | Analytics. Disabled unless both PostHog variables are set  |
-| `VITE_PUBLIC_POSTHOG_HOST`          | Analytics                                                  |
-| `GITHUB_TOKEN`                      | Raises GitHub's rate limit during sync. It needs no scopes |
+| Variable                            | Purpose                                                     |
+| ----------------------------------- | ----------------------------------------------------------- |
+| `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` | Analytics, sent from `glauxconsole.dev` only, with both set |
+| `VITE_PUBLIC_POSTHOG_HOST`          | Analytics                                                   |
+| `GITHUB_TOKEN`                      | Raises GitHub's rate limit during sync. It needs no scopes  |
 
 ### Rebuilding when Glaux changes
 

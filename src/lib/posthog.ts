@@ -1,6 +1,7 @@
 // oxlint-disable-next-line import/no-named-as-default -- the default export is the documented entry point
 import posthog from 'posthog-js';
 
+import { siteUrl } from '@/lib/site';
 import type { Locale } from '@/paraglide/runtime';
 
 /** Every event the site sends. Names are stable and independent of the UI language. */
@@ -44,9 +45,11 @@ export function readPostHogConfig(env: {
 
 let enabled = false;
 
-/** Browser only. Safe to call more than once, and never throws. */
+/** Browser only, and only on the production host. Safe to call more than once, and never throws. */
 export function initializePostHog(): void {
   if (enabled || typeof window === 'undefined') return;
+  // Local development and previews stay out of the production data.
+  if (window.location.hostname !== new URL(siteUrl).hostname) return;
   const config = readPostHogConfig(import.meta.env);
   if (!config) return;
   try {
@@ -63,7 +66,10 @@ export function initializePostHog(): void {
       disable_session_recording: true,
       disable_surveys: true,
       disable_web_experiments: true,
+      // Also stops the remote config request, so the project settings in PostHog never reach the
+      // SDK. Features they would turn on have to be enabled here.
       advanced_disable_flags: true,
+      capture_performance: { web_vitals: true },
       person_profiles: 'identified_only',
     });
     enabled = true;
