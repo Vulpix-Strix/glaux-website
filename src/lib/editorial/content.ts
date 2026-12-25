@@ -9,7 +9,13 @@ import readingTime from 'reading-time';
 import { parse } from 'yaml';
 
 import { imageSize } from './image-size.ts';
-import { categories, type Article, type EditorialImage, type OgImage } from './model.ts';
+import {
+  categories,
+  isEditorialSection,
+  type Article,
+  type EditorialImage,
+  type OgImage,
+} from './model.ts';
 
 export interface ContentEntry {
   article: Article;
@@ -51,7 +57,7 @@ export function parseContent(file: string, root: string): ContentEntry {
   const [lang, section, filename] = path.relative(root, file).split(path.sep);
   if (
     !['en', 'es'].includes(lang) ||
-    !['news', 'blog'].includes(section) ||
+    !isEditorialSection(section) ||
     !filename ||
     path.relative(root, file).split(path.sep).length !== 3
   )
@@ -137,7 +143,7 @@ export function parseContent(file: string, root: string): ContentEntry {
     article: {
       id: text(data.id, 'id'),
       lang: lang as Article['lang'],
-      section: section as Article['section'],
+      section,
       slug,
       title: text(data.title, 'title'),
       // Drafts may start with an empty description, as `pnpm new:post` writes them.

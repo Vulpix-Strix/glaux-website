@@ -6,7 +6,7 @@ import { Button, Container } from '@/components/site/primitives';
 import { documentationLinks, landingNavigation, repositoryUrl } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
 import { m } from '@/paraglide/messages';
-import type { Locale } from '@/paraglide/runtime';
+import { locales, type Locale } from '@/paraglide/runtime';
 
 import { Action } from './primitives';
 
@@ -103,7 +103,7 @@ export function SiteHeader({
             role="group"
             aria-label={m.landing_language()}
           >
-            {(['en', 'es'] as const).map((language) =>
+            {locales.map((language) =>
               languagePaths && !languagePaths[language] ? (
                 <a
                   key={language}

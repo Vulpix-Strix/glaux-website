@@ -12,7 +12,7 @@ import { defineConfig, type Plugin } from 'vite';
 
 import { paraglideOptions } from './paraglide.config.ts';
 import { loadContent } from './src/lib/editorial/content.ts';
-import { articleUrl } from './src/lib/editorial/model.ts';
+import { articleUrl, sections } from './src/lib/editorial/model.ts';
 import { editorialPlugin } from './src/lib/editorial/vite.ts';
 import { docUrl } from './src/lib/glaux/links.ts';
 import { syncedPages } from './src/lib/glaux/versions.ts';
@@ -72,7 +72,7 @@ export default defineConfig(({ mode }) => {
             tanstackStart({
               pages: [
                 ...['en', 'es'].flatMap((lang) =>
-                  ['news', 'blog'].map((section) => ({ path: `/${lang}/${section}` })),
+                  sections.map((section) => ({ path: `/${lang}/${section}` })),
                 ),
                 ...loadContent(path.resolve('content/editorial'), false).map(({ article }) => ({
                   path: articleUrl(article),

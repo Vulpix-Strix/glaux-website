@@ -1,6 +1,7 @@
 import { createStartHandler, defaultStreamHandler } from '@tanstack/react-start/server';
 import { isMarkdownPreferred } from 'fumadocs-core/negotiation';
 
+import { isEditorialSection } from './lib/editorial/model';
 import { isPublishedLanguage } from './lib/i18n';
 import { isLocale } from './paraglide/runtime.js';
 import { paraglideMiddleware } from './paraglide/server.js';
@@ -15,7 +16,7 @@ export default {
     if (
       (request.method === 'GET' || request.method === 'HEAD') &&
       isLocale(lang) &&
-      (section === 'news' || section === 'blog') &&
+      isEditorialSection(section) &&
       slugs.length === 0 &&
       !url.search
     ) {

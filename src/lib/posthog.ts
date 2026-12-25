@@ -2,7 +2,7 @@
 // oxlint-disable-next-line import/no-named-as-default
 import posthog from 'posthog-js';
 
-type Language = 'en' | 'es';
+import type { Locale } from '@/paraglide/runtime';
 
 /** Every event the site sends. Names are stable and independent of the UI language. */
 export interface AnalyticsEvents {
@@ -21,7 +21,7 @@ export interface AnalyticsEvents {
     source: 'hero' | 'features' | 'learn_guides' | 'learn_api' | 'footer' | 'editorial_listing';
   };
   article_shared: { article_type: 'news' | 'blog'; slug: string; method: 'copy_link' | 'email' };
-  language_changed: { from_language: Language; to_language: Language };
+  language_changed: { from_language: Locale; to_language: Locale };
   feature_interacted: {
     feature: 'docs_version';
     action: 'select_release' | 'select_prerelease' | 'select_development';
