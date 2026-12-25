@@ -5,6 +5,8 @@ import type { Paragraph, Root } from 'mdast';
 import type { Plugin } from 'unified';
 import { visit } from 'unist-util-visit';
 
+import { pngSize } from '../png.ts';
+
 /** The parts of mdast-util-mdx's nodes this plugin reads, which mdast's types do not have. */
 interface JsxAttribute {
   type: 'mdxJsxAttribute';
@@ -27,19 +29,6 @@ interface EsmNode {
       }[];
     };
   };
-}
-
-/** Width and height of a PNG, which its first chunk starts with. */
-function pngSize(file: string): { width: number; height: number } {
-  const header = readFileSync(file).subarray(0, 24);
-  if (
-    header.length < 24 ||
-    header.toString('latin1', 1, 4) !== 'PNG' ||
-    header.toString('latin1', 12, 16) !== 'IHDR'
-  ) {
-    throw new Error(`${file} is not a PNG image`);
-  }
-  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
 }
 
 /** The files the page imports, by the name it gives them. */
@@ -68,8 +57,10 @@ export const remarkGlauxFigures: Plugin<[], Root> = () => (tree, file) => {
     const src = image.attributes.find((attribute) => attribute.name === 'src')?.value;
     if (typeof src !== 'object') return;
     files ??= importedFiles(tree, file.dirname!);
-    const { width, height } = pngSize(files.get(src.value)!);
-    const size = Object.entries({ width, height }).map(([name, value]) => ({
+    const imageFile = files.get(src.value)!;
+    const dimensions = pngSize(readFileSync(imageFile));
+    if (!dimensions) throw new Error(`${imageFile} is not a PNG image`);
+    const size = Object.entries(dimensions).map(([name, value]) => ({
       type: 'mdxJsxAttribute',
       name,
       value: String(value),

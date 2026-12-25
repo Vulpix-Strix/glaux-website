@@ -46,5 +46,8 @@ test('other or damaged files have no size instead of failing', () => {
   expect(imageSize(Buffer.from('GIF89a'))).toBe(undefined);
   expect(imageSize(Buffer.alloc(0))).toBe(undefined);
   expect(imageSize(png(320, 240).subarray(0, 12))).toBe(undefined);
+  // The last byte of the signature.
+  expect(imageSize(png(320, 240).fill(0, 7, 8))).toBe(undefined);
+  expect(imageSize(png(0, 240))).toBe(undefined);
   expect(imageSize(jpeg(1, 1).subarray(0, 10))).toBe(undefined);
 });

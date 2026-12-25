@@ -7,7 +7,7 @@ import type { EditorialFile } from '@/lib/credits/data';
 import { loadContent, resolveContentAssets } from '@/lib/editorial/content';
 import { readCatalog } from '@/lib/glaux/versions';
 import { documentationLinks } from '@/lib/landing/navigation';
-import { pngSize } from '@/lib/og/png';
+import { pngSize } from '@/lib/png';
 import { m } from '@/paraglide/messages';
 
 import { root } from '../support/files.ts';

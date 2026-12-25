@@ -2,8 +2,8 @@ import { expect, test } from 'vitest';
 
 import { collectOgEntries } from '@/lib/og/entries';
 import { ogHeight, ogImagePath, ogWidth, type OgEntry } from '@/lib/og/model';
-import { pngSize } from '@/lib/og/png';
 import { createOgRenderer } from '@/lib/og/render';
+import { pngSize } from '@/lib/png';
 import { m } from '@/paraglide/messages';
 
 import { ogContent, screenshot } from '../support/og-content.ts';

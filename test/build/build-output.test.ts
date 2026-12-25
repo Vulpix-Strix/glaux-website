@@ -5,7 +5,7 @@ import { expect, test } from 'vitest';
 
 import { collectOgEntries } from '@/lib/og/entries';
 import { ogHeight, ogImagePath, ogWidth } from '@/lib/og/model';
-import { pngSize } from '@/lib/og/png';
+import { pngSize } from '@/lib/png';
 import { absoluteUrl } from '@/lib/site';
 
 import { root, walk } from '../support/files.ts';

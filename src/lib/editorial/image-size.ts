@@ -1,11 +1,8 @@
+import { pngSize } from '../png.ts';
+
 export interface ImageSize {
   width: number;
   height: number;
-}
-
-function png(bytes: Uint8Array, view: DataView): ImageSize | undefined {
-  if (bytes.length < 24 || view.getUint32(0) !== 0x89504e47) return;
-  return { width: view.getUint32(16), height: view.getUint32(20) };
 }
 
 function jpeg(bytes: Uint8Array, view: DataView): ImageSize | undefined {
@@ -42,7 +39,7 @@ function webp(bytes: Uint8Array, view: DataView): ImageSize | undefined {
 export function imageSize(bytes: Uint8Array): ImageSize | undefined {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   try {
-    const size = png(bytes, view) ?? jpeg(bytes, view) ?? webp(bytes, view);
+    const size = pngSize(bytes) ?? jpeg(bytes, view) ?? webp(bytes, view);
     return size && size.width > 0 && size.height > 0 ? size : undefined;
   } catch {
     return undefined;
