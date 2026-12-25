@@ -467,11 +467,6 @@
   color: var(--gx-muted);
 }
 
-/* The image viewer is outside the page, so this is not scoped to it. */
-.gx-docs-pixels {
-  image-rendering: pixelated;
-}
-
 #nd-page [data-kind] {
   margin: 20px 0;
   padding: 16px 20px;
@@ -556,7 +551,7 @@
   outline: none;
 }
 
-.glaux-theme [role='dialog'] {
+.glaux-theme :is(#fd-search-dialog-content, [data-ramka-content]) {
   border-color: var(--gx-border);
   border-radius: 8px;
   box-shadow:

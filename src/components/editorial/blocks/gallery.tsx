@@ -53,7 +53,7 @@ export function ArticleGallery({ images, title }: { images: EditorialImage[]; ti
           <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/80" />
           <Dialog.Popup
             finalFocus={origin}
-            className="glaux-theme fixed inset-3 z-50 flex flex-col rounded-lg border border-gx-border bg-gx-bg p-4 font-gx-sans text-gx-text shadow-xl sm:inset-8"
+            className="glaux-theme fixed inset-3 z-50 flex flex-col rounded-lg border border-gx-border bg-gx-bg p-4 font-gx-sans text-gx-text shadow-[0_24px_64px_-12px_#000c,0_0_0_1px_var(--gx-border)] sm:inset-8"
             onKeyDown={(event) => {
               if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
                 event.preventDefault();

@@ -22,7 +22,7 @@ export function Figure({ src, alt, width, height, title }: FigureProps) {
     src,
     width: Number(width) * scale,
     height: Number(height) * scale,
-    className: 'gx-docs-pixels',
+    className: 'pixelated',
   };
   return (
     <figure className="gx-docs-figure">

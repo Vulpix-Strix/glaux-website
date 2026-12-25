@@ -21,9 +21,6 @@
 .gx-editorial-prose pre {
   overflow-x: auto;
 }
-.gx-editorial [data-theme-toggle] {
-  flex-shrink: 0;
-}
 .gx-pixel-button {
   border-radius: 0;
   clip-path: polygon(
