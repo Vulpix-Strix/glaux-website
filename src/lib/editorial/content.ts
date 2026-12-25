@@ -10,14 +10,9 @@ import remarkGfm from 'remark-gfm';
 import { parse } from 'yaml';
 
 import { assetUrl, remarkAssetReferences, type ResolveAsset } from './asset-references.ts';
+import { parseFrontmatter } from './frontmatter.ts';
 import { imageSize } from './image-size.ts';
-import {
-  categories,
-  isEditorialSection,
-  type Article,
-  type EditorialImage,
-  type OgImage,
-} from './model.ts';
+import { isEditorialSection, type Article, type OgImage } from './model.ts';
 
 export interface ContentEntry {
   article: Article;
@@ -36,19 +31,23 @@ export function walkContent(dir: string): string[] {
     entry.isDirectory() ? walkContent(path.join(dir, entry.name)) : [path.join(dir, entry.name)],
   );
 }
-function text(value: unknown, name: string): string {
-  if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing or invalid ${name}`);
-  return value;
+function parseLocation(file: string, root: string) {
+  const segments = path.relative(root, file).split(path.sep);
+  const [lang, section, filename] = segments;
+  if (segments.length !== 3 || !['en', 'es'].includes(lang) || !isEditorialSection(section))
+    throw new Error(`${file}: expected {en,es}/{news,blog}/{slug}.mdx`);
+  const slug = path.basename(filename, '.mdx');
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`${file}: invalid slug`);
+  return { lang: lang as Article['lang'], section, slug };
 }
-function positive(value: unknown, name: string) {
-  if (!Number.isSafeInteger(value) || Number(value) < 1) throw new Error(`Invalid ${name}`);
-  return Number(value);
-}
-function isCalendarDate(value: string) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  // A month or day out of range gives an invalid date, and February 30 rolls over to March.
-  const date = new Date(`${value}T12:00:00Z`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+function parseBody(body: string, file: string) {
+  const tree = createProcessor().parse(body);
+  // Components come from the editorial registry. Imports could bypass the publication asset boundary.
+  if (tree.children.some((node) => node.type === 'mdxjsEsm'))
+    throw new Error(`${file}: use registered MDX components instead of imports or exports`);
+  const searchText = toString(tree);
+  const { words, minutes } = readingTime(searchText);
+  return { words, minutes: Math.max(1, Math.ceil(minutes)), searchText };
 }
 export function parseContent(file: string, root: string): ContentEntry {
   const source = readFileSync(file, 'utf8');
@@ -56,118 +55,14 @@ export function parseContent(file: string, root: string): ContentEntry {
   if (!match) throw new Error(`${file}: frontmatter is required`);
   const data = parse(match[1]) as Record<string, unknown>;
   if (!data || typeof data !== 'object') throw new Error(`${file}: invalid frontmatter`);
-  const [lang, section, filename] = path.relative(root, file).split(path.sep);
-  if (
-    !['en', 'es'].includes(lang) ||
-    !isEditorialSection(section) ||
-    !filename ||
-    path.relative(root, file).split(path.sep).length !== 3
-  )
-    throw new Error(`${file}: expected {en,es}/{news,blog}/{slug}.mdx`);
-  const slug = path.basename(filename, '.mdx');
-  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`${file}: invalid slug`);
-  if (data.status !== 'draft' && data.status !== 'published')
-    throw new Error(`${file}: status must be draft or published`);
-  if (
-    !Array.isArray(data.categories) ||
-    !data.categories.length ||
-    data.categories.some((category) => !categories.includes(category))
-  )
-    throw new Error(`${file}: invalid categories`);
-  const date = data.date === undefined ? undefined : text(data.date, 'date');
-  if ((data.status === 'published' && !date) || (date && !isCalendarDate(date)))
-    throw new Error(`${file}: date must be YYYY-MM-DD`);
   const body = source.slice(match[0].length);
-  const tree = createProcessor().parse(body);
-  // Components come from the editorial registry. Imports could bypass the publication asset boundary.
-  if (tree.children.some((node) => node.type === 'mdxjsEsm'))
-    throw new Error(`${file}: use registered MDX components instead of imports or exports`);
-  const searchText = toString(tree);
-  const stats = readingTime(searchText);
-  let cover: EditorialImage | undefined;
-  if (data.cover) {
-    const image = data.cover as Record<string, unknown>;
-    cover = {
-      src: text(image.src, 'cover.src'),
-      alt: text(image.alt, 'cover.alt'),
-      width: image.width === undefined ? undefined : positive(image.width, 'cover.width'),
-      height: image.height === undefined ? undefined : positive(image.height, 'cover.height'),
-      caption: image.caption === undefined ? undefined : text(image.caption, 'cover.caption'),
-    };
-  }
-  let ogImage: OgImage | undefined;
-  if (data.ogImage) {
-    const image = data.ogImage as Record<string, unknown>;
-    ogImage = {
-      src: text(image.src, 'ogImage.src'),
-      alt: image.alt === undefined ? undefined : text(image.alt, 'ogImage.alt'),
-    };
-  }
-  let series: Article['series'];
-  if (data.series) {
-    const item = data.series as Record<string, unknown>;
-    series = {
-      id: text(item.id, 'series.id'),
-      title: text(item.title, 'series.title'),
-      part: positive(item.part, 'series.part'),
-    };
-  }
-  const presentation = data.presentation ?? 'story';
-  if (
-    typeof presentation !== 'string' ||
-    !['story', 'brief', 'showcase', 'event', 'video'].includes(presentation)
-  )
-    throw new Error(`${file}: invalid presentation`);
-  let event: Article['event'];
-  if (data.event) {
-    const item = data.event as Record<string, unknown>;
-    event = {
-      start: text(item.start, 'event.start'),
-      end: text(item.end, 'event.end'),
-      timeZone: text(item.timeZone, 'event.timeZone'),
-      location: text(item.location, 'event.location'),
-    };
-    if (
-      !Number.isFinite(Date.parse(event.start)) ||
-      Date.parse(event.end) <= Date.parse(event.start) ||
-      !/(Z|[+-]\d\d:\d\d)$/.test(event.start) ||
-      !/(Z|[+-]\d\d:\d\d)$/.test(event.end)
-    )
-      throw new Error(`${file}: invalid event dates or offsets`);
-    // Throws when the time zone does not exist.
-    Intl.DateTimeFormat('en', { timeZone: event.timeZone });
-  }
-  if (presentation === 'event' && !event)
-    throw new Error(`${file}: event presentation needs event metadata`);
   return {
     file,
     body,
     article: {
-      id: text(data.id, 'id'),
-      lang: lang as Article['lang'],
-      section,
-      slug,
-      title: text(data.title, 'title'),
-      // Drafts may start with an empty description, as `pnpm new:post` writes them.
-      description:
-        data.status === 'draft' && data.description === ''
-          ? ''
-          : text(data.description, 'description'),
-      date,
-      status: data.status,
-      categories: [...new Set(data.categories)] as Article['categories'],
-      cover,
-      ogImage,
-      series,
-      event,
-      author: data.author === undefined ? undefined : text(data.author, 'author'),
-      notice: data.notice === undefined ? undefined : text(data.notice, 'notice'),
-      featured: data.featured === true,
-      number: data.number === undefined ? undefined : positive(data.number, 'number'),
-      presentation: presentation as Article['presentation'],
-      words: stats.words,
-      minutes: Math.max(1, Math.ceil(stats.minutes)),
-      searchText,
+      ...parseLocation(file, root),
+      ...parseFrontmatter(data, file),
+      ...parseBody(body, file),
     },
   };
 }

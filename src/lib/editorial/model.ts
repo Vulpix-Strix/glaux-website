@@ -13,6 +13,8 @@ export const categories = [
   'lessons',
 ] as const;
 export type Category = (typeof categories)[number];
+export const presentations = ['story', 'brief', 'showcase', 'event', 'video'] as const;
+export type Presentation = (typeof presentations)[number];
 export interface EditorialImage {
   src: string;
   alt: string;
@@ -43,7 +45,7 @@ export interface Article {
   featured?: boolean;
   number?: number;
   series?: { id: string; title: string; part: number };
-  presentation?: 'story' | 'brief' | 'showcase' | 'event' | 'video';
+  presentation?: Presentation;
   event?: { start: string; end: string; timeZone: string; location: string };
   notice?: string;
   words: number;
