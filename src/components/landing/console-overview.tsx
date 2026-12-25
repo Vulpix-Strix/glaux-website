@@ -26,7 +26,7 @@ export function MachineFacts() {
   );
 }
 
-const editorItems = [0, 1, 2, 3] as const;
+const editorItems = [0, 1, 2, 3, 4] as const;
 
 const capabilities = [
   { id: 'sprites', icon: 'sprites' },

@@ -24,4 +24,7 @@ export const apiLinks = [
   { id: 'time', slug: 'api/time/t', tone: 'orange' },
   { id: 'logging', slug: 'api/logging', tone: 'gold' },
   { id: 'modules', slug: 'api/modules/require', tone: 'cyan' },
+  { id: 'map', slug: 'api/map', tone: 'pink' },
+  { id: 'memory', slug: 'api/memory/peek', tone: 'lime' },
+  { id: 'hardware', slug: 'api/hardware', tone: 'violet' },
 ] as const;
