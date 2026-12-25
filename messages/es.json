@@ -97,7 +97,7 @@
   "landing_learn_steps_title": "Tu primer juego en cuatro pasos",
   "landing_learn_steps_create": "Escribe new my-game en el shell para crear un cartucho.",
   "landing_learn_steps_run": "Escribe run y mueve el búho con las flechas.",
-  "landing_learn_steps_edit": "Pausa con Esc y pulsa Enter para volver al shell. Pulsa Esc otra vez para abrir el editor y sustituye el script.",
+  "landing_learn_steps_edit": "Pausa con Esc, pulsa Enter para volver al shell y escribe stop. Pulsa Esc otra vez para abrir el editor y sustituye el script.",
   "landing_learn_steps_play": "Pulsa F5. Ahora el cuadrado es tuyo.",
   "landing_news_eyebrow": "Noticias",
   "landing_news_title": "Últimas noticias",

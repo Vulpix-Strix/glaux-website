@@ -97,7 +97,7 @@
   "landing_learn_steps_title": "Your first game in four moves",
   "landing_learn_steps_create": "Type new my-game in the shell to create a cartridge.",
   "landing_learn_steps_run": "Type run and move the owl with the arrow keys.",
-  "landing_learn_steps_edit": "Pause with Esc, then press Enter to return to the shell. Press Esc again to open the editor and replace the script.",
+  "landing_learn_steps_edit": "Pause with Esc, press Enter to return to the shell and type stop. Press Esc again to open the editor and replace the script.",
   "landing_learn_steps_play": "Press F5. The square is yours now.",
   "landing_news_eyebrow": "News",
   "landing_news_title": "Latest news",
