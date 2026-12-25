@@ -36,6 +36,12 @@ function positive(value: unknown, name: string) {
   if (!Number.isSafeInteger(value) || Number(value) < 1) throw new Error(`Invalid ${name}`);
   return Number(value);
 }
+function isCalendarDate(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  // A month or day out of range gives an invalid date, and February 30 rolls over to March.
+  const date = new Date(`${value}T12:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
 export function parseContent(file: string, root: string): ContentEntry {
   const source = readFileSync(file, 'utf8');
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source);
@@ -61,12 +67,7 @@ export function parseContent(file: string, root: string): ContentEntry {
   )
     throw new Error(`${file}: invalid categories`);
   const date = data.date === undefined ? undefined : text(data.date, 'date');
-  if (
-    (data.status === 'published' && !date) ||
-    (date &&
-      (!/^\d{4}-\d{2}-\d{2}$/.test(date) ||
-        new Date(`${date}T12:00:00Z`).toISOString().slice(0, 10) !== date))
-  )
+  if ((data.status === 'published' && !date) || (date && !isCalendarDate(date)))
     throw new Error(`${file}: date must be YYYY-MM-DD`);
   const body = source.slice(match[0].length);
   const tree = createProcessor().parse(body);

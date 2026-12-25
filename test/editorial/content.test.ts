@@ -14,6 +14,9 @@ test('content validates metadata, publication dates, duplicate identities and se
   expect(parseContent(file, dir).article.minutes).toBe(1);
   for (const [source, message] of [
     [frontmatter().replace('2026-10-01', '2026-02-30'), /date must be YYYY-MM-DD/],
+    [frontmatter().replace('2026-10-01', '2026-13-01'), /example\.mdx: date must be/],
+    [frontmatter().replace('2026-10-01', '2026-00-10'), /date must be/],
+    [frontmatter().replace('2026-10-01', '2026-01-32'), /date must be/],
     [frontmatter().replace('status: published', 'status: unknown'), /status must be/],
     [frontmatter().replace('[devlog]', '[missing]'), /invalid categories/],
     [frontmatter() + '\nimport X from "./private.mdx";\n', /instead of imports or exports/],
