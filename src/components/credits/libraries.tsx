@@ -1,5 +1,5 @@
-import { ChevronDown, ExternalLink, Search } from 'lucide-react';
-import { useEffect, useState, type KeyboardEvent } from 'react';
+import { Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 import { Button, Container } from '@/components/site/primitives';
 import {
@@ -12,10 +12,9 @@ import {
 import { loadCredits, type GlauxFile, type NpmFile, type TextsSource } from '@/lib/credits/data';
 import { m } from '@/paraglide/messages';
 
-import { LicenseTexts } from './license-texts';
+import { LibraryRow, shortUrl } from './library-row';
+import { LibraryTabs, type LibraryTab } from './library-tabs';
 
-const tabs = ['rust', 'npm', 'native'] as const;
-type Tab = (typeof tabs)[number];
 type Files = { glaux: GlauxFile; npm: NpmFile };
 
 const familyLabels = {
@@ -30,15 +29,10 @@ const familyLabels = {
 const FIRST_PAGE = 12;
 const NEXT_PAGE = 24;
 
-const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\.git$/, '');
-
-export function Libraries() {
+/** The generated lists of libraries, fetched in the browser. `retry` asks for them again. */
+function useCreditFiles() {
   const [files, setFiles] = useState<Files | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [tab, setTab] = useState<Tab>('rust');
-  const [query, setQuery] = useState('');
-  const [family, setFamily] = useState<FamilyFilter>('all');
-  const [shown, setShown] = useState(FIRST_PAGE);
 
   useEffect(() => {
     let current = true;
@@ -53,8 +47,22 @@ export function Libraries() {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies
   }, [attempt]);
 
+  const retry = () => {
+    setFiles(null);
+    setAttempt(attempt + 1);
+  };
+  return { files, retry };
+}
+
+export function Libraries() {
+  const { files, retry } = useCreditFiles();
+  const [tab, setTab] = useState<LibraryTab>('rust');
+  const [query, setQuery] = useState('');
+  const [family, setFamily] = useState<FamilyFilter>('all');
+  const [shown, setShown] = useState(FIRST_PAGE);
+
   const loaded = files && files !== 'failed' ? files : null;
-  const lists: Record<Tab, CreditEntry[]> = {
+  const lists: Record<LibraryTab, CreditEntry[]> = {
     rust: loaded?.glaux.libraries ?? [],
     npm: loaded?.npm.entries ?? [],
     native: loaded?.glaux.native ?? [],
@@ -64,25 +72,10 @@ export function Libraries() {
   const rows = filterEntries(lists[tab], query, family);
   const visible = rows.slice(0, shown);
 
-  const choose = (next: Tab) => {
+  const choose = (next: LibraryTab) => {
     setTab(next);
     setFamily('all');
     setShown(FIRST_PAGE);
-  };
-  const onTabKey = (event: KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    const next =
-      event.key === 'Home'
-        ? 0
-        : event.key === 'End'
-          ? tabs.length - 1
-          : step
-            ? (tabs.indexOf(tab) + step + tabs.length) % tabs.length
-            : undefined;
-    if (next === undefined) return;
-    event.preventDefault();
-    choose(tabs[next]);
-    document.getElementById(`credits-tab-${tabs[next]}`)?.focus();
   };
 
   return (
@@ -96,28 +89,15 @@ export function Libraries() {
         <h2 id="libraries-title">{m.credits_libraries_title()}</h2>
         <p className="gx-lead">{m.credits_libraries_lead()}</p>
 
-        <div
-          className="gx-credits-tabs"
-          role="tablist"
-          aria-label={m.credits_libraries_source_label()}
-        >
-          {tabs.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`credits-tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls="credits-panel"
-              tabIndex={tab === id ? 0 : -1}
-              onClick={() => choose(id)}
-              onKeyDown={onTabKey}
-            >
-              {m[`credits_libraries_tabs_${id}`]()}
-              {loaded && <span>{lists[id].length}</span>}
-            </button>
-          ))}
-        </div>
+        <LibraryTabs
+          selected={tab}
+          counts={
+            loaded
+              ? { rust: lists.rust.length, npm: lists.npm.length, native: lists.native.length }
+              : undefined
+          }
+          onChoose={choose}
+        />
 
         <div className="my-6 flex flex-wrap items-center gap-4">
           <div className="relative max-w-105 flex-[1_1_280px]">
@@ -178,14 +158,7 @@ export function Libraries() {
           {files === 'failed' && (
             <p className="px-4 py-8 text-center" role="alert">
               {m.credits_libraries_failed()}{' '}
-              <button
-                type="button"
-                className="gx-credits-link"
-                onClick={() => {
-                  setFiles(null);
-                  setAttempt(attempt + 1);
-                }}
-              >
+              <button type="button" className="gx-credits-link" onClick={retry}>
                 {m.credits_libraries_retry()}
               </button>
             </p>
@@ -199,7 +172,11 @@ export function Libraries() {
           {visible.length > 0 && (
             <ul className="gx-credits-list m-0 list-none overflow-hidden rounded-lg border border-gx-border bg-gx-surface p-0">
               {visible.map((entry) => (
-                <Row key={`${tab}:${entry.name}@${entry.version}`} entry={entry} source={source} />
+                <LibraryRow
+                  key={`${tab}:${entry.name}@${entry.version}`}
+                  entry={entry}
+                  source={source}
+                />
               ))}
             </ul>
           )}
@@ -233,81 +210,5 @@ export function Libraries() {
         </div>
       </Container>
     </section>
-  );
-}
-
-function Row({ entry, source }: { entry: CreditEntry; source: TextsSource }) {
-  const [opened, setOpened] = useState(false);
-  const npm = 'scope' in entry ? entry : undefined;
-  const sub = npm ? npm.author : entry.repository && shortUrl(entry.repository);
-  return (
-    <li>
-      <details onToggle={(event) => event.currentTarget.open && setOpened(true)}>
-        <summary className="gx-credits-row">
-          <span className="flex min-w-0 flex-col">
-            <span className="gx-credits-name">{entry.name}</span>
-            {sub && <span className="gx-credits-sub">{sub}</span>}
-          </span>
-          <span className="gx-credits-version">{entry.version && `v${entry.version}`}</span>
-          <span className="gx-credits-badge">{entry.license}</span>
-          <ChevronDown size={16} />
-        </summary>
-        <div className="gx-credits-detail">
-          <dl>
-            <dt>{m.credits_libraries_details_license()}</dt>
-            <dd>
-              <code>{entry.license}</code>
-            </dd>
-            {npm?.author && (
-              <>
-                <dt>{m.credits_libraries_details_author()}</dt>
-                <dd>{npm.author}</dd>
-              </>
-            )}
-            {npm && (
-              <>
-                <dt>{m.credits_libraries_details_scope()}</dt>
-                <dd>
-                  {npm.scope === 'dev'
-                    ? m.credits_libraries_details_dev()
-                    : m.credits_libraries_details_runtime()}
-                </dd>
-              </>
-            )}
-            {npm && (
-              <>
-                <dt>{m.credits_libraries_details_direct()}</dt>
-                <dd>
-                  {npm.direct
-                    ? m.credits_libraries_details_yes()
-                    : m.credits_libraries_details_no()}
-                </dd>
-              </>
-            )}
-            {npm?.binaries && (
-              <>
-                <dt>{m.credits_libraries_details_binaries()}</dt>
-                <dd>{npm.binaries.join(', ')}</dd>
-              </>
-            )}
-            {entry.repository && (
-              <>
-                <dt>{m.credits_libraries_details_repository()}</dt>
-                <dd>
-                  <a href={entry.repository}>
-                    {shortUrl(entry.repository)}
-                    <ExternalLink size={16} />
-                  </a>
-                </dd>
-              </>
-            )}
-          </dl>
-          {entry.license.includes(' OR ') && (
-            <p className="gx-small">{m.credits_libraries_dual()}</p>
-          )}
-          {opened && <LicenseTexts source={source} ids={entry.text_ids} />}
-        </div>
-      </details>
-    </li>
   );
 }
