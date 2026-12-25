@@ -18,6 +18,7 @@ const examples = [
     alt: m.landing_alt_loot,
     width: 320,
     height: 240,
+    className: 'gx-shot-screen',
   },
   {
     description: m.landing_games_rows_sprites,
@@ -27,6 +28,7 @@ const examples = [
     alt: m.landing_alt_micro,
     width: 64,
     height: 64,
+    className: 'gx-shot-sprite',
   },
   {
     description: m.landing_games_rows_palettes,
@@ -36,6 +38,7 @@ const examples = [
     alt: m.landing_alt_palettes,
     width: 48,
     height: 16,
+    className: 'gx-shot-strip',
   },
 ] as const;
 
@@ -86,6 +89,7 @@ export function CartridgeGallery() {
                     alt={example.alt()}
                     width={example.width}
                     height={example.height}
+                    className={example.className}
                     pending={m.landing_missing()}
                   />
                 </div>
