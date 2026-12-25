@@ -35,5 +35,9 @@ Zughy 32 palette — Zughy
 https://lospec.com/palette-list/zughy-32
 Credit retained from the Glaux project; no additional license is asserted.
 
+Glaux logo — Kitsurade-Kits
+Credited in Glaux's rom/credits.ron. The website icons are derived from it.
+No additional license is asserted.
+
 Glaux code is MIT OR Apache-2.0. Branding and separately credited assets
 retain their own rights and are not relicensed by this website.
