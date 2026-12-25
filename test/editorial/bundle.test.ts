@@ -93,7 +93,7 @@ test('asset references resolve in URLs and values, never in text or code', async
     '![Reference][shell]\n\n[shell]: asset:fixture/shell.png',
     '| Table |\n| --- |\n| ![Cell](asset:fixture/shell.png) |',
     "<ImageGallery images={[{ src: 'asset:fixture/shell.png', alt: 'Expression' }]} />",
-    '<AnimatedClip poster={`asset:fixture/shell.png`} />',
+    '<AnimatedClip poster={`asset:fixture/shell.png?v=3#t=4`} />',
     '<video><source src="asset:fixture/shell.png?v=1#t=2" /></video>',
     '<EventCard extra={<img src="asset:fixture/shell.png" alt={\'asset:fixture/jsx-alt.png\'} />} />',
   ];
@@ -110,6 +110,7 @@ test('asset references resolve in URLs and values, never in text or code', async
   for (const name of [...literal, 'nested-alt', 'jsx-alt', 'my caption'])
     expect(code).toContain(`asset:fixture/${name}.png`);
   expect(code).toMatch(/-shell\.png\?v=1#t=2/);
+  expect(code).toMatch(/-shell\.png\?v=3#t=4/);
   expect(code).not.toContain('asset:fixture/shell.png');
   expect(code).toMatch(/\/editorial-assets\/[a-f0-9]+-shell\.png#top/);
   expect(output.filter((item) => item.type === 'asset').length).toBe(1);

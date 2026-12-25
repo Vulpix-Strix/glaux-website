@@ -45,10 +45,13 @@ function rewriteLiterals(value: unknown, resolve: ResolveAsset, field?: string) 
     return;
   }
   if (isResource && node.type === 'TemplateLiteral') {
-    // A placeholder is not a valid file name, so interpolated references are reported.
-    const text = node.quasis!.map((quasi) => quasi.value.cooked).join('${}');
+    const text = node.quasis!.map((quasi) => quasi.value.cooked).join('${…}');
+    if (!text.startsWith('asset:')) return;
+    // Interpolated references are not supported. The resolver rejects the whole template,
+    // placeholders included, and names the article.
+    if (node.expressions!.length) resolve(text.slice('asset:'.length));
     const url = assetUrl(text, resolve);
-    if (url !== text) node.quasis![0].value = { raw: url, cooked: url };
+    node.quasis![0].value = { raw: url, cooked: url };
     return;
   }
   for (const child of Object.values(value)) rewriteLiterals(child, resolve, field);

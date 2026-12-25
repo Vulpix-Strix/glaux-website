@@ -137,6 +137,8 @@ test('an invalid reference in a resource field names the article and the referen
     '![Alt](<asset:example/my photo.png>)',
     '<ArticleVideo poster={`asset:example/my photo.png`} />',
     "<ArticleVideo poster={`asset:example/${'a'}.png`} />",
+    '<ArticleVideo poster={`asset:example/a.png?v=${1}`} />',
+    '<ArticleVideo poster={`asset:example/a.png#t=${1}`} />',
     "<ArticleFigure src={'asset:example/' + 'a.png'} />",
   ])
     expect(() => resolveContentAssets({ ...entry, body }, dir, new Map())).toThrow(
