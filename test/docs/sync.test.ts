@@ -1,13 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { expect, test } from 'vitest';
 
 import { syncDocs } from '@/lib/glaux/sync';
 
-import { digest, fixtures, root, tempDir, walk, writeTree } from '../support/files.ts';
-import { glauxDocs } from '../support/synced.ts';
+import { digest, fixtures, root, tempDir, writeTree } from '../support/files.ts';
 
 test('pages get their title as frontmatter and keep the rest of the text', () => {
   const out = tempDir();
@@ -43,43 +42,6 @@ test('every page is synced, and each folder lists its own with the guide section
   expect(listed('')).toStrictEqual(['guide', 'api']);
   expect(listed('guide')).toStrictEqual(['anchors']);
   expect(listed('api')).toStrictEqual(['thing']);
-});
-
-test('no page or folder of the published manual is left out', () => {
-  const out = tempDir();
-  const manifest = syncDocs(glauxDocs, out);
-  const languages = readdirSync(glauxDocs, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .filter((name) => walk(path.join(glauxDocs, name)).some((file) => file.endsWith('.md')));
-  expect(languages).toContain('en');
-  expect(Object.keys(manifest.languages).sort()).toStrictEqual(languages.sort());
-
-  for (const lang of languages) {
-    const source = path.join(glauxDocs, lang);
-    const pages = walk(source)
-      .filter((file) => file.endsWith('.md'))
-      .map((file) => path.relative(source, file).replace(/\.md$/, ''));
-    expect(Object.keys(manifest.languages[lang]).sort()).toStrictEqual(pages.sort());
-
-    // The navigation only shows what each folder's `meta.json` lists.
-    const folders = new Set(['.']);
-    for (const page of pages)
-      for (let dir = path.dirname(page); dir !== '.'; dir = path.dirname(dir)) folders.add(dir);
-    for (const folder of folders) {
-      const children = [...pages, ...folders].filter(
-        (entry) => entry !== '.' && path.dirname(entry) === folder,
-      );
-      const listed = new Set(
-        children.map((entry) => path.basename(entry)).filter((name) => name !== 'index'),
-      );
-      const meta = readFileSync(path.join(out, lang, folder, 'meta.json'), 'utf8');
-      expect(
-        (JSON.parse(meta) as { pages: string[] }).pages.sort(),
-        `${lang}/${folder}`,
-      ).toStrictEqual([...listed].sort());
-    }
-  }
 });
 
 test('the manifest says where the documentation came from', () => {

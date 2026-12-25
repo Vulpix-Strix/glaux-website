@@ -3,13 +3,12 @@ import path from 'node:path';
 
 import { expect, test } from 'vitest';
 
-import { writeGlauxCredits } from '@/lib/credits/generate';
-import { GLAUX_FILES } from '@/lib/credits/glaux';
 import { DEVELOPMENT, type Catalog } from '@/lib/glaux/catalog';
 import { reusableCatalog } from '@/lib/glaux/reuse';
 import { syncVersions } from '@/lib/glaux/versions';
 
-import { tempDir, writeTree } from '../support/files.ts';
+import { writeEmptyCredits } from '../support/credits.ts';
+import { tempDir } from '../support/files.ts';
 import { gitRepository } from '../support/git.ts';
 
 function synced() {
@@ -28,14 +27,8 @@ function synced() {
   const content = path.join(dir, 'glaux');
   const credits = path.join(dir, 'credits');
   syncVersions(catalog, path.join(dir, 'cache'), content);
-  const inventory = JSON.stringify({ texts: [], entries: [] });
-  const checkout = writeTree(tempDir(), {
-    [GLAUX_FILES.editorial]: '(sections: [], authors: {})',
-    [GLAUX_FILES.thirdParty]: inventory,
-    [GLAUX_FILES.extra]: inventory,
-  });
   const writeCredits = (commitId: string) =>
-    writeGlauxCredits(checkout, { repository: repo, commit: commitId, version: 'v0.1.0' }, credits);
+    writeEmptyCredits({ repository: repo, commit: commitId }, credits);
   writeCredits(first);
   return { catalog, content, credits, second, writeCredits };
 }

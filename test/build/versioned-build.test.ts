@@ -15,13 +15,10 @@ import { DEVELOPMENT } from '@/lib/glaux/catalog';
 import { discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
 import { m } from '@/paraglide/messages';
 
+import { writeEmptyCredits } from '../support/credits.ts';
 import { fixtures, root, tempDir, writeTree } from '../support/files.ts';
 import { gitRepository, github, release } from '../support/git.ts';
 import { startWorker, type LocalWorker } from './serve.ts';
-
-const credits = ['editorial.json', 'glaux.json', 'glaux-texts.json'].map(
-  (name) => `public/credits/${name}`,
-);
 
 // Distinct bytes for each version's image, larger than what Vite inlines, so each is a served asset.
 // Data after IEND is ignored by every PNG reader.
@@ -87,7 +84,7 @@ function copyProject(dir: string) {
   )
     .split('\0')
     .filter((file) => file && existsSync(path.join(root, file)));
-  for (const file of [...files, ...credits]) {
+  for (const file of files) {
     mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
     copyFileSync(path.join(root, file), path.join(dir, file));
   }
@@ -99,8 +96,6 @@ let worker: LocalWorker;
 let commits: ReturnType<typeof glaux>['commits'];
 
 beforeAll(async () => {
-  const missing = credits.filter((file) => !existsSync(path.join(root, file)));
-  if (missing.length) throw new Error(`${missing.join(', ')} not found; run pnpm build first`);
   project = path.join(tempDir(), 'site');
   copyProject(project);
   addArticle(project);
@@ -121,6 +116,10 @@ beforeAll(async () => {
   const content = path.join(project, 'content/glaux');
   syncVersions(catalog, path.join(tempDir(), 'cache'), content);
   // The versions were fetched from a local repository; the site links to the one on GitHub.
+  writeEmptyCredits(
+    { repository: 'https://github.com/example/glaux.git', commit: commits.v020 },
+    path.join(project, 'public/credits'),
+  );
   writeFileSync(
     path.join(content, 'versions.json'),
     JSON.stringify({ ...catalog, repository: 'https://github.com/example/glaux.git' }),

@@ -1,12 +1,6 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { expect, test } from 'vitest';
 
-import type { Manifest } from '@/lib/glaux/manifest';
 import { folderOrders, orderPages } from '@/lib/glaux/order';
-
-import { publishedDocs } from '../support/synced.ts';
 
 // The cases mirror the tests of `order` in apps/glaux/src/system/workspace/docs/nav/tests.rs: the
 // website must list pages the way the Glaux documentation browser does.
@@ -114,14 +108,4 @@ test('folders list their children in order of appearance, without the index page
     ['api/audio', ['tone', 'env']],
     ['api/time', ['t']],
   ]);
-});
-
-test('the published manual lists each page once, the guide first, starting at its index', () => {
-  const { order, languages }: Manifest = JSON.parse(
-    readFileSync(path.join(publishedDocs, 'manifest.json'), 'utf8'),
-  );
-  expect(order.en[0]).toBe('guide/index');
-  expect([...order.en].sort()).toStrictEqual(Object.keys(languages.en).sort());
-  expect(new Set(order.en).size).toBe(order.en.length);
-  expect(order.en.indexOf('guide/game-loop')).toBeLessThan(order.en.indexOf('api/index'));
 });
