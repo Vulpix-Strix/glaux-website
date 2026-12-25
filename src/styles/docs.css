@@ -578,6 +578,8 @@
 
 :is(.glaux-theme, body:has(.glaux-landing)) :is(#fd-search-dialog-content, [data-ramka-content]) {
   border-color: var(--gx-border);
+  /* The raised color equals the hover one in dark mode, which would hide the selected result. */
+  background: var(--gx-surface);
   border-radius: 8px;
   box-shadow:
     0 24px 64px -12px #000c,
