@@ -43,10 +43,18 @@ export const soundCode = `audio.env(0, 5, 80, 8, 200)
 audio.tone(0, 440, 12, "square")
 audio.gate(0, true)`;
 
-export const languageExamples = {
-  luau: 'audio.tone(0, 440, 12, "square")\naudio.gate(0, true)',
-  rhai: 'audio::tone(0, 440, 12, "square");\naudio::gate(0, true);',
-};
+export const luauCode = `--!strict
+local x: number = 156
+
+function tick()
+  if btn(Button.Left) then x -= 2 end
+  if btn(Button.Right) then x += 2 end
+end
+
+function draw()
+  cls(0)
+  rectfill(x, 116, 8, 8, 7)
+end`;
 
 // The mise glaux task invokes cargo run -p glaux in Glaux's mise.toml.
 export const buildCommands =

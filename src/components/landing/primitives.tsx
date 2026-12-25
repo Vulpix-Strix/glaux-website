@@ -105,7 +105,7 @@ export function Icon({ name, small = false }: { name: string; small?: boolean })
   );
 }
 
-// Lightweight highlighting of the fixed Luau/Rhai snippets. No HTML injection
+// Lightweight highlighting of the fixed Luau snippets. No HTML injection
 // or client-side highlighter dependency; React escapes every token as text.
 const tokens =
   /("[^"\n]*"|'[^'\n]*'|--[^\n]*|\b(?:local|function|end|if|then)\b|\b(?:true|false)\b|\b\d+\b|\b[A-Za-z_]\w*(?=\())/g;

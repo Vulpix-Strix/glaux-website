@@ -1,6 +1,6 @@
 import { Container } from '@/components/site/primitives';
 import { consoleFacts } from '@/lib/landing/console';
-import { editorCode, languageExamples } from '@/lib/landing/examples';
+import { editorCode, luauCode } from '@/lib/landing/examples';
 import { track } from '@/lib/posthog';
 import { m } from '@/paraglide/messages';
 
@@ -75,28 +75,16 @@ export function ConsoleOverview() {
           </div>
         </div>
         <div className={`${featureSplit} grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
-          <div className="gx-language-examples">
-            <div>
-              <p>
-                <span className="gx-tag">Luau</span> {m.landing_features_default()}
-              </p>
-              <CodeBlock code={languageExamples.luau} label="Luau" />
-            </div>
-            <div>
-              <p>
-                <span className="gx-tag gx-tag-gold">Rhai</span>{' '}
-                {m.landing_features_experimental_label()}
-              </p>
-              <CodeBlock code={languageExamples.rhai} label="Rhai" />
-            </div>
+          <div className="min-w-0">
+            <CodeBlock code={luauCode} label="code/main.luau" numbered />
           </div>
           <div>
-            <p className="gx-eyebrow">{m.landing_features_languages()}</p>
+            <p className="gx-eyebrow">{m.landing_features_luau()}</p>
             <h3 className="text-3xl leading-9 phone-down:text-[26px]/8">
-              {m.landing_features_languages_title()}
+              {m.landing_features_luau_title()}
             </h3>
-            <p>{m.landing_features_languages_lead()}</p>
-            <p>{m.landing_features_experimental()}</p>
+            <p>{m.landing_features_luau_lead()}</p>
+            <p>{m.landing_features_luau_editor()}</p>
           </div>
         </div>
         <div className="mt-32 grid grid-cols-3 gap-8 border-t-2 border-dashed border-gx-border pt-12 tablet-down:mt-20 tablet-down:gap-6 phone-down:mt-16 phone-down:grid-cols-[1fr] phone-down:gap-8 phone-down:pt-8">

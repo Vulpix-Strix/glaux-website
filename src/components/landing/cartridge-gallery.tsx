@@ -10,16 +10,6 @@ import { PixelImage, SectionHeading } from './primitives';
 // Existing cartridges in Glaux's examples/ directory, with their original assets.
 const examples = [
   {
-    id: 'rhai',
-    name: 'Signal Lost (Rhai)',
-    directory: 'signal-lost-rhai',
-    image: 'signal-lost-gameplay.png',
-    alt: 'gameplay',
-    width: 320,
-    height: 240,
-    experimental: true,
-  },
-  {
     id: 'sprites',
     name: 'Sprites',
     directory: 'sprites',
@@ -27,7 +17,6 @@ const examples = [
     alt: 'micro',
     width: 64,
     height: 64,
-    experimental: false,
   },
   {
     id: 'palettes',
@@ -37,7 +26,6 @@ const examples = [
     alt: 'palettes',
     width: 48,
     height: 16,
-    experimental: false,
   },
 ] as const;
 
@@ -99,9 +87,6 @@ export function CartridgeGallery() {
                     >
                       {example.name}
                     </a>
-                    {example.experimental && (
-                      <span className="gx-tag gx-tag-gold">{m.landing_games_experimental()}</span>
-                    )}
                   </h3>
                   <p>{m[`landing_games_rows_${example.id}`]()}</p>
                 </div>
