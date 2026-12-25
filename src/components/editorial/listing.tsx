@@ -99,8 +99,10 @@ export function EditorialListing({
                   to={section === 'news' ? '/$lang/news' : '/$lang/blog'}
                   params={{ lang }}
                   search={validateArticleSearch({ q: search.q, category, page: 1 })}
+                  // A partial match would also mark links whose search is a subset of the URL.
+                  activeOptions={{ exact: true }}
                   aria-current={search.category === category ? 'page' : undefined}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gx-border-strong px-4 text-sm font-semibold hover:bg-gx-hover aria-current:border-gx-accent aria-current:bg-gx-accent-subtle"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gx-border-strong px-4 text-sm font-semibold hover:bg-gx-hover aria-[current=page]:border-gx-accent aria-[current=page]:bg-gx-accent-subtle aria-[current=page]:shadow-[inset_0_0_0_1px_var(--gx-accent)]"
                 >
                   {category ? m[`editorial_topics_${category}`]() : m.editorial_all()}
                   <span className="text-gx-muted">
@@ -171,8 +173,9 @@ export function EditorialListing({
                   to={section === 'news' ? '/$lang/news' : '/$lang/blog'}
                   params={{ lang }}
                   search={validateArticleSearch({ ...search, page })}
+                  activeOptions={{ exact: true }}
                   aria-current={page === result.page ? 'page' : undefined}
-                  className="inline-grid size-11 place-items-center rounded-gx border border-gx-border aria-current:bg-gx-accent aria-current:text-gx-on-accent"
+                  className="inline-grid size-11 place-items-center rounded-gx border border-gx-border aria-[current=page]:border-gx-accent aria-[current=page]:bg-gx-accent aria-[current=page]:text-gx-on-accent"
                 >
                   {page}
                 </Link>

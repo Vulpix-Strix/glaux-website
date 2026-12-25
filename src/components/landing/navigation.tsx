@@ -29,7 +29,7 @@ export function LanguageLink({
       lang={language}
       hrefLang={language}
       aria-current={current === language ? 'page' : undefined}
-      className="inline-grid min-h-11 min-w-11 place-items-center text-[13px] font-semibold text-gx-muted aria-current:bg-gx-accent-subtle aria-current:text-gx-text"
+      className="inline-grid min-h-11 min-w-11 place-items-center text-[13px] font-semibold text-gx-muted aria-[current=page]:bg-gx-accent-subtle aria-[current=page]:text-gx-text aria-[current=page]:shadow-[inset_0_-2px_var(--gx-accent)]"
       onClick={(event) => {
         if (language !== current)
           track('language_changed', { from_language: current, to_language: language });

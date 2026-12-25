@@ -103,7 +103,7 @@ export function EditorialArticle({
                     {series.map((item) => (
                       <li key={item.slug}>
                         <a
-                          className="text-sm text-gx-accent hover:underline aria-current:font-bold"
+                          className="text-sm text-gx-accent hover:underline aria-[current=page]:font-bold aria-[current=page]:text-gx-text"
                           aria-current={item.slug === article.slug ? 'page' : undefined}
                           href={articleUrl(item)}
                         >
