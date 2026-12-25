@@ -1,6 +1,3 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { createShikiHighlighter } from 'fumadocs-core/highlight/shiki';
 import { rehypeCodeFromHighlighter } from 'fumadocs-core/mdx-plugins/rehype-code.core';
 import type { DefaultMDXOptions } from 'fumadocs-mdx/config';
@@ -13,20 +10,12 @@ import { remarkGlauxAnchors } from './remark-glaux-anchors.ts';
 import { remarkGlauxFigures } from './remark-glaux-figures.ts';
 import { remarkGlauxLinks } from './remark-glaux-links.ts';
 
-/**
- * The Rhai TextMate grammar of the rhaiscript organization (vscode-rhai, MPL-2.0), unchanged.
- * Shiki bundles Luau but not Rhai. See `grammars/README.md`.
- */
-const rhaiGrammar = JSON.parse(
-  readFileSync(path.join(import.meta.dirname, 'grammars/rhai.tmLanguage.json'), 'utf8'),
-);
-
 // Fumadocs highlights with Highlights by default, which cannot load a TextMate grammar.
 const highlighter = createShikiHighlighter(
   () =>
     createHighlighter({
       themes: [],
-      langs: [{ ...rhaiGrammar, name: 'rhai' }],
+      langs: [],
       engine: createJavaScriptRegexEngine(),
     }),
   { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },

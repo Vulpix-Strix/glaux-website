@@ -24,9 +24,8 @@ local x = 1
 print(x)
 ```
 
-```rhai
-let x = 1;
-print(x);
+```sh
+glaux run
 ```
 
 ### Nested heading

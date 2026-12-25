@@ -22,7 +22,7 @@ test('pages get their title as frontmatter and keep the rest of the text', () =>
   for (const piece of [
     '| `x`   | Column      |',
     '```luau\nlocal x = 1',
-    '```rhai\nlet x = 1;',
+    '```sh\nglaux run',
     '> [!CAUTION]\n> Be careful.',
   ]) {
     expect(read(fixtures, 'en/guide/index.md')).toContain(piece);

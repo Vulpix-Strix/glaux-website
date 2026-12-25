@@ -12,7 +12,6 @@
     "src/routeTree.gen.ts",
     "public/",
     // Copied without changes from other projects.
-    "src/lib/glaux/grammars/",
     "credits/texts/",
     // Input of the tests, compared byte for byte.
     "test/fixtures/",

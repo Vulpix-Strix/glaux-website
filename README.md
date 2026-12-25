@@ -43,4 +43,3 @@ The license does not cover everything you see on the site:
 - The documentation is imported from [Glaux](https://github.com/Vulpix-Strix/glaux) and is not relicensed here.
 - The license does not extend to the Glaux and Vulpix Strix names and branding, or to artwork credited separately.
 - Fonts and third-party art are listed with their terms in [ASSET-CREDITS.txt](public/ASSET-CREDITS.txt).
-- The Rhai grammar used for syntax highlighting is under the [Mozilla Public License 2.0](src/lib/glaux/grammars/README.md).

@@ -23,19 +23,10 @@ test('plain Markdown keeps its tables, code blocks, nested headings and images',
 const tokenColor = (html: string, token: string) =>
   new RegExp(`--shiki-light:(#[0-9A-Fa-f]{6})[^"]*"[^>]*>${token}</span>`).exec(html)?.[1];
 
-test('Luau and Rhai blocks are highlighted with their own grammars', async () => {
-  const html = await render(
-    withBlocks(
-      '```luau\nlocal t = {a = 1}\n```\n\n```rhai\nswitch x { 1 => print("a"), _ => () }\nlet m = #{ a: 1 };\n```',
-    ),
-    'a',
-  );
-  expect(html).not.toMatch(/Language `\w+` is not/);
+test('Luau blocks are highlighted', async () => {
+  const html = await render(withBlocks('```luau\nlocal t = {a = 1}\n```'), 'a');
   const keyword = tokenColor(html, 'local');
   expect(keyword && keyword !== tokenColor(html, 't'), 'Luau keywords are colored').toBeTruthy();
-  // Rust's grammar would leave `switch`, a Rhai keyword, as plain text.
-  expect(tokenColor(html, 'switch')).toBe(keyword);
-  expect(tokenColor(html, 'let')).toBe(keyword);
 });
 
 test('all five GFM alerts become callouts and no marker text is left', async () => {
@@ -61,7 +52,7 @@ test('links are rewritten in the rendered page', async () => {
 });
 
 test('a broken glaux:// link fails the compilation of the page, even when the sync step missed it', async () => {
-  const dir = withBlocks('```rhai\nlet x = 1;\n```');
+  const dir = withBlocks('```luau\nlocal x = 1\n```');
   const page = path.join(dir, 'en/a.md');
   const original = readFileSync(page, 'utf8');
 
