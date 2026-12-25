@@ -11,7 +11,7 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import { Suspense, use } from 'react';
 
-import { useMDXComponents } from '@/components/docs/mdx';
+import { getMDXComponents } from '@/components/docs/mdx';
 import { DocsLayout } from '@/components/layouts/docs';
 import { catalog, docsPages, getDocsEntry, getSource, pageId } from '@/lib/docs/source';
 import { getPageMarkdownUrl } from '@/lib/docs/urls';
@@ -100,7 +100,7 @@ function Content({ version, path, markdownUrl, sourceUrl }: ContentProps) {
   const page = getDocsEntry(version, path);
   if (!page) throw new Error(`unknown page: ${version}/${path}`);
   const missingPage = useRouterState({ select: (state) => state.location.state.missingPage });
-  const components = useMDXComponents();
+  const components = getMDXComponents();
   const { Callout } = components;
   const versionName = version === DEVELOPMENT ? m.docs_version_development() : version;
 

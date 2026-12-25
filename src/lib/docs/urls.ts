@@ -2,8 +2,6 @@ import { createGetUrl } from 'fumadocs-core/source';
 
 import { i18n } from './i18n.ts';
 
-export const docsImageRoute = '/og';
-
 const getDocsUrl = createGetUrl('/docs', i18n);
 
 export function getPageMarkdownUrl(page: { slugs: string[]; locale?: string }) {
@@ -25,12 +23,4 @@ export function decodeMarkdownUrl(segments: string[]) {
   out[out.length - 1] = out[out.length - 1].replace(/\.md$/, '');
   if (out.length === 1 && out[0] === 'index') out.pop();
   return out;
-}
-
-const getImageUrl = createGetUrl(docsImageRoute, i18n);
-
-export function getPageImageUrl(page: { slugs: string[]; locale?: string }) {
-  const segments = [...page.slugs, 'image.webp'];
-
-  return { segments, url: getImageUrl(segments, page.locale) };
 }
