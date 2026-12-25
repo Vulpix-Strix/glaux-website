@@ -5,6 +5,14 @@
 @import './docs.css';
 @import './editorial.css';
 
+@custom-variant desktop-down (@media (width <= 1100px));
+@custom-variant tablet-down (@media (width <= 900px));
+@custom-variant phone-down (@media (width <= 600px));
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
 html {
   scrollbar-gutter: stable;
 }

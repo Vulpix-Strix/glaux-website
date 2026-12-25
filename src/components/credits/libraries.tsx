@@ -187,7 +187,7 @@ export function Libraries() {
             </p>
           )}
           {loaded && rows.length === 0 && (
-            <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 max-[600px]:p-6">
+            <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
               <h3>{m.credits_libraries_empty_title()}</h3>
               <p>{m.credits_libraries_empty_text()}</p>
             </div>

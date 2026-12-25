@@ -1,6 +1,5 @@
 @layer components {
   .glaux-landing {
-    --gx-paper: #fdf6eb;
     background: var(--gx-bg);
     color: var(--gx-text);
     font: 400 16px/26px var(--gx-sans);
@@ -643,20 +642,9 @@
     width: 144px;
   }
   .gx-paper {
-    --gx-bg: #fdf6eb;
-    --gx-surface: #fff;
-    --gx-raised: #fff;
-    --gx-sunken: #f3ebdf;
-    --gx-border: #e1d8cb;
-    --gx-border-strong: #8c827f;
-    --gx-text: #302c2e;
-    --gx-muted: #5a5353;
-    --gx-accent: #31699a;
-    --gx-focus: #394778;
-    --gx-band-color: #fdf6eb;
+    --gx-band-color: var(--gx-bg);
     background: var(--gx-bg);
     color: var(--gx-text);
-    color-scheme: light;
   }
   .gx-learn {
     display: grid;

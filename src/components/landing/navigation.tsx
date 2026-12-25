@@ -66,7 +66,7 @@ export function SiteHeader({
         }
       }}
     >
-      <Container className="flex min-h-18 items-center gap-8 max-[1100px]:gap-4 max-[900px]:flex-wrap max-[900px]:py-3 max-[600px]:gap-3">
+      <Container className="flex min-h-18 items-center gap-8 desktop-down:gap-4 tablet-down:flex-wrap tablet-down:py-3 phone-down:gap-3">
         <a href={`/${lang}`} aria-label={m.landing_home()}>
           <Wordmark />
         </a>
@@ -82,11 +82,11 @@ export function SiteHeader({
         <nav
           id="landing-navigation"
           aria-label={m.landing_menu()}
-          className={`mr-auto gap-1 max-[900px]:order-4 max-[900px]:w-full max-[900px]:flex-wrap ${menuOpen ? 'flex' : 'hidden min-[901px]:flex'}`}
+          className={`mr-auto gap-1 tablet-down:order-4 tablet-down:w-full tablet-down:flex-wrap ${menuOpen ? 'flex' : 'hidden min-[901px]:flex'}`}
         >
           {landingNavigation.map(({ id, href }) => (
             <a
-              className="inline-flex min-h-11 items-center rounded-gx px-3 text-sm font-semibold text-gx-muted hover:bg-gx-raised hover:text-gx-text max-[1100px]:px-2 max-[600px]:min-h-12"
+              className="inline-flex min-h-11 items-center rounded-gx px-3 text-sm font-semibold text-gx-muted hover:bg-gx-raised hover:text-gx-text desktop-down:px-2 phone-down:min-h-12"
               href={id === 'news' ? `/${lang}/news` : `${home}${href}`}
               aria-current={id === 'news' && page.startsWith('/news') ? 'page' : undefined}
               key={id}
@@ -96,7 +96,7 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-4 max-[1100px]:gap-2 max-[600px]:[&>a]:hidden">
+        <div className="ml-auto flex items-center gap-4 desktop-down:gap-2 phone-down:[&>a]:hidden">
           <div
             className="flex rounded-gx border border-gx-border-strong"
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a fieldset is for form controls, these are links
@@ -146,8 +146,8 @@ export function SiteFooter({ lang, page = '' }: { lang: Locale; page?: string })
   return (
     <footer className="border-t border-gx-border bg-gx-sunken pt-16 pb-10 [&_a:hover]:text-gx-accent [&_a:hover]:underline">
       <Container>
-        <div className="grid grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] gap-8 max-[900px]:grid-cols-3 max-[600px]:grid-cols-2 max-[600px]:gap-6">
-          <div className="max-[900px]:col-span-full">
+        <div className="grid grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] gap-8 tablet-down:grid-cols-3 phone-down:grid-cols-2 phone-down:gap-6">
+          <div className="tablet-down:col-span-full">
             <a href={`${home}#top`} aria-label="glaux">
               <Wordmark />
             </a>

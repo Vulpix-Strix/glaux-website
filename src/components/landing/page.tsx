@@ -26,7 +26,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
       <SiteHeader lang={lang} />
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="hero-title">
-          <Container className="gx-wrap gx-hero-grid relative grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-16 max-[1100px]:gap-8 max-[900px]:grid-cols-1 max-[900px]:gap-16 max-[600px]:gap-12">
+          <Container className="gx-wrap gx-hero-grid relative grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-16 desktop-down:gap-8 tablet-down:grid-cols-1 tablet-down:gap-16 phone-down:gap-12">
             <div>
               <p className="gx-eyebrow">{m.landing_hero_eyebrow()}</p>
               <h1 id="hero-title">{m.landing_hero_title()}</h1>
@@ -97,7 +97,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
                 ))}
               </div>
             ) : (
-              <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 max-[600px]:p-6">
+              <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
                 <h3>{m.landing_news_empty()}</h3>
                 <p>{m.landing_news_text()}</p>
                 <div className="mt-6">

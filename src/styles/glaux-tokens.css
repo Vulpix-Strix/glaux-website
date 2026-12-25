@@ -58,8 +58,9 @@
   color-scheme: dark;
 }
 
-/* Light palette (warm paper). */
-.glaux-theme {
+/* Light palette (warm paper). `.gx-paper` is the light band of the dark landing. */
+.glaux-theme,
+.gx-paper {
   --gx-bg: #fdf6eb;
   --gx-surface: #ffffff;
   --gx-raised: #ffffff;
