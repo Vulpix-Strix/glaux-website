@@ -37,8 +37,7 @@ export function ArticleVideo({
   const id = useId();
   return (
     <figure className="not-prose my-8 overflow-hidden rounded-lg border border-gx-border bg-gx-sunken">
-      {/* The captions are the `tracks` of the article. */}
-      {/* oxlint-disable-next-line jsx-a11y/media-has-caption */}
+      {/* oxlint-disable-next-line jsx-a11y/media-has-caption -- the captions are the `tracks` of the article */}
       <video
         ref={(element) => {
           video.current = element;

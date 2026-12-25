@@ -40,8 +40,7 @@ export function ogImages(): Plugin {
       const entries = collectOgEntries(sources());
       const started = performance.now();
       for (const entry of entries) {
-        // Every card goes through the same native renderer.
-        // oxlint-disable-next-line no-await-in-loop
+        // oxlint-disable-next-line no-await-in-loop -- every card goes through the same native renderer
         const { png, fit } = await renderer.render(entry);
         if (fit.truncated)
           this.warn(
@@ -58,8 +57,7 @@ export function ogImages(): Plugin {
       );
     },
     configureServer(server) {
-      // The handler catches its own errors, so nobody has to await it.
-      // oxlint-disable-next-line typescript/no-misused-promises, oxc/no-async-endpoint-handlers
+      // oxlint-disable-next-line typescript/no-misused-promises, oxc/no-async-endpoint-handlers -- the handler catches its own errors
       server.middlewares.use(async (req, res, next) => {
         const url = (req.url ?? '').split('?')[0];
         if (!url.startsWith('/og/') || !url.endsWith('.png')) return next();

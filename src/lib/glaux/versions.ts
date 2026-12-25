@@ -55,8 +55,7 @@ export async function listReleases(
   const releases: Release[] = [];
   for (let page = 1; ; page++) {
     const url = `https://api.github.com/repos/${githubSlug(repository)}/releases?per_page=${PAGE_SIZE}&page=${page}`;
-    // A short page is the last one, so pages are requested in order.
-    // oxlint-disable-next-line no-await-in-loop
+    // oxlint-disable-next-line no-await-in-loop -- a short page is the last one, so pages are requested in order
     const response = await fetchImpl(url, { headers });
     if (!response.ok) {
       const limited = !token && (response.status === 403 || response.status === 429);
@@ -67,7 +66,7 @@ export async function listReleases(
         `cannot list the releases of ${repository}: GitHub answered ${response.status} for ${url}${hint}`,
       );
     }
-    // oxlint-disable-next-line no-await-in-loop
+    // oxlint-disable-next-line no-await-in-loop -- the length of this page decides whether to request another
     const batch: unknown = await response.json();
     if (!Array.isArray(batch))
       throw new Error(`cannot list the releases of ${repository}: ${url} did not return a list`);

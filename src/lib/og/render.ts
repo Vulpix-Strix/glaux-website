@@ -39,9 +39,8 @@ export interface OgRenderer {
 /** Loads the fonts once; every card of a build goes through the same renderer. */
 export async function createOgRenderer(): Promise<OgRenderer> {
   const renderer = new Renderer();
-  // The native renderer registers one font at a time.
   for (const [name, file] of fontFiles) {
-    // oxlint-disable-next-line no-await-in-loop
+    // oxlint-disable-next-line no-await-in-loop -- the native renderer registers one font at a time
     await renderer.registerFont({ name, data: readFileSync(file) });
   }
   return {

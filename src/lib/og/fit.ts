@@ -41,8 +41,7 @@ export async function fitTitle(renderer: Renderer, entry: OgEntry): Promise<Titl
     const start = slot.tiers.find(([longest]) => entry.title.length <= longest)![1];
     const floor = withCover ? minSizeWithCover : minTitleSize;
     for (let size = start; size >= floor; size -= step) {
-      // Stop at the first size that fits.
-      // oxlint-disable-next-line no-await-in-loop
+      // oxlint-disable-next-line no-await-in-loop -- stop at the first size that fits
       const { lines, height } = await lineCount(renderer, entry, size, slot.width);
       last = { withCover, titleSize: size, lines, truncated: false };
       if (lines <= slot.maxLines && height <= slot.height) return last;

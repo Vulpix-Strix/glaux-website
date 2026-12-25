@@ -57,8 +57,7 @@ export function SiteHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    // Escape closes the menu from any control inside the header.
-    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape closes the menu from any control in the header
     <header
       className="border-b border-gx-border bg-gx-bg"
       onKeyDown={(event) => {

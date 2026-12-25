@@ -17,8 +17,7 @@ export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number
     return () => {
       current = false;
     };
-    // A new attempt loads the texts again.
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- a new attempt loads the texts again
   }, [source, attempt]);
 
   if (texts === 'failed') {
@@ -53,8 +52,7 @@ export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number
       {ids.map((id) => (
         <figure key={id}>
           <figcaption>{texts[id].title}</figcaption>
-          {/* The text scrolls, so the keyboard has to reach it. */}
-          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
+          {/* oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- the text scrolls, so the keyboard has to reach it */}
           <pre tabIndex={0} aria-label={texts[id].title}>
             {texts[id].content}
           </pre>

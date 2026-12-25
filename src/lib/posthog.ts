@@ -1,5 +1,4 @@
-// The default export is the documented entry point.
-// oxlint-disable-next-line import/no-named-as-default
+// oxlint-disable-next-line import/no-named-as-default -- the default export is the documented entry point
 import posthog from 'posthog-js';
 
 import type { Locale } from '@/paraglide/runtime';

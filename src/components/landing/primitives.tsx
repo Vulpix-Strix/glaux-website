@@ -136,8 +136,7 @@ export function CodeBlock({
       aria-label={label}
     >
       <code>
-        {/* The sample is fixed text, so its lines and tokens never move. */}
-        {/* oxlint-disable react/no-array-index-key */}
+        {/* oxlint-disable react/no-array-index-key -- the sample is fixed text, so lines and tokens never move */}
         {code.split('\n').map((line, lineNumber) => (
           <span className="gx-code-line" key={lineNumber}>
             {(terminal ? [line] : line.split(tokens)).map((part, tokenIndex) => {

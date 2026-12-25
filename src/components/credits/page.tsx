@@ -85,8 +85,7 @@ function CreditsRoll({
   return (
     <figure className="w-full max-w-120 min-w-0 justify-self-end tablet-down:justify-self-start">
       <div className="gx-frame">
-        {/* One picture made of animated text, so it is announced as a single image. */}
-        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role */}
+        {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- one picture of animated text, announced as a single image */}
         <div className="gx-credits-roll" role="img" aria-label={label}>
           {sections.map((section) => (
             <div key={section.title} aria-hidden="true">

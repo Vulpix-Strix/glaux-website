@@ -43,8 +43,7 @@ function useCreditFiles() {
     return () => {
       current = false;
     };
-    // A new attempt loads the files again.
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- a new attempt loads the files again
   }, [attempt]);
 
   const retry = () => {

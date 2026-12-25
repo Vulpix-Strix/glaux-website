@@ -20,8 +20,7 @@ export function ArticleGallery({ images, title }: { images: EditorialImage[]; ti
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {images.map((item, position) => (
           <button
-            // The list never changes and can repeat an image.
-            // oxlint-disable-next-line react/no-array-index-key
+            // oxlint-disable-next-line react/no-array-index-key -- the list never changes and can repeat an image
             key={`${item.src}/${position}`}
             type="button"
             aria-label={`${m.editorial_image()} ${position + 1}: ${item.alt}`}
