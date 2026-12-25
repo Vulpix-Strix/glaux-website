@@ -175,12 +175,7 @@ test('the LLM files and the sitemap describe the documentation', async () => {
   expect(sitemap, 'the sitemap has no redirecting URLs').not.toMatch(/\/docs\/(stable\/|guide)/);
 });
 
-test('Open Graph images are served as WebP and PNG', async () => {
-  const og = await worker.request(`/en/og/${version}/guide/image.webp`);
-  expect(og.headers.get('content-type')).toMatch(/image\/webp/);
-  const bytes = new Uint8Array(await og.arrayBuffer());
-  expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('RIFF');
-  expect(bytes.length).toBeGreaterThan(1000);
+test('Open Graph images are served as PNG', async () => {
   for (const pathname of [
     '/og/en/index.png',
     '/og/es/news.png',
@@ -200,10 +195,8 @@ test('unknown pages, versions and languages are not found', async () => {
     `${docsBase}/missing`,
     '/og/en/missing.png',
     '/en/docs/missing.md',
-    '/en/og/missing/image.webp',
     '/es/docs/guide',
     '/es/docs/guide.md',
-    '/es/og/guide/image.webp',
     '/fr/news/rss.xml',
     '/fr/blog/rss.xml',
     '/unknown',

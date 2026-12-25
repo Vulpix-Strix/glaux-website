@@ -24,7 +24,6 @@ import { Route as LangDocsChar123Char125DotmdRouteImport } from './routes/$lang/
 import { Route as LangNewsIndexRouteImport } from './routes/$lang/news/index'
 import { Route as LangNewsSlugRouteImport } from './routes/$lang/news/$slug'
 import { Route as LangNewsRssDotxmlRouteImport } from './routes/$lang/news/rss[.]xml'
-import { Route as LangOgSplatRouteImport } from './routes/$lang/og/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -102,11 +101,6 @@ const LangNewsRssDotxmlRoute = LangNewsRssDotxmlRouteImport.update({
   path: '/news/rss.xml',
   getParentRoute: () => LangRouteRoute,
 } as any)
-const LangOgSplatRoute = LangOgSplatRouteImport.update({
-  id: '/og/$',
-  path: '/og/$',
-  getParentRoute: () => LangRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -122,7 +116,6 @@ export interface FileRoutesByFullPath {
   '/$lang/docs/{$}.md': typeof LangDocsChar123Char125DotmdRoute
   '/$lang/news/$slug': typeof LangNewsSlugRoute
   '/$lang/news/rss.xml': typeof LangNewsRssDotxmlRoute
-  '/$lang/og/$': typeof LangOgSplatRoute
   '/$lang/blog/': typeof LangBlogIndexRoute
   '/$lang/news/': typeof LangNewsIndexRoute
 }
@@ -139,7 +132,6 @@ export interface FileRoutesByTo {
   '/$lang/docs/{$}.md': typeof LangDocsChar123Char125DotmdRoute
   '/$lang/news/$slug': typeof LangNewsSlugRoute
   '/$lang/news/rss.xml': typeof LangNewsRssDotxmlRoute
-  '/$lang/og/$': typeof LangOgSplatRoute
   '/$lang/blog': typeof LangBlogIndexRoute
   '/$lang/news': typeof LangNewsIndexRoute
 }
@@ -158,7 +150,6 @@ export interface FileRoutesById {
   '/$lang/docs/{$}.md': typeof LangDocsChar123Char125DotmdRoute
   '/$lang/news/$slug': typeof LangNewsSlugRoute
   '/$lang/news/rss.xml': typeof LangNewsRssDotxmlRoute
-  '/$lang/og/$': typeof LangOgSplatRoute
   '/$lang/blog/': typeof LangBlogIndexRoute
   '/$lang/news/': typeof LangNewsIndexRoute
 }
@@ -178,7 +169,6 @@ export interface FileRouteTypes {
     | '/$lang/docs/{$}.md'
     | '/$lang/news/$slug'
     | '/$lang/news/rss.xml'
-    | '/$lang/og/$'
     | '/$lang/blog/'
     | '/$lang/news/'
   fileRoutesByTo: FileRoutesByTo
@@ -195,7 +185,6 @@ export interface FileRouteTypes {
     | '/$lang/docs/{$}.md'
     | '/$lang/news/$slug'
     | '/$lang/news/rss.xml'
-    | '/$lang/og/$'
     | '/$lang/blog'
     | '/$lang/news'
   id:
@@ -213,7 +202,6 @@ export interface FileRouteTypes {
     | '/$lang/docs/{$}.md'
     | '/$lang/news/$slug'
     | '/$lang/news/rss.xml'
-    | '/$lang/og/$'
     | '/$lang/blog/'
     | '/$lang/news/'
   fileRoutesById: FileRoutesById
@@ -333,13 +321,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangNewsRssDotxmlRouteImport
       parentRoute: typeof LangRouteRoute
     }
-    '/$lang/og/$': {
-      id: '/$lang/og/$'
-      path: '/og/$'
-      fullPath: '/$lang/og/$'
-      preLoaderRoute: typeof LangOgSplatRouteImport
-      parentRoute: typeof LangRouteRoute
-    }
   }
 }
 
@@ -352,7 +333,6 @@ interface LangRouteRouteChildren {
   LangDocsChar123Char125DotmdRoute: typeof LangDocsChar123Char125DotmdRoute
   LangNewsSlugRoute: typeof LangNewsSlugRoute
   LangNewsRssDotxmlRoute: typeof LangNewsRssDotxmlRoute
-  LangOgSplatRoute: typeof LangOgSplatRoute
   LangBlogIndexRoute: typeof LangBlogIndexRoute
   LangNewsIndexRoute: typeof LangNewsIndexRoute
 }
@@ -366,7 +346,6 @@ const LangRouteRouteChildren: LangRouteRouteChildren = {
   LangDocsChar123Char125DotmdRoute: LangDocsChar123Char125DotmdRoute,
   LangNewsSlugRoute: LangNewsSlugRoute,
   LangNewsRssDotxmlRoute: LangNewsRssDotxmlRoute,
-  LangOgSplatRoute: LangOgSplatRoute,
   LangBlogIndexRoute: LangBlogIndexRoute,
   LangNewsIndexRoute: LangNewsIndexRoute,
 }
