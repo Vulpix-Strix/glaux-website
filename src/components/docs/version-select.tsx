@@ -42,11 +42,16 @@ export function VersionSelect({
   }
 
   return (
-    <div className="gx-docs-version">
+    <div className="gx-docs-version mb-4">
       <label className="gx-docs-label" htmlFor="gx-version-select">
         {m.docs_version_label()}
       </label>
-      <select id="gx-version-select" value={version} onChange={select}>
+      <select
+        id="gx-version-select"
+        value={version}
+        onChange={select}
+        className="min-h-9 w-full rounded-gx border border-gx-border-strong bg-gx-sunken px-2 font-gx-sans text-[13px]/5 font-semibold text-gx-text"
+      >
         {versions.map((v) => (
           <option key={v.id} value={v.id}>
             {optionLabel(v)}

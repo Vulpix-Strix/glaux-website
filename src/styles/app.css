@@ -8,6 +8,8 @@
 @custom-variant desktop-down (@media (width <= 1100px));
 @custom-variant tablet-down (@media (width <= 900px));
 @custom-variant phone-down (@media (width <= 600px));
+@custom-variant docs-compact (@media (width <= 1023px));
+@custom-variant docs-drawer (@media (width <= 767px));
 
 @utility pixelated {
   image-rendering: pixelated;

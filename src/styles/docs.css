@@ -25,30 +25,6 @@
   color: #fff;
 }
 
-.gx-docs-topbar {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 30;
-  height: var(--gx-topbar-h);
-  background: var(--gx-bg);
-  border-bottom: 1px solid var(--gx-border);
-}
-
-.gx-docs-topbar-in {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  height: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.gx-docs-home {
-  display: inline-flex;
-  text-decoration: none;
-}
-
 .gx-docs-links {
   display: flex;
   gap: 4px;
@@ -100,12 +76,6 @@
   font: 600 10px/16px var(--gx-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-}
-
-.gx-docs-end {
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 
 .gx-docs-seg,
@@ -205,22 +175,6 @@
   display: none;
 }
 
-.gx-docs-download {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 4px;
-  background: var(--gx-accent);
-  color: var(--gx-on-accent);
-  font: 700 14px/20px var(--gx-sans);
-  text-decoration: none;
-}
-
-.gx-docs-download:hover {
-  background: var(--gx-accent-hover);
-}
-
 .gx-docs #nd-sidebar {
   background: var(--gx-bg);
 }
@@ -266,23 +220,8 @@
   flex: 1;
 }
 
-.gx-docs-version {
-  margin-bottom: 16px;
-}
-
 .gx-docs-version .gx-docs-label {
   display: block;
-}
-
-.gx-docs-version select {
-  width: 100%;
-  min-height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--gx-border-strong);
-  border-radius: 4px;
-  background: var(--gx-sunken);
-  color: var(--gx-text);
-  font: 600 13px/20px var(--gx-sans);
 }
 
 .gx-docs-version .gx-docs-hint[data-kind='development'],
@@ -337,34 +276,6 @@
   margin: 0 !important;
   border-width: 1px 0 0;
   border-radius: 0 0 8px 8px;
-}
-
-.gx-docs-drawer-links {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .gx-docs-drawer-links {
-    display: grid;
-    gap: 2px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--gx-border);
-  }
-
-  .gx-docs-drawer-links a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 8px;
-    border-radius: 4px;
-    font: 600 14px/20px var(--gx-sans);
-    color: var(--gx-text);
-    text-decoration: none;
-  }
-
-  .gx-docs-drawer-links a:hover {
-    background: var(--gx-hover);
-  }
 }
 
 #nd-page {
@@ -658,14 +569,8 @@
 }
 
 @media (max-width: 1023px) {
-  .gx-docs-topbar-in {
-    gap: 12px;
-    padding: 0 16px;
-  }
-
   .gx-docs-planned,
-  .gx-docs-github,
-  .gx-docs-download {
+  .gx-docs-github {
     display: none;
   }
 
@@ -692,10 +597,6 @@
   .gx-docs-burger,
   .gx-docs-topsearch {
     display: inline-grid;
-  }
-
-  .gx-docs-end {
-    margin-left: auto;
   }
 }
 

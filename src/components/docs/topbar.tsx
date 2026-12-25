@@ -9,6 +9,9 @@ import { track } from '@/lib/posthog';
 import { downloadUrl, repositoryUrl, siteLinks } from '@/lib/site-nav';
 import { m } from '@/paraglide/messages';
 
+const drawerLink =
+  'flex min-h-11 items-center rounded-gx px-2 font-gx-sans text-sm/5 font-semibold text-gx-text hover:bg-gx-hover';
+
 /** The wordmark, as the layout's `navTitle`. Plain link: Fumadocs would mark it current on every page. */
 export function HomeLink({ className, ...props }: ComponentProps<'a'>) {
   return (
@@ -16,7 +19,7 @@ export function HomeLink({ className, ...props }: ComponentProps<'a'>) {
       {...props}
       href="/en"
       aria-label={m.docs_home()}
-      className={className ? `gx-docs-home ${className}` : 'gx-docs-home'}
+      className={`gx-docs-home inline-flex ${className ?? ''}`}
     >
       <Wordmark />
     </a>
@@ -37,8 +40,12 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
   const [version] = (useParams({ strict: false })._splat ?? '').split('/');
 
   return (
-    <header id="nd-subnav" {...props} className="gx-docs-topbar">
-      <div className="gx-docs-topbar-in">
+    <header
+      id="nd-subnav"
+      {...props}
+      className="fixed inset-x-0 top-0 z-30 h-(--gx-topbar-h) border-b border-gx-border bg-gx-bg"
+    >
+      <div className="mx-auto flex h-full max-w-360 items-center gap-6 px-6 docs-compact:gap-3 docs-compact:px-4">
         <SidebarTrigger className="gx-docs-iconbtn gx-docs-burger" aria-label={m.docs_open_menu()}>
           <Menu aria-hidden="true" />
         </SidebarTrigger>
@@ -66,7 +73,7 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
             ),
           )}
         </nav>
-        <div className="gx-docs-end">
+        <div className="gx-docs-end flex items-center gap-2 docs-drawer:ml-auto">
           {SearchTrigger && (
             <SearchTrigger hideIfDisabled className="gx-docs-iconbtn gx-docs-topsearch" />
           )}
@@ -89,7 +96,7 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
             <GitBranch aria-hidden="true" />
           </a>
           <a
-            className="gx-docs-download"
+            className="inline-flex min-h-9.5 items-center rounded-gx bg-gx-accent px-4 font-gx-sans text-sm/5 font-bold text-gx-on-accent hover:bg-gx-accent-hover docs-compact:hidden"
             href={downloadUrl}
             onClick={() => track('download_clicked', { source: 'docs_topbar' })}
           >
@@ -104,18 +111,29 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
 /** The bar's links for the navigation drawer, which replaces the bar's links on narrow screens. */
 export function DrawerLinks() {
   return (
-    <nav className="gx-docs-drawer-links" aria-label={m.docs_site_navigation()}>
+    <nav
+      className="hidden gap-0.5 border-b border-gx-border pb-3 docs-drawer:grid"
+      aria-label={m.docs_site_navigation()}
+    >
       {siteLinks.map((link) =>
         link.href === undefined || link.id === 'docs' ? null : (
-          <a key={link.id} href={link.href}>
+          <a key={link.id} href={link.href} className={drawerLink}>
             {link.label()}
           </a>
         ),
       )}
-      <a href={downloadUrl} onClick={() => track('download_clicked', { source: 'docs_drawer' })}>
+      <a
+        href={downloadUrl}
+        className={drawerLink}
+        onClick={() => track('download_clicked', { source: 'docs_drawer' })}
+      >
         {m.landing_download()}
       </a>
-      <a href={repositoryUrl} onClick={() => track('github_clicked', { source: 'docs_drawer' })}>
+      <a
+        href={repositoryUrl}
+        className={drawerLink}
+        onClick={() => track('github_clicked', { source: 'docs_drawer' })}
+      >
         GitHub
       </a>
     </nav>
