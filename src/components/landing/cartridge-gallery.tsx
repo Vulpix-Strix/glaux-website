@@ -1,14 +1,24 @@
 import { ArrowRight } from 'lucide-react';
 
 import { Container } from '@/components/site/primitives';
+import { runExampleCommands } from '@/lib/landing/examples';
 import { repositoryUrl } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
 import { m } from '@/paraglide/messages';
 
-import { PixelImage, SectionHeading } from './primitives';
+import { CodeBlock, PixelImage, SectionHeading } from './primitives';
 
 // Existing cartridges in Glaux's examples/ directory, with their original assets.
 const examples = [
+  {
+    id: 'loot',
+    name: 'Loot Rain',
+    directory: 'loot-rain',
+    image: 'loot-rain-gameplay.png',
+    alt: 'loot',
+    width: 320,
+    height: 240,
+  },
   {
     id: 'sprites',
     name: 'Sprites',
@@ -92,7 +102,10 @@ export function CartridgeGallery() {
                 </div>
               </article>
             ))}
-            <p className="gx-small">{m.landing_games_note()}</p>
+            <div className="min-w-0">
+              <p className="gx-small mb-3">{m.landing_games_run()}</p>
+              <CodeBlock code={runExampleCommands} label={m.landing_games_run()} terminal />
+            </div>
           </div>
         </div>
       </Container>

@@ -351,6 +351,10 @@
   .gx-game-row .gx-stage .gx-image:has(img[width='48']) {
     width: 144px;
   }
+  /* Screenshots are shown below their size, where nearest-neighbor drops pixels. */
+  .gx-game-row .gx-stage .gx-image img[width='320'] {
+    image-rendering: auto;
+  }
   .gx-paper {
     --gx-band-color: var(--gx-bg);
     background: var(--gx-bg);

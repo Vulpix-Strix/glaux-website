@@ -59,3 +59,7 @@ end`;
 // The mise glaux task invokes cargo run -p glaux in Glaux's mise.toml.
 export const buildCommands =
   '$ git clone https://github.com/Vulpix-Strix/glaux.git\n$ cd glaux\n$ mise trust\n$ mise run glaux';
+
+// Glaux's mise.toml defines sync-examples, which copies an example into the cartridge directory.
+export const runExampleCommands =
+  '$ mise run sync-examples -- loot-rain\n$ mise run glaux\n> load loot-rain\n> run';
