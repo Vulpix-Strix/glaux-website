@@ -28,6 +28,23 @@ const strings = (locale: Locale) => {
     'Close(image zoom)(aria-label)': m.fumadocs_image_close({}, options),
     'Previous Image(image zoom)(aria-label)': m.fumadocs_image_previous({}, options),
     'Next Image(image zoom)(aria-label)': m.fumadocs_image_next({}, options),
+    'Search(search trigger)': m.fumadocs_search({}, options),
+    'Open Search(search trigger)(aria-label)': m.fumadocs_search_open({}, options),
+    'Search(search dialog)': m.fumadocs_search({}, options),
+    'Close Search(search dialog)(aria-label)': m.fumadocs_search_close({}, options),
+    'No results found(search dialog)': m.fumadocs_search_empty({}, options),
+    'Search failed(search dialog)': m.fumadocs_search_failed({}, options),
+    // Fumadocs fills the placeholder.
+    'Search failed, showing results for {query}(search dialog)': m.fumadocs_search_failed_stale(
+      { query: '{query}' },
+      options,
+    ),
+    'Page Not Found(404 not found page)': m.fumadocs_not_found_title({}, options),
+    'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)':
+      m.fumadocs_not_found_text({}, options),
+    'Back to Home(404 not found page)': m.fumadocs_not_found_home({}, options),
+    'Toggle Menu(home layout header)(aria-label)': m.fumadocs_toggle_menu({}, options),
+    'Choose a language(language switcher)': m.fumadocs_choose_language({}, options),
   };
 };
 
