@@ -51,6 +51,30 @@ export function localCommit(dir: string): string | undefined {
 }
 
 /**
+ * Replaces `dir` with a shallow checkout of `revision`, limited by the `git sparse-checkout set`
+ * arguments in `sparse`. A failed download removes `dir` and throws `describeFailure`.
+ */
+export function checkoutCommit(
+  { repository, commit }: Revision,
+  dir: string,
+  sparse: string[],
+  describeFailure: (reason: string) => string,
+): void {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  git(dir, 'init', '--quiet');
+  git(dir, 'remote', 'add', 'origin', repository);
+  git(dir, 'sparse-checkout', 'set', ...sparse);
+  try {
+    git(dir, 'fetch', '--quiet', '--depth', '1', '--filter=blob:none', 'origin', commit);
+    git(dir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
+  } catch (error) {
+    rmSync(dir, { recursive: true, force: true });
+    throw new Error(describeFailure((error as Error).message), { cause: error });
+  }
+}
+
+/**
  * Makes `cacheDir` a checkout of just the `docs/` directory at `revision.commit` and returns
  * the path of `docs/`. A checkout that already is at that commit is reused. Nothing is
  * resolved from a branch: the commit is fetched by its hash, so the result is the same
@@ -65,31 +89,14 @@ export function fetchDocs(revision: Revision, cacheDir: string): string {
     statSync(docs, { throwIfNoEntry: false })?.isDirectory() &&
     git(cacheDir, 'status', '--porcelain', '--', 'docs') === ''
   )) {
-    rmSync(cacheDir, { recursive: true, force: true });
-    mkdirSync(cacheDir, { recursive: true });
-    git(cacheDir, 'init', '--quiet');
-    git(cacheDir, 'remote', 'add', 'origin', revision.repository);
-    git(cacheDir, 'sparse-checkout', 'set', 'docs');
-    try {
-      git(
-        cacheDir,
-        'fetch',
-        '--quiet',
-        '--depth',
-        '1',
-        '--filter=blob:none',
-        'origin',
-        revision.commit,
-      );
-      git(cacheDir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
-    } catch (error) {
-      rmSync(cacheDir, { recursive: true, force: true });
-      throw new Error(
+    checkoutCommit(
+      revision,
+      cacheDir,
+      ['docs'],
+      (reason) =>
         `cannot fetch Glaux commit ${revision.commit} from ${revision.repository}. ` +
-          `Anonymous download requires a public repository and a pushed commit; no local fallback is used.\n${(error as Error).message}`,
-        { cause: error },
-      );
-    }
+        `Anonymous download requires a public repository and a pushed commit; no local fallback is used.\n${reason}`,
+    );
     if (localCommit(cacheDir) !== revision.commit) {
       throw new Error(`fetched ${localCommit(cacheDir)} instead of ${revision.commit}`);
     }

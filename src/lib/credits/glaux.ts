@@ -1,7 +1,7 @@
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { git, localCommit } from '../glaux/checkout.ts';
+import { checkoutCommit, localCommit } from '../glaux/checkout.ts';
 import type { Revision } from '../glaux/checkout.ts';
 import { parseEditorial } from './ron.ts';
 
@@ -171,30 +171,13 @@ export function fetchCredits(revision: Revision, cacheDir: string): string {
   ) {
     return cacheDir;
   }
-  rmSync(cacheDir, { recursive: true, force: true });
-  mkdirSync(cacheDir, { recursive: true });
-  git(cacheDir, 'init', '--quiet');
-  git(cacheDir, 'remote', 'add', 'origin', revision.repository);
-  git(cacheDir, 'sparse-checkout', 'set', '--no-cone', ...files.map((file) => `/${file}`));
-  try {
-    git(
-      cacheDir,
-      'fetch',
-      '--quiet',
-      '--depth',
-      '1',
-      '--filter=blob:none',
-      'origin',
-      revision.commit,
-    );
-    git(cacheDir, 'checkout', '--quiet', '--detach', 'FETCH_HEAD');
-  } catch (error) {
-    rmSync(cacheDir, { recursive: true, force: true });
-    throw new Error(
-      `cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${(error as Error).message}`,
-      { cause: error },
-    );
-  }
+  checkoutCommit(
+    revision,
+    cacheDir,
+    ['--no-cone', ...files.map((file) => `/${file}`)],
+    (reason) =>
+      `cannot fetch Glaux commit ${revision.commit} from ${revision.repository}: ${reason}`,
+  );
   for (const file of files) {
     if (!existsSync(path.join(cacheDir, file)))
       throw new Error(`Glaux commit ${revision.commit} has no ${file}`);
