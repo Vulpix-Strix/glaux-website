@@ -24,6 +24,10 @@ export function EditorialListing({
   const published = articlesFor(articles, lang, section);
   const listing = arrangeListing(published, section, search);
   const { featured, recent, filtered } = listing;
+  // Every article of a short section can be highlighted above, which leaves the archive empty.
+  const hasArchive = listing.items.length > 0;
+  const showSidebar =
+    section === 'blog' && (hasArchive || published.some((article) => article.series));
   const drafts = import.meta.env.DEV
     ? articles.filter(
         (article) =>
@@ -73,24 +77,28 @@ export function EditorialListing({
             <output className="block py-12 text-gx-muted">{m.editorial_no_results()}</output>
           ) : (
             <div
-              className={section === 'blog' ? 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]' : ''}
+              className={
+                hasArchive && showSidebar ? 'grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]' : ''
+              }
             >
-              <section aria-labelledby="archive-title">
-                <h2 id="archive-title" className="mb-6 text-2xl font-bold">
-                  {section === 'blog' || filtered ? m.editorial_archive() : m.editorial_latest()}
-                </h2>
-                <div className={section === 'news' ? 'grid gap-4 md:grid-cols-12' : 'grid gap-5'}>
-                  {listing.items.map((article, index) => (
-                    <ArticleCard
-                      key={article.id}
-                      article={article}
-                      className={section === 'news' ? newsSpan(index) : ''}
-                      compact={section === 'blog'}
-                    />
-                  ))}
-                </div>
-              </section>
-              {section === 'blog' && <ListingSidebar articles={published} />}
+              {hasArchive && (
+                <section aria-labelledby="archive-title">
+                  <h2 id="archive-title" className="mb-6 text-2xl font-bold">
+                    {section === 'blog' || filtered ? m.editorial_archive() : m.editorial_latest()}
+                  </h2>
+                  <div className={section === 'news' ? 'grid gap-4 md:grid-cols-12' : 'grid gap-5'}>
+                    {listing.items.map((article, index) => (
+                      <ArticleCard
+                        key={article.id}
+                        article={article}
+                        className={section === 'news' ? newsSpan(index) : ''}
+                        compact={section === 'blog'}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+              {showSidebar && <ListingSidebar articles={published} />}
             </div>
           )}
           <Pagination
