@@ -25,7 +25,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
       <SiteHeader lang={lang} />
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="hero-title">
-          <Container className="gx-wrap gx-hero-grid">
+          <Container className="gx-hero-grid">
             <div>
               <p className="gx-eyebrow">{m.landing_hero_eyebrow()}</p>
               <h1 id="hero-title">{m.landing_hero_title()}</h1>
@@ -48,9 +48,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
                   {m.landing_hero_docs()}
                 </Action>
               </div>
-              {lang === 'es' && (
-                <p className="gx-small gx-docs-note">{m.landing_learn_docs_note()}</p>
-              )}
+              {lang === 'es' && <p className="gx-small mt-3">{m.landing_learn_docs_note()}</p>}
               <div className="gx-hero-terminal mt-8 mb-3 max-w-90">
                 <CodeBlock code={'> new my-game\n> run'} label="new my-game / run" terminal />
               </div>
@@ -87,7 +85,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
         <CartridgeGallery />
         <LearningResources />
         <section className="gx-section" id="news">
-          <Container className="gx-wrap">
+          <Container>
             <SectionHeading eyebrow={m.landing_news_eyebrow()} title={m.landing_news_title()} />
             {latestNews.length ? (
               <div className="mt-8 grid gap-4 md:grid-cols-3">

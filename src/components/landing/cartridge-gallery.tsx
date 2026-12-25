@@ -44,13 +44,13 @@ const examples = [
 export function CartridgeGallery() {
   return (
     <section className="gx-section" id="games">
-      <Container className="gx-wrap">
+      <Container>
         <SectionHeading
           eyebrow={m.landing_games_eyebrow()}
           title={m.landing_games_title()}
           lead={m.landing_games_lead()}
         />
-        <div className="gx-games">
+        <div className="mt-12 grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-12 desktop-down:grid-cols-[1fr_1fr] desktop-down:gap-6 tablet-down:grid-cols-[1fr] tablet-down:gap-8">
           <article className="gx-game-feature">
             <div className="gx-stage">
               <PixelImage
@@ -79,7 +79,7 @@ export function CartridgeGallery() {
               </a>
             </div>
           </article>
-          <div className="gx-stack">
+          <div className="grid min-w-0 gap-6">
             {examples.map((example) => (
               <article className="gx-game-row" key={example.id}>
                 <div className="gx-stage">

@@ -11,16 +11,19 @@ import { CodeBlock, SectionHeading } from './primitives';
 export function DownloadOptions() {
   return (
     <section className="gx-section gx-sunken gx-dither" id="download">
-      <Container className="gx-wrap">
+      <Container>
         <SectionHeading
           eyebrow={m.landing_get_eyebrow()}
           title={m.landing_get_title()}
           lead={m.landing_get_lead()}
         />
-        <div className="gx-downloads">
+        <div className="mt-10 grid grid-cols-3 gap-4 phone-down:grid-cols-[1fr]">
           {['Linux', 'macOS', 'Windows'].map((os) => (
-            <article key={os}>
-              <h3>{os}</h3>
+            <article
+              key={os}
+              className="grid content-start gap-4 rounded-lg border border-gx-border bg-gx-raised p-6 tablet-down:p-4"
+            >
+              <h3 className="m-0 text-xl leading-7">{os}</h3>
               <p className="gx-small">{m.landing_get_binary()}</p>
               <Button className="min-h-12! px-6! text-base!" disabled>
                 {m.landing_get_unavailable()}
@@ -29,7 +32,7 @@ export function DownloadOptions() {
             </article>
           ))}
         </div>
-        <div className="gx-download-details">
+        <div className="gx-download-details mt-12 grid grid-cols-2 gap-8 tablet-down:gap-6 phone-down:grid-cols-[1fr] phone-down:gap-10">
           <div>
             <h3>{m.landing_get_source()}</h3>
             <p>{m.landing_get_source_text()}</p>
@@ -45,7 +48,7 @@ export function DownloadOptions() {
           <div>
             <h3>{m.landing_get_browser()}</h3>
             <p>{m.landing_get_browser_text()}</p>
-            <div className="gx-browser-unavailable">
+            <div className="mt-5 flex flex-wrap items-center gap-4 rounded-lg border-2 border-dashed border-gx-border p-5">
               <Button className="min-h-12! px-6! text-base!" disabled>
                 {m.landing_get_browser_button()}
               </Button>

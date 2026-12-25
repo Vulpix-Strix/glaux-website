@@ -28,7 +28,7 @@ const waveforms = [
 export function WorkspacePreview() {
   return (
     <section className="gx-section gx-surface gx-dither" id="create">
-      <Container className="gx-wrap">
+      <Container>
         <SectionHeading
           eyebrow={m.landing_create_eyebrow()}
           title={m.landing_create_title()}
@@ -40,15 +40,15 @@ export function WorkspacePreview() {
               className={`gx-workspace-label${available ? '' : ' gx-workspace-unavailable'}`}
               key={id}
             >
-              <Icon name={id} />
+              <Icon name={id} small />
               {m[`landing_create_tabs_${id}`]()}
               {!available && <small>{m.landing_create_unavailable()}</small>}
             </span>
           ))}
           <span className="gx-small">{m.landing_create_hint()}</span>
         </div>
-        <div className="gx-bento">
-          <div className="gx-stack">
+        <div className="mt-6 grid grid-cols-2 items-start gap-6 tablet-down:grid-cols-[1fr]">
+          <div className="grid min-w-0 gap-6">
             <Panel icon="code" title={m.landing_create_tabs_code()} detail="code/main.luau">
               <CodeBlock code={drawCode} label={m.landing_create_tabs_code()} />
             </Panel>
@@ -76,32 +76,32 @@ export function WorkspacePreview() {
               </ul>
             </Panel>
           </div>
-          <div className="gx-stack">
+          <div className="grid min-w-0 gap-6">
             <Panel icon="sprites" title={m.landing_create_tabs_sprites()} detail="128×136">
-              <div className="gx-sheet">
+              <div className="flex gap-5 bg-[#181215] p-5 phone-down:gap-4 phone-down:p-4">
                 <PixelImage
                   file="signal-lost-sprites.png"
                   alt={m.landing_alt_sprites()}
                   width={128}
                   height={136}
                   pending={m.landing_missing()}
-                  className="gx-spritesheet"
+                  className="w-64 max-w-[60%] shrink-0 self-start phone-down:max-w-[58%]"
                 />
-                <div>
+                <div className="min-w-0">
                   <PixelImage
                     file="master-palette.png"
                     alt={m.landing_alt_palette()}
                     width={16}
                     height={16}
                     pending={m.landing_missing()}
-                    className="gx-palette"
+                    className="mb-3 w-32 max-w-full"
                   />
-                  <p className="gx-small">{m.landing_create_palette()}</p>
+                  <p className="gx-small phone-down:text-xs/[18px]">{m.landing_create_palette()}</p>
                 </div>
               </div>
             </Panel>
             <Panel icon="code" title={m.landing_create_run()} detail="F5">
-              <div className="gx-result">
+              <div className="bg-[#181215] p-4">
                 <div className="gx-frame">
                   <PixelImage
                     file="signal-lost-title.png"

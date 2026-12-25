@@ -89,10 +89,18 @@ export function PixelImage({
   );
 }
 
-export function Icon({ name }: { name: string }) {
+export function Icon({ name, small = false }: { name: string; small?: boolean }) {
   return (
-    <span className="gx-icon-plate">
-      <img src={`/images/landing/icons/${name}.png`} width="16" height="16" alt="" />
+    <span
+      className={`grid flex-none place-items-center bg-[#5a5353] ${small ? 'size-8' : 'size-10'}`}
+    >
+      <img
+        className={`pixelated ${small ? 'size-6' : 'size-8'}`}
+        src={`/images/landing/icons/${name}.png`}
+        width="16"
+        height="16"
+        alt=""
+      />
     </span>
   );
 }
@@ -163,11 +171,11 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <div className="gx-panel">
-      <header>
-        <Icon name={icon} />
-        <h3>{title}</h3>
-        {detail && <span>{detail}</span>}
+    <div className="gx-panel min-w-0 overflow-hidden rounded-lg border border-gx-border bg-gx-raised">
+      <header className="flex items-center gap-3 border-b border-gx-border px-4 py-3">
+        <Icon name={icon} small />
+        <h3 className="m-0 text-sm/5">{title}</h3>
+        {detail && <span className="ml-auto font-gx-mono text-xs/4 text-gx-muted">{detail}</span>}
       </header>
       {children}
     </div>

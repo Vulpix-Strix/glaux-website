@@ -6,10 +6,13 @@ import { m } from '@/paraglide/messages';
 
 import { CodeBlock, Icon, SectionHeading } from './primitives';
 
+const featureSplit =
+  'gx-feature grid items-center gap-16 desktop-down:gap-8 tablet-down:grid-cols-[1fr] tablet-down:gap-10';
+
 export function MachineFacts() {
   return (
     <section className="gx-facts-band" aria-label={m.landing_facts_label()}>
-      <Container className="gx-wrap">
+      <Container>
         <dl className="gx-facts">
           {consoleFacts.map(({ id, value }) => (
             <div key={id}>
@@ -34,16 +37,18 @@ const capabilities = [
 export function ConsoleOverview() {
   return (
     <section className="gx-section" id="features">
-      <Container className="gx-wrap">
+      <Container>
         <SectionHeading
           eyebrow={m.landing_features_eyebrow()}
           title={m.landing_features_title()}
           lead={m.landing_features_lead()}
         />
-        <div className="gx-split gx-feature">
+        <div className={`${featureSplit} grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
           <div>
             <p className="gx-eyebrow">{m.landing_features_editor()}</p>
-            <h3 className="gx-feature-title">{m.landing_features_editor_title()}</h3>
+            <h3 className="text-3xl leading-9 phone-down:text-[26px]/8">
+              {m.landing_features_editor_title()}
+            </h3>
             <p>{m.landing_features_editor_lead()}</p>
             <ul className="gx-feature-list">
               {editorItems.map((item) => (
@@ -69,7 +74,7 @@ export function ConsoleOverview() {
             </aside>
           </div>
         </div>
-        <div className="gx-split gx-feature gx-split-reverse">
+        <div className={`${featureSplit} grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
           <div className="gx-language-examples">
             <div>
               <p>
@@ -87,19 +92,23 @@ export function ConsoleOverview() {
           </div>
           <div>
             <p className="gx-eyebrow">{m.landing_features_languages()}</p>
-            <h3 className="gx-feature-title">{m.landing_features_languages_title()}</h3>
+            <h3 className="text-3xl leading-9 phone-down:text-[26px]/8">
+              {m.landing_features_languages_title()}
+            </h3>
             <p>{m.landing_features_languages_lead()}</p>
             <p>{m.landing_features_experimental()}</p>
           </div>
         </div>
-        <div className="gx-makes">
+        <div className="mt-32 grid grid-cols-3 gap-8 border-t-2 border-dashed border-gx-border pt-12 tablet-down:mt-20 tablet-down:gap-6 phone-down:mt-16 phone-down:grid-cols-[1fr] phone-down:gap-8 phone-down:pt-8">
           {capabilities.map(({ id, icon }) => (
             <article key={id}>
-              <header>
+              <header className="mb-3 flex items-center gap-3 tablet-down:flex-col tablet-down:items-start phone-down:flex-row phone-down:items-center">
                 <Icon name={icon} />
-                <h3>{m[`landing_features_cards_${id}_title`]()}</h3>
+                <h3 className="m-0 text-xl leading-7">
+                  {m[`landing_features_cards_${id}_title`]()}
+                </h3>
               </header>
-              <p>{m[`landing_features_cards_${id}_text`]()}</p>
+              <p className="text-[15px] leading-6">{m[`landing_features_cards_${id}_text`]()}</p>
             </article>
           ))}
         </div>

@@ -14,15 +14,15 @@ const gettingStartedSteps = ['create', 'run', 'edit', 'play'] as const;
 export function LearningResources() {
   return (
     <section className="gx-section gx-paper gx-dither" id="learn">
-      <Container className="gx-wrap gx-learn">
+      <Container className="grid grid-cols-2 gap-16 desktop-down:gap-8 tablet-down:grid-cols-[1fr] tablet-down:gap-10">
         <div>
           <SectionHeading
             eyebrow={m.landing_learn_eyebrow()}
             title={m.landing_learn_title()}
             lead={m.landing_learn_lead()}
           />
-          <p className="gx-small gx-docs-note">{m.landing_learn_docs_note()}</p>
-          <ul className="gx-guide-links">
+          <p className="gx-small mt-3">{m.landing_learn_docs_note()}</p>
+          <ul className="mt-8 border-t border-gx-border-strong">
             {documentationLinks.map(({ id, slug }) => (
               <li key={id}>
                 <Link
@@ -30,12 +30,17 @@ export function LearningResources() {
                   params={{ lang: 'en', _splat: slug }}
                   hrefLang="en"
                   onClick={() => track('docs_opened', { source: 'learn_guides' })}
+                  className="flex items-center justify-between gap-4 border-b border-gx-border py-5 text-gx-text hover:bg-gx-sunken"
                 >
                   <span>
-                    <b>{m[`landing_learn_links_${id}_title`]()}</b>
-                    <span>{m[`landing_learn_links_${id}_text`]()}</span>
+                    <b className="block text-xl leading-7 font-[650]">
+                      {m[`landing_learn_links_${id}_title`]()}
+                    </b>
+                    <span className="block text-[15px] text-gx-muted">
+                      {m[`landing_learn_links_${id}_text`]()}
+                    </span>
                   </span>
-                  <ArrowRight aria-hidden="true" />
+                  <ArrowRight className="shrink-0" aria-hidden="true" />
                 </Link>
               </li>
             ))}
