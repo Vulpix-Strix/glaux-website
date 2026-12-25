@@ -133,7 +133,7 @@
   "landing_alt_title": "Signal Lost title screen, with a knight and enemies under the prompt Press Z to start.",
   "landing_alt_sprites": "Signal Lost sprite sheet: characters, axes, hearts, coins, walls and floor tiles.",
   "landing_alt_palette": "The 256-color master palette in a 16 by 16 grid.",
-  "landing_alt_loot": "Loot Rain: a knight under a night sky while coins and a skull fall, with hearts, score and combo above.",
+  "landing_alt_loot": "Loot Rain: a knight under a night sky as a flask, a coin and a skull fall, with hearts, score and combo above.",
   "landing_alt_micro": "A sheet of tiny sprites from the Micro Asset Pack.",
   "landing_alt_palettes": "The true-color sheet from the Palettes example.",
   "credits_title": "Credits — Glaux",
