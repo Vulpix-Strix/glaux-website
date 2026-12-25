@@ -705,7 +705,7 @@
       "version": "0.7.0",
       "license": "Apache-2.0",
       "scope": "runtime",
-      "direct": false,
+      "direct": true,
       "text_ids": [
         27,
         28
@@ -800,78 +800,6 @@
       "direct": false,
       "text_ids": [
         32
-      ]
-    },
-    {
-      "name": "@shikijs/core",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Pine Wu <octref@gmail.com>; Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
-      ]
-    },
-    {
-      "name": "@shikijs/engine-javascript",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
-      ]
-    },
-    {
-      "name": "@shikijs/engine-oniguruma",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
-      ]
-    },
-    {
-      "name": "@shikijs/langs",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
-      ]
-    },
-    {
-      "name": "@shikijs/primitive",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
-      ]
-    },
-    {
-      "name": "@shikijs/themes",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        33
       ]
     },
     {
@@ -2397,18 +2325,6 @@
       ]
     },
     {
-      "name": "hast-util-to-html",
-      "version": "9.0.7",
-      "license": "MIT",
-      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
-      "repository": "https://github.com/syntax-tree/hast-util-to-html",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        76
-      ]
-    },
-    {
       "name": "hast-util-to-jsx-runtime",
       "version": "2.3.6",
       "license": "MIT",
@@ -2442,18 +2358,6 @@
       "direct": false,
       "text_ids": [
         76
-      ]
-    },
-    {
-      "name": "html-void-elements",
-      "version": "3.0.0",
-      "license": "MIT",
-      "author": "Titus Wormer <tituswormer@gmail.com> (https://wooorm.com)",
-      "repository": "https://github.com/wooorm/html-void-elements",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        65
       ]
     },
     {
@@ -3438,30 +3342,6 @@
       ]
     },
     {
-      "name": "oniguruma-parser",
-      "version": "0.12.2",
-      "license": "MIT",
-      "author": "Steven Levithan",
-      "repository": "https://github.com/slevithan/oniguruma-parser",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        125
-      ]
-    },
-    {
-      "name": "oniguruma-to-es",
-      "version": "4.3.6",
-      "license": "MIT",
-      "author": "Steven Levithan",
-      "repository": "https://github.com/slevithan/oniguruma-to-es",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        126
-      ]
-    },
-    {
       "name": "oxc-minify",
       "version": "0.136.0",
       "license": "MIT",
@@ -3503,7 +3383,7 @@
         "@oxlint-tsgolint/<platform>"
       ],
       "text_ids": [
-        127
+        125
       ]
     },
     {
@@ -3530,7 +3410,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        128
+        126
       ]
     },
     {
@@ -3541,7 +3421,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        129
+        127
       ]
     },
     {
@@ -3553,7 +3433,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        130
+        128
       ]
     },
     {
@@ -3565,7 +3445,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        131
+        129
       ]
     },
     {
@@ -3577,7 +3457,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        132
+        130
       ]
     },
     {
@@ -3600,7 +3480,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        133
+        131
       ]
     },
     {
@@ -3612,7 +3492,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        134
+        132
       ]
     },
     {
@@ -3624,7 +3504,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        128
+        126
       ]
     },
     {
@@ -3635,7 +3515,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        135
+        133
       ]
     },
     {
@@ -3647,7 +3527,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        136
+        134
       ]
     },
     {
@@ -3659,7 +3539,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        135
       ]
     },
     {
@@ -3671,7 +3551,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        135
       ]
     },
     {
@@ -3682,7 +3562,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        135
+        133
       ]
     },
     {
@@ -3694,7 +3574,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        138
+        136
       ]
     },
     {
@@ -3706,7 +3586,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        139
+        137
       ]
     },
     {
@@ -3718,7 +3598,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
+        138
       ]
     },
     {
@@ -3730,7 +3610,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
+        138
       ]
     },
     {
@@ -3742,7 +3622,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
+        138
       ]
     },
     {
@@ -3754,43 +3634,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
-      ]
-    },
-    {
-      "name": "regex-recursion",
-      "version": "6.0.2",
-      "license": "MIT",
-      "author": "Steven Levithan",
-      "repository": "https://github.com/slevithan/regex-recursion",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        141
-      ]
-    },
-    {
-      "name": "regex-utilities",
-      "version": "2.3.0",
-      "license": "MIT",
-      "author": "Steven Levithan",
-      "repository": "https://github.com/slevithan/regex-utilities",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        142
-      ]
-    },
-    {
-      "name": "regex",
-      "version": "6.1.0",
-      "license": "MIT",
-      "author": "Steven Levithan",
-      "repository": "https://github.com/slevithan/regex",
-      "scope": "runtime",
-      "direct": false,
-      "text_ids": [
-        141
+        138
       ]
     },
     {
@@ -3802,7 +3646,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        140
+        138
       ]
     },
     {
@@ -3826,7 +3670,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        143
+        139
       ]
     },
     {
@@ -3838,7 +3682,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        144
+        140
       ]
     },
     {
@@ -3862,7 +3706,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        144
+        140
       ]
     },
     {
@@ -3874,7 +3718,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        144
+        140
       ]
     },
     {
@@ -3885,7 +3729,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        145
+        141
       ]
     },
     {
@@ -3899,7 +3743,7 @@
         "@rolldown/binding-<platform>"
       ],
       "text_ids": [
-        146
+        142
       ]
     },
     {
@@ -3910,7 +3754,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        135
+        133
       ]
     },
     {
@@ -3922,7 +3766,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        147
+        143
       ]
     },
     {
@@ -3958,7 +3802,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        148
+        144
       ]
     },
     {
@@ -3970,7 +3814,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        148
+        144
       ]
     },
     {
@@ -3985,19 +3829,7 @@
         "@img/sharp-<platform>"
       ],
       "text_ids": [
-        149
-      ]
-    },
-    {
-      "name": "shiki",
-      "version": "4.8.2",
-      "license": "MIT",
-      "author": "Pine Wu <octref@gmail.com>; Anthony Fu <anthonyfu117@hotmail.com>",
-      "repository": "https://github.com/shikijs/shiki",
-      "scope": "runtime",
-      "direct": true,
-      "text_ids": [
-        33
+        145
       ]
     },
     {
@@ -4009,7 +3841,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        150
+        146
       ]
     },
     {
@@ -4021,7 +3853,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        150
+        146
       ]
     },
     {
@@ -4033,7 +3865,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        150
+        146
       ]
     },
     {
@@ -4091,7 +3923,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        151
+        147
       ]
     },
     {
@@ -4103,7 +3935,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        152
+        148
       ]
     },
     {
@@ -4151,7 +3983,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        153
+        149
       ]
     },
     {
@@ -4162,7 +3994,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        154
+        150
       ]
     },
     {
@@ -4174,7 +4006,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        155
+        151
       ]
     },
     {
@@ -4186,7 +4018,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        155
+        151
       ]
     },
     {
@@ -4198,7 +4030,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        156
+        152
       ]
     },
     {
@@ -4209,7 +4041,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        157
+        153
       ]
     },
     {
@@ -4233,7 +4065,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        158
+        154
       ]
     },
     {
@@ -4245,7 +4077,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        159
+        155
       ]
     },
     {
@@ -4260,8 +4092,8 @@
         "@typescript/typescript-<platform>"
       ],
       "text_ids": [
-        160,
-        161
+        156,
+        157
       ]
     },
     {
@@ -4283,7 +4115,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        162
+        158
       ]
     },
     {
@@ -4294,7 +4126,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        162
+        158
       ]
     },
     {
@@ -4317,7 +4149,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        163
+        159
       ]
     },
     {
@@ -4329,7 +4161,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        164
+        160
       ]
     },
     {
@@ -4412,7 +4244,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        165
+        161
       ]
     },
     {
@@ -4423,7 +4255,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        165
+        161
       ]
     },
     {
@@ -4435,7 +4267,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        166
+        162
       ]
     },
     {
@@ -4446,7 +4278,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        167
+        163
       ]
     },
     {
@@ -4458,7 +4290,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        135
       ]
     },
     {
@@ -4470,7 +4302,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        137
+        135
       ]
     },
     {
@@ -4481,7 +4313,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        135
+        133
       ]
     },
     {
@@ -4492,7 +4324,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        168
+        164
       ]
     },
     {
@@ -4504,7 +4336,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        169
+        165
       ]
     },
     {
@@ -4528,7 +4360,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        163
+        159
       ]
     },
     {
@@ -4540,7 +4372,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        170
+        166
       ]
     },
     {
@@ -4551,7 +4383,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        171
+        167
       ]
     },
     {
@@ -4563,7 +4395,7 @@
       "scope": "dev",
       "direct": true,
       "text_ids": [
-        172
+        168
       ]
     },
     {
@@ -4587,7 +4419,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        173
+        169
       ]
     },
     {
@@ -4599,7 +4431,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        173
+        169
       ]
     },
     {
@@ -4611,7 +4443,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        174
+        170
       ]
     },
     {
@@ -4623,7 +4455,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        175
+        171
       ]
     },
     {
@@ -4649,7 +4481,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        176
+        172
       ]
     },
     {
@@ -4685,7 +4517,7 @@
       "scope": "runtime",
       "direct": true,
       "text_ids": [
-        177
+        173
       ]
     },
     {
@@ -4697,7 +4529,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        178
+        174
       ]
     },
     {
@@ -4721,7 +4553,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        179
+        175
       ]
     },
     {
@@ -4733,7 +4565,7 @@
       "scope": "dev",
       "direct": false,
       "text_ids": [
-        180
+        176
       ]
     },
     {
@@ -4745,7 +4577,7 @@
       "scope": "runtime",
       "direct": false,
       "text_ids": [
-        180
+        176
       ]
     },
     {

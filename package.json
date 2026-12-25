@@ -27,6 +27,7 @@
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@inlang/paraglide-js": "^3.5.1",
+    "@pierre/highlights": "^0.7.0",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
     "fumadocs-core": "17.0.5",
@@ -37,7 +38,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "reading-time": "1.5.0",
-    "shiki": "^4.8.2",
     "takumi-js": "^2.23.2"
   },
   "devDependencies": {

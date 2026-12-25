@@ -23,10 +23,25 @@ test('plain Markdown keeps its tables, code blocks, nested headings and images',
 const tokenColor = (html: string, token: string) =>
   new RegExp(`--shiki-light:(#[0-9A-Fa-f]{6})[^"]*"[^>]*>${token}</span>`).exec(html)?.[1];
 
-test('Luau blocks are highlighted', async () => {
-  const html = await render(withBlocks('```luau\nlocal t = {a = 1}\n```'), 'a');
-  const keyword = tokenColor(html, 'local');
-  expect(keyword && keyword !== tokenColor(html, 't'), 'Luau keywords are colored').toBeTruthy();
+test('Luau keywords are colored and punctuation keeps the text color', async () => {
+  const html = await render(withBlocks('```luau\nlocal t = print(a)\n```'), 'a');
+  const text = tokenColor(html, 'a');
+  expect(text).toBeTruthy();
+  expect(tokenColor(html, 'local')).not.toBe(text);
+  expect(tokenColor(html, '\\(')).toBe(text);
+});
+
+test('code notations mark their lines, and an unknown language stays readable', async () => {
+  const html = await render(
+    withBlocks(
+      '```luau\nlocal a = 1 -- [!code highlight]\nlocal b = 2 -- [!code ++]\n```\n\n```nope\nplain words\n```',
+    ),
+    'a',
+  );
+  expect(html).toContain('class="line highlighted"');
+  expect(html).toContain('class="line diff add"');
+  expect(html).not.toContain('[!code');
+  expect(html).toContain('plain words');
 });
 
 test('all five GFM alerts become callouts and no marker text is left', async () => {

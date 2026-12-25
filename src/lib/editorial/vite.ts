@@ -5,7 +5,7 @@ import { compile } from '@mdx-js/mdx';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import type { Plugin } from 'vite';
 
-import { glauxCodePlugin } from '../glaux/mdx-options.ts';
+import { glauxCodeOptions } from '../glaux/mdx-options.ts';
 import { assetRange } from './asset-range.ts';
 import {
   loadContent,
@@ -67,8 +67,7 @@ export function editorialPlugin(contentRoot = path.resolve('content/editorial'))
       if (!entry) throw new Error('Unknown or unpublished editorial module');
       const options = await applyMdxPreset({
         remarkImageOptions: false,
-        rehypeCodeOptions: false,
-        rehypePlugins: [glauxCodePlugin],
+        rehypeCodeOptions: glauxCodeOptions,
         remarkHeadingOptions: { generateToc: true },
         remarkNpmOptions: false,
       })();
