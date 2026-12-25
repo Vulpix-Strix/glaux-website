@@ -77,3 +77,34 @@ test('the production MDX pipeline compiles published articles and emits only the
   expect(assets.length).toBe(1);
   expect(assets[0].fileName).toMatch(/^editorial-assets\/[a-f0-9]+-public.png$/);
 });
+
+test('asset references resolve in URLs and values, never in text or code', async () => {
+  // None of these files exist, so resolving any mention would fail the build.
+  const mentions = [
+    'Write asset:fixture/prose.png to use a file.',
+    'Inline `asset:fixture/inline.png` code.',
+    '```md\n![Shell](asset:fixture/fenced.png)\n```',
+    '<ArticleFigure src="asset:fixture/shell.png" alt="The asset:fixture/alt.png syntax" />',
+  ];
+  const references = [
+    '[Download](asset:fixture/shell.png#top)',
+    '![Reference][shell]\n\n[shell]: asset:fixture/shell.png',
+    '| Table |\n| --- |\n| ![Cell](asset:fixture/shell.png) |',
+    "<ImageGallery images={[{ src: 'asset:fixture/shell.png', alt: 'Expression' }]} />",
+    '<AnimatedClip poster={`asset:fixture/shell.png`} />',
+  ];
+  const output = await compiled(
+    writeTree(tempDir(), {
+      'en/blog/mentions.mdx':
+        '---\nid: fixture\ntitle: The asset:fixture/title.png syntax\ndescription: asset:fixture/description.png\nstatus: published\ndate: 2000-01-01\ncategories: [announcements]\ncover:\n  src: asset:fixture/shell.png\n  alt: Cover\n---\n\n' +
+        [...mentions, ...references].join('\n\n'),
+      'assets/fixture/shell.png': png(320, 240),
+    }),
+  );
+  const code = output.map((item) => (item.type === 'chunk' ? item.code : '')).join('\n');
+  for (const name of ['title', 'description', 'prose', 'inline', 'alt'])
+    expect(code).toContain(`asset:fixture/${name}.png`);
+  expect(code).not.toContain('asset:fixture/shell.png');
+  expect(code).toMatch(/\/editorial-assets\/[a-f0-9]+-shell\.png#top/);
+  expect(output.filter((item) => item.type === 'asset').length).toBe(1);
+});

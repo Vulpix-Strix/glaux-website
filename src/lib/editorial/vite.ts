@@ -7,7 +7,9 @@ import type { Plugin } from 'vite';
 
 import { glauxCodeOptions } from '../glaux/mdx-options.ts';
 import { assetRange } from './asset-range.ts';
+import { remarkAssetReferences } from './asset-references.ts';
 import {
+  assetResolver,
   loadContent,
   resolveContentAssets,
   type ContentAsset,
@@ -76,7 +78,11 @@ export function editorialPlugin(contentRoot = path.resolve('content/editorial'))
           { path: entry.file, value: entry.body },
           {
             ...options,
-            remarkPlugins: [...(options.remarkPlugins ?? []), [remarkAssetSize, assets]],
+            remarkPlugins: [
+              [remarkAssetReferences, assetResolver(entry.file, root, assets)],
+              ...(options.remarkPlugins ?? []),
+              [remarkAssetSize, assets],
+            ],
           },
         ),
       );

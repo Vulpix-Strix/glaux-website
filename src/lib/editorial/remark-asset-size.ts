@@ -37,7 +37,7 @@ const number = (name: string, value: number): MdxJsxAttribute => ({
 
 /**
  * Adds the pixel size read from local assets to Markdown images and `<ArticleFigure>`, unless the
- * author wrote explicit dimensions. Runs after `asset:` references became `/editorial-assets/` URLs.
+ * author wrote explicit dimensions. Runs after `remarkAssetReferences`.
  */
 export function remarkAssetSize(assets: Map<string, ContentAsset>) {
   return (tree: Root) => {

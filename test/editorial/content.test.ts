@@ -51,9 +51,10 @@ test('drafts are excluded before compilation and their exclusive assets are neve
   for (const entry of published) resolveContentAssets(entry, dir, assets);
   expect(assets.size).toBe(0);
   const draft = development.find((entry) => entry.article.status === 'draft')!;
-  const resolved = resolveContentAssets(draft, dir, assets);
-  expect(resolved.body).toMatch(/\/editorial-assets\/[a-f0-9]+-private.png/);
-  expect(assets.size).toBe(1);
+  resolveContentAssets(draft, dir, assets);
+  expect([...assets.keys()]).toStrictEqual([
+    expect.stringMatching(/^\/editorial-assets\/[a-f0-9]+-private\.png$/),
+  ]);
 });
 test('asset references are valid only inside an article folder and must exist', () => {
   const dir = writeTree(tempDir(), {
@@ -61,11 +62,19 @@ test('asset references are valid only inside an article folder and must exist', 
     'assets/example/a.png': 'A',
   });
   const [entry] = loadContent(dir, false);
-  const resolve = (body: string) => resolveContentAssets({ ...entry, body }, dir, new Map());
-  expect(resolve('asset:example/a.png').body).toMatch(/^\/editorial-assets\/[a-f0-9]+-a\.png$/);
-  expect(() => resolve('asset:example/../../secret.png')).toThrow(/invalid asset/);
-  expect(() => resolve('asset:a.png')).toThrow(/invalid asset/);
-  expect(() => resolve('asset:example/missing.png')).toThrow(/asset not found/);
+  const resolve = (body: string) => {
+    const assets = new Map();
+    resolveContentAssets({ ...entry, body }, dir, assets);
+    return [...assets.keys()];
+  };
+  expect(resolve('![A](asset:example/a.png)')).toStrictEqual([
+    expect.stringMatching(/^\/editorial-assets\/[a-f0-9]+-a\.png$/),
+  ]);
+  expect(() => resolve('![A](asset:example/../../secret.png)')).toThrow(/invalid asset/);
+  expect(() => resolve('<video src="asset:a.png" />')).toThrow(/invalid asset/);
+  expect(() => resolve("<X items={[{ src: 'asset:example/missing.png' }]} />")).toThrow(
+    /asset not found/,
+  );
 });
 test('publishing only needs status and date: references resolve to the same URLs', () => {
   const draft = frontmatter()
@@ -76,19 +85,18 @@ test('publishing only needs status and date: references resolve to the same URLs
     'assets/example/shell.png': 'SHELL',
   });
   const urls = () => {
-    const [entry] = loadContent(dir, true);
-    return resolveContentAssets(entry, dir, new Map()).body.match(
-      /\/editorial-assets\/\S+\.png/,
-    )?.[0];
+    const assets = new Map();
+    for (const entry of loadContent(dir, true)) resolveContentAssets(entry, dir, assets);
+    return [...assets.keys()];
   };
   const before = urls();
-  expect(before).toBeTruthy();
+  expect(before.length).toBe(1);
   writeFileSync(
     path.join(dir, 'en/blog/example.mdx'),
     draft.replace('status: draft\n', 'status: published\ndate: 2026-10-01\n'),
   );
   expect(loadContent(dir, false).length).toBe(1);
-  expect(urls()).toBe(before);
+  expect(urls()).toStrictEqual(before);
 });
 test('an asset shared with a published article is public even when a draft also uses it', () => {
   const dir = writeTree(tempDir(), {

@@ -6,8 +6,10 @@ import path from 'node:path';
 import { createProcessor } from '@mdx-js/mdx';
 import { toString } from 'mdast-util-to-string';
 import readingTime from 'reading-time';
+import remarkGfm from 'remark-gfm';
 import { parse } from 'yaml';
 
+import { assetUrl, remarkAssetReferences, type ResolveAsset } from './asset-references.ts';
 import { imageSize } from './image-size.ts';
 import {
   categories,
@@ -187,38 +189,55 @@ export function loadContent(root: string, development: boolean): ContentEntry[] 
   }
   return entries.filter(({ article }) => development || article.status === 'published');
 }
+/** Registers the file behind an `asset:` reference of the article in `file`. */
+export function assetResolver(
+  file: string,
+  root: string,
+  assets: Map<string, ContentAsset>,
+): ResolveAsset {
+  return (name) => {
+    if (!name.includes('/') || name.split('/').includes('..'))
+      throw new Error(`${file}: invalid asset reference ${name}`);
+    const source = path.join(root, 'assets', name);
+    if (!existsSync(source)) throw new Error(`${file}: asset not found: ${name}`);
+    const bytes = readFileSync(source);
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
+    const url = `/editorial-assets/${hash}-${path.basename(source)}`;
+    assets.set(url, { file: source, url, ...imageSize(bytes) });
+    return url;
+  };
+}
 /**
- * Resolves `asset:<article-id>/<file>` references anywhere in an article, in Markdown, JSX or
- * frontmatter. Only assets of articles that were loaded are registered, so files used only by
- * drafts never reach a production build.
+ * Registers every asset the article uses and resolves those of its frontmatter. The body keeps its
+ * references: `remarkAssetReferences` resolves them when it is compiled. Only loaded articles are
+ * registered, so files used only by drafts never reach a production build.
  */
 export function resolveContentAssets(
   entry: ContentEntry,
   root: string,
   assets: Map<string, ContentAsset>,
 ): ContentEntry {
-  function replace(source: string) {
-    return source.replace(/asset:([a-zA-Z0-9_./-]+)/g, (_, name: string) => {
-      if (!name.includes('/') || name.split('/').includes('..'))
-        throw new Error(`${entry.file}: invalid asset reference ${name}`);
-      const file = path.join(root, 'assets', name);
-      if (!existsSync(file)) throw new Error(`${entry.file}: asset not found: ${name}`);
-      const bytes = readFileSync(file);
-      const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 20);
-      const url = `/editorial-assets/${hash}-${path.basename(file)}`;
-      assets.set(url, { file, url, ...imageSize(bytes) });
-      return url;
-    });
-  }
-  const article = JSON.parse(replace(JSON.stringify(entry.article))) as Article;
-  // Explicit dimensions in the frontmatter win over the ones read from the file.
-  for (const key of ['cover', 'ogImage'] as const) {
-    const image = article[key];
-    const asset = image && assets.get(image.src);
-    if (image && asset) {
-      image.width ??= asset.width;
-      image.height ??= asset.height;
-    }
-  }
-  return { ...entry, body: replace(entry.body), article };
+  const resolve = assetResolver(entry.file, root, assets);
+  const processor = createProcessor({ remarkPlugins: [remarkGfm] });
+  remarkAssetReferences(resolve)(processor.parse(entry.body));
+  const resolveImage = <Image extends OgImage>(image: Image): Image => {
+    const src = assetUrl(image.src, resolve);
+    const asset = assets.get(src);
+    // Explicit dimensions in the frontmatter win over the ones read from the file.
+    return {
+      ...image,
+      src,
+      width: image.width ?? asset?.width,
+      height: image.height ?? asset?.height,
+    };
+  };
+  const { cover, ogImage } = entry.article;
+  return {
+    ...entry,
+    article: {
+      ...entry.article,
+      cover: cover && resolveImage(cover),
+      ogImage: ogImage && resolveImage(ogImage),
+    },
+  };
 }
