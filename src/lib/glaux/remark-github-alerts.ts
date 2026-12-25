@@ -11,6 +11,8 @@ const ALERTS = {
   CAUTION: { title: 'Caution', type: 'error' },
 } as const;
 
+export type AlertKind = Lowercase<keyof typeof ALERTS>;
+
 const MARKER = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*\n?/i;
 
 /**
@@ -38,6 +40,7 @@ export const remarkGithubAlerts: Plugin<[], Root> = () => (tree) => {
       name: 'Callout',
       attributes: [
         { type: 'mdxJsxAttribute', name: 'type', value: type },
+        { type: 'mdxJsxAttribute', name: 'alert', value: match[1].toLowerCase() },
         { type: 'mdxJsxAttribute', name: 'title', value: title },
       ],
       children,

@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { expect, test } from 'vitest';
 
+import { getMDXComponents } from '@/components/docs/mdx';
 import { syncDocs } from '@/lib/glaux/sync';
 
 import { fixtures, tempDir, writeTree } from '../support/files.ts';
@@ -54,6 +55,12 @@ test('all five GFM alerts become callouts and no marker text is left', async () 
   }
   expect(html).not.toMatch(/\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/);
   expect(html.match(/<blockquote/g)?.length).toBe(1);
+});
+
+test('each alert is tagged with its kind', async () => {
+  const html = await render(out, 'guide/index', 'en', getMDXComponents());
+  for (const kind of ['note', 'tip', 'important', 'warning', 'caution'])
+    expect(html).toContain(`data-kind="${kind}"`);
 });
 
 test('links are rewritten in the rendered page', async () => {

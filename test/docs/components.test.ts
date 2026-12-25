@@ -26,3 +26,13 @@ test('a figure is shown at twice its size where it fits, and one a phone shrinks
   expect(wide).toContain('<figcaption>Caption</figcaption>');
   expect(render('640')).toContain('width="640" height="10"');
 });
+
+test('a callout that is not an alert keeps its title, whatever it is', () => {
+  const { Callout } = getMDXComponents();
+  const html = renderToStaticMarkup(
+    createElement(Callout, { title: 'Warning', 'data-kind': 'note' } as never, 'Body'),
+  );
+  expect(html).toContain('data-kind="note"');
+  expect(html).toContain('>Warning<');
+  expect(html).not.toContain('gx-callout-title');
+});

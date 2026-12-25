@@ -2,11 +2,12 @@ import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Info, Lightbulb, MessageSquareWarning, OctagonAlert, TriangleAlert } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 
+import type { AlertKind } from '@/lib/glaux/remark-github-alerts';
 import { m } from '@/paraglide/messages';
 
 import { Figure } from './figure';
 
-const alerts: Record<string, { title: () => string; Icon: typeof Info }> = {
+const alerts: Record<AlertKind, { title: () => string; Icon: typeof Info }> = {
   note: { title: m.docs_alert_note, Icon: Info },
   tip: { title: m.docs_alert_tip, Icon: Lightbulb },
   important: { title: m.docs_alert_important, Icon: MessageSquareWarning },
@@ -14,20 +15,24 @@ const alerts: Record<string, { title: () => string; Icon: typeof Info }> = {
   caution: { title: m.docs_alert_caution, Icon: OctagonAlert },
 };
 
+type CalloutProps = Parameters<typeof defaultMdxComponents.Callout>[0] & {
+  /** Set by the alert plugin on the callouts it writes. */
+  alert?: AlertKind;
+};
+
 /**
- * Fumadocs' callout, tagged with its GFM alert name (Note, Tip, Important…) so each kind can be styled.
- * The English title the alert plugin writes is replaced with the one of the page language.
+ * Fumadocs' callout. A GFM alert is tagged with its kind so each one can be styled, and its
+ * English title is replaced with the one of the page language.
  */
-function Callout(props: Parameters<typeof defaultMdxComponents.Callout>[0]) {
-  const kind = typeof props.title === 'string' ? props.title.toLowerCase() : undefined;
-  const alert = kind ? alerts[kind] : undefined;
-  if (!alert) return <defaultMdxComponents.Callout data-kind={kind} {...props} />;
+function Callout({ alert: kind, ...props }: CalloutProps) {
+  if (!kind) return <defaultMdxComponents.Callout {...props} />;
+  const { title, Icon } = alerts[kind];
   return (
     <defaultMdxComponents.Callout
       data-kind={kind}
-      icon={<alert.Icon className="gx-callout-icon" aria-hidden="true" />}
+      icon={<Icon className="gx-callout-icon" aria-hidden="true" />}
       {...props}
-      title={<span className="gx-callout-title">{alert.title()}</span>}
+      title={<span className="gx-callout-title">{title()}</span>}
     />
   );
 }
