@@ -227,6 +227,14 @@ test('search returns only the version it is asked for, and the recommended one b
   await worker.request('/api/search?query=guide&locale=en&tag=v9.9.9', 400);
 });
 
+test('search in a language without documentation uses the default one, in the same version', async () => {
+  const search = async (locale: string): Promise<{ url: string }[]> =>
+    (await worker.request(`/api/search?query=alphaword&tag=v0.1.0&locale=${locale}`)).json();
+  const spanish = await search('es');
+  expect(spanish.length).toBeGreaterThan(0);
+  expect(spanish).toStrictEqual(await search('en'));
+});
+
 test('the version selector keeps the page and the language, else opens the start of the version', async () => {
   const removed = await html('/en/docs/v0.1.0/guide/removed');
   const options = [...removed.matchAll(/<option value="([^"]+)"[^>]*>(.*?)<\/option>/g)];

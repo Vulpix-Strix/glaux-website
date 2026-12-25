@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { createFromSource } from 'fumadocs-core/search/server';
 
 import { catalog, getSource, isVersion } from '@/lib/docs/source';
+import { defaultLanguage, isPublishedLanguage } from '@/lib/i18n';
 
 type SearchServer = ReturnType<typeof createFromSource>;
 const servers = new Map<string, SearchServer>();
@@ -25,6 +26,8 @@ export const Route = createFileRoute('/api/search')({
         const version = url.searchParams.get('tag') ?? catalog.default;
         if (!isVersion(version)) return new Response(null, { status: 400 });
         url.searchParams.delete('tag');
+        if (!isPublishedLanguage(url.searchParams.get('locale') ?? undefined))
+          url.searchParams.set('locale', defaultLanguage);
         return searchServer(version).GET(new Request(url, request));
       },
     },
