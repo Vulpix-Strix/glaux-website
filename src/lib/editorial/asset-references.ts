@@ -4,43 +4,59 @@ import { visit } from 'unist-util-visit';
 /** Turns the `<article-id>/<file>` of an `asset:` reference into its public URL. */
 export type ResolveAsset = (name: string) => string;
 
-// A reference is a whole URL or string value, never part of a sentence.
-const reference = /^asset:([^\s?#]*)([?#]\S*)?$/;
+/**
+ * Props and attributes that hold a URL, across the registered MDX components and plain HTML. Any
+ * other value is text. A component that takes a file under another name needs it listed here.
+ */
+const resourceFields = new Set(['src', 'srcSet', 'poster', 'href', 'url', 'typeDescriptionLink']);
 
+/** Resolves the value of a resource field. An `asset:` value must be a single, whole reference. */
 export function assetUrl(value: string, resolve: ResolveAsset) {
-  const match = reference.exec(value);
-  return match ? resolve(match[1]) + (match[2] ?? '') : value;
+  if (!value.startsWith('asset:')) return value;
+  const [, name, suffix = ''] = /^asset:([^?#]*)(.*)$/s.exec(value)!;
+  return resolve(name) + suffix;
 }
 
 interface EstreeNode {
   type?: string;
   value?: unknown;
   raw?: string;
+  key?: { name?: string; value?: unknown };
+  name?: { name?: unknown };
   expressions?: unknown[];
   quasis?: { value: { raw: string; cooked: string } }[];
 }
 
-// Rewrites the string literals of the JavaScript inside JSX attributes and `{}` expressions.
-function rewriteLiterals(value: unknown, resolve: ResolveAsset) {
+/**
+ * Rewrites the resource strings of the JavaScript inside JSX attributes and `{}` expressions.
+ * `field` is the closest object key or JSX attribute around the value.
+ */
+function rewriteLiterals(value: unknown, resolve: ResolveAsset, field?: string) {
   if (!value || typeof value !== 'object') return;
   const node = value as EstreeNode;
-  if (node.type === 'Literal' && typeof node.value === 'string') {
+  if (node.type === 'Property')
+    return rewriteLiterals(node.value, resolve, String(node.key?.name ?? node.key?.value));
+  if (node.type === 'JSXAttribute')
+    return rewriteLiterals(node.value, resolve, String(node.name?.name));
+  const isResource = field !== undefined && resourceFields.has(field);
+  if (isResource && node.type === 'Literal' && typeof node.value === 'string') {
     const url = assetUrl(node.value, resolve);
     if (url !== node.value) Object.assign(node, { value: url, raw: JSON.stringify(url) });
     return;
   }
-  if (node.type === 'TemplateLiteral' && node.expressions?.length === 0) {
-    const [quasi] = node.quasis!;
-    const url = assetUrl(quasi.value.cooked, resolve);
-    if (url !== quasi.value.cooked) quasi.value = { raw: url, cooked: url };
+  if (isResource && node.type === 'TemplateLiteral') {
+    // A placeholder is not a valid file name, so interpolated references are reported.
+    const text = node.quasis!.map((quasi) => quasi.value.cooked).join('${}');
+    const url = assetUrl(text, resolve);
+    if (url !== text) node.quasis![0].value = { raw: url, cooked: url };
     return;
   }
-  for (const child of Object.values(value)) rewriteLiterals(child, resolve);
+  for (const child of Object.values(value)) rewriteLiterals(child, resolve, field);
 }
 
 /**
- * Resolves `asset:` references in link and image URLs, JSX attributes and expressions. Prose and
- * code that mention the syntax are left as written.
+ * Resolves the `asset:` references of link and image URLs and of resource fields. Prose, code and
+ * text fields that mention the syntax are left as written.
  */
 export function remarkAssetReferences(resolve: ResolveAsset) {
   return (tree: Root) => {
@@ -51,9 +67,10 @@ export function remarkAssetReferences(resolve: ResolveAsset) {
         rewriteLiterals(node.data, resolve);
       } else if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
         for (const attribute of node.attributes) {
-          if (typeof attribute.value === 'string')
+          const field = attribute.type === 'mdxJsxAttribute' ? attribute.name : undefined;
+          if (typeof attribute.value !== 'string') rewriteLiterals(attribute, resolve, field);
+          else if (field && resourceFields.has(field))
             attribute.value = assetUrl(attribute.value, resolve);
-          else rewriteLiterals(attribute, resolve);
         }
       }
     });

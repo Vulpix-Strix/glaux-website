@@ -85,6 +85,8 @@ test('asset references resolve in URLs and values, never in text or code', async
     'Inline `asset:fixture/inline.png` code.',
     '```md\n![Shell](asset:fixture/fenced.png)\n```',
     '<ArticleFigure src="asset:fixture/shell.png" alt="The asset:fixture/alt.png syntax" />',
+    '<ArticleFigure src="asset:fixture/shell.png" alt="asset:fixture/alt-only.png" />',
+    "<ArticleGallery title=\"asset:fixture/gallery.png\" images={[{ src: 'asset:fixture/shell.png', alt: 'asset:fixture/nested-alt.png', caption: 'asset:fixture/my caption.png' }]} />",
   ];
   const references = [
     '[Download](asset:fixture/shell.png#top)',
@@ -92,6 +94,8 @@ test('asset references resolve in URLs and values, never in text or code', async
     '| Table |\n| --- |\n| ![Cell](asset:fixture/shell.png) |',
     "<ImageGallery images={[{ src: 'asset:fixture/shell.png', alt: 'Expression' }]} />",
     '<AnimatedClip poster={`asset:fixture/shell.png`} />',
+    '<video><source src="asset:fixture/shell.png?v=1#t=2" /></video>',
+    '<EventCard extra={<img src="asset:fixture/shell.png" alt={\'asset:fixture/jsx-alt.png\'} />} />',
   ];
   const output = await compiled(
     writeTree(tempDir(), {
@@ -102,8 +106,10 @@ test('asset references resolve in URLs and values, never in text or code', async
     }),
   );
   const code = output.map((item) => (item.type === 'chunk' ? item.code : '')).join('\n');
-  for (const name of ['title', 'description', 'prose', 'inline', 'alt'])
+  const literal = ['title', 'description', 'prose', 'inline', 'alt', 'alt-only', 'gallery'];
+  for (const name of [...literal, 'nested-alt', 'jsx-alt', 'my caption'])
     expect(code).toContain(`asset:fixture/${name}.png`);
+  expect(code).toMatch(/-shell\.png\?v=1#t=2/);
   expect(code).not.toContain('asset:fixture/shell.png');
   expect(code).toMatch(/\/editorial-assets\/[a-f0-9]+-shell\.png#top/);
   expect(output.filter((item) => item.type === 'asset').length).toBe(1);

@@ -124,3 +124,22 @@ test('drafts may leave the description empty, published articles may not', () =>
   writeFileSync(file, frontmatter().replace('description: Test fixture only', 'description: ""'));
   expect(() => parseContent(file, dir)).toThrow(/description/);
 });
+test('an invalid reference in a resource field names the article and the reference', () => {
+  const dir = writeTree(tempDir(), {
+    'en/blog/public.mdx': frontmatter(),
+    'assets/example/a.png': 'A',
+    'assets/example/my photo.png': 'B',
+  });
+  const [entry] = loadContent(dir, false);
+  for (const body of [
+    '<ArticleFigure src="asset:example/my photo.png" />',
+    "<ArticleGallery images={[{ src: 'asset:example/my photo.png' }]} />",
+    '![Alt](<asset:example/my photo.png>)',
+    '<ArticleVideo poster={`asset:example/my photo.png`} />',
+    "<ArticleVideo poster={`asset:example/${'a'}.png`} />",
+    "<ArticleFigure src={'asset:example/' + 'a.png'} />",
+  ])
+    expect(() => resolveContentAssets({ ...entry, body }, dir, new Map())).toThrow(
+      /public\.mdx: invalid asset reference asset:example\//,
+    );
+});

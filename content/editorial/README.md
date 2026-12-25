@@ -87,6 +87,8 @@ Always write a short `alt` text that describes the image. PNG, JPEG and WebP siz
 
 The reference `asset:<id>/<file>` never changes, so you do not edit it when you publish.
 
+References work in Markdown links and images, in the frontmatter `src` of `cover` and `ogImage`, and in the component properties that take a file or a URL, such as `src`, `poster` and `href`. Anywhere else, such as `alt` or `caption`, the text stays as written. File and folder names can use letters, numbers, `.`, `_` and `-`, with no spaces or accents.
+
 ## Cover and link preview
 
 The cover and the link preview are separate on purpose.

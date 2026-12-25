@@ -91,8 +91,9 @@ export function assetResolver(
   assets: Map<string, ContentAsset>,
 ): ResolveAsset {
   return (name) => {
-    if (!name.includes('/') || name.split('/').includes('..'))
-      throw new Error(`${file}: invalid asset reference ${name}`);
+    // At least a folder and a file, with names that need no escaping in a URL.
+    if (!/^[\w.-]+(?:\/[\w.-]+)+$/.test(name) || name.split('/').includes('..'))
+      throw new Error(`${file}: invalid asset reference asset:${name}`);
     const source = path.join(root, 'assets', name);
     if (!existsSync(source)) throw new Error(`${file}: asset not found: ${name}`);
     const bytes = readFileSync(source);
