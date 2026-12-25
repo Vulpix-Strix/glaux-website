@@ -3,13 +3,8 @@ import path from 'node:path';
 
 import { expect, test } from 'vitest';
 
-import {
-  DEVELOPMENT,
-  discoverVersions,
-  listReleases,
-  readCatalog,
-  syncVersions,
-} from '@/lib/glaux/versions';
+import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { discoverVersions, listReleases, readCatalog, syncVersions } from '@/lib/glaux/versions';
 
 import { digest, tempDir } from '../support/files.ts';
 import { gitRepository, github, release } from '../support/git.ts';

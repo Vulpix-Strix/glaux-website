@@ -1,8 +1,8 @@
 import {
   STABLE,
+  defaultVersion,
   latestRelease,
   type Catalog,
-  type Version,
   type VersionKind,
 } from '../glaux/catalog.ts';
 
@@ -54,12 +54,9 @@ export function resolveDocsPath(
     if (pages.has(first, rest)) return { kind: 'page', version: first, slugs: rest };
     return rest.length === 0 ? toPage(first, rest) : { kind: 'not-found' };
   }
-  if (first === STABLE) return toPage((latestRelease(catalog) ?? recommended(catalog)).id, rest);
+  if (first === STABLE) return toPage((latestRelease(catalog) ?? defaultVersion(catalog)).id, rest);
   return toPage(catalog.default, segments);
 }
-
-export const recommended = (catalog: Catalog): Version =>
-  catalog.versions.find((v) => v.id === catalog.default)!;
 
 export interface VersionOption {
   id: string;

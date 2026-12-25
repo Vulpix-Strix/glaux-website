@@ -27,3 +27,7 @@ export interface Catalog {
 /** The latest stable release, if there is one. */
 export const latestRelease = (catalog: Catalog): Version | undefined =>
   catalog.versions.find((v) => v.kind === 'release');
+
+/** The version the site recommends. */
+export const defaultVersion = (catalog: Catalog): Version =>
+  catalog.versions.find((v) => v.id === catalog.default)!;

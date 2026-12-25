@@ -8,10 +8,10 @@ import path from 'node:path';
 
 import { OUT_DIR, writeGlauxCredits } from '../src/lib/credits/generate.ts';
 import { fetchCredits } from '../src/lib/credits/glaux.ts';
+import { defaultVersion } from '../src/lib/glaux/catalog.ts';
 import { reusableCatalog } from '../src/lib/glaux/reuse.ts';
 import {
   GLAUX_REPOSITORY,
-  defaultVersion,
   discoverVersions,
   listReleases,
   syncVersions,

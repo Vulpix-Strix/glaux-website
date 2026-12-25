@@ -5,8 +5,9 @@ import { expect, test } from 'vitest';
 
 import { writeGlauxCredits } from '@/lib/credits/generate';
 import { GLAUX_FILES } from '@/lib/credits/glaux';
+import { DEVELOPMENT, type Catalog } from '@/lib/glaux/catalog';
 import { reusableCatalog } from '@/lib/glaux/reuse';
-import { DEVELOPMENT, syncVersions, type Catalog } from '@/lib/glaux/versions';
+import { syncVersions } from '@/lib/glaux/versions';
 
 import { tempDir, writeTree } from '../support/files.ts';
 import { gitRepository } from '../support/git.ts';

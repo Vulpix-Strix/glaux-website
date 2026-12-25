@@ -14,9 +14,6 @@ import { COMMIT, fetchDocs, git } from './checkout.ts';
 import { readManifest, type Manifest } from './manifest.ts';
 import { MARKER, syncDocs } from './sync.ts';
 
-export { DEVELOPMENT, STABLE };
-export type { Catalog, Version, VersionKind } from './catalog.ts';
-
 export const GLAUX_REPOSITORY = 'https://github.com/Vulpix-Strix/glaux.git';
 const DEVELOPMENT_BRANCH = 'main';
 /** The catalog, written next to the versions it lists. */
@@ -207,10 +204,6 @@ export function readCatalog(contentDir: string): Catalog {
       { cause: error },
     );
   }
-}
-
-export function defaultVersion(catalog: Catalog): Version {
-  return catalog.versions.find((v) => v.id === catalog.default)!;
 }
 
 export interface SyncedPage {

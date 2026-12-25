@@ -2,9 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { GLAUX_CREDITS_FILES, type GlauxSource } from '../credits/glaux.ts';
-import type { Catalog } from './catalog.ts';
+import { defaultVersion, type Catalog } from './catalog.ts';
 import { readManifest } from './manifest.ts';
-import { defaultVersion, readCatalog } from './versions.ts';
+import { readCatalog } from './versions.ts';
 
 /**
  * The catalog of the last sync, or `undefined` when the site has to be synced again. It is

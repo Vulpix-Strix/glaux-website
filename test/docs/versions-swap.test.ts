@@ -4,7 +4,8 @@ import path from 'node:path';
 
 import { expect, test, vi } from 'vitest';
 
-import { DEVELOPMENT, syncVersions } from '@/lib/glaux/versions';
+import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { syncVersions } from '@/lib/glaux/versions';
 
 import { digest, tempDir } from '../support/files.ts';
 import { gitRepository } from '../support/git.ts';

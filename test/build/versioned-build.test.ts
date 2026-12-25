@@ -12,7 +12,8 @@ import path from 'node:path';
 
 import { afterAll, beforeAll, expect, test } from 'vitest';
 
-import { DEVELOPMENT, discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
+import { DEVELOPMENT } from '@/lib/glaux/catalog';
+import { discoverVersions, listReleases, syncVersions } from '@/lib/glaux/versions';
 import { m } from '@/paraglide/messages';
 
 import { fixtures, root, tempDir, writeTree } from '../support/files.ts';

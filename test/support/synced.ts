@@ -1,6 +1,7 @@
 import path from 'node:path';
 
-import { defaultVersion, readCatalog } from '@/lib/glaux/versions';
+import { defaultVersion } from '@/lib/glaux/catalog';
+import { readCatalog } from '@/lib/glaux/versions';
 
 import { root } from './files.ts';
 
