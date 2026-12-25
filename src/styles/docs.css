@@ -73,7 +73,7 @@
   padding: 0 6px;
   border: 1px dashed var(--gx-border-strong);
   border-radius: 999px;
-  font: 600 10px/16px var(--gx-sans);
+  font: 600 12px/16px var(--gx-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
