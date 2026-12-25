@@ -24,7 +24,7 @@ export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number
   if (texts === 'failed') {
     return (
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an error, not a result
-      <p className="gx-credits-status px-4 py-8 text-center" role="status">
+      <p className="px-4 py-8 text-center" role="status">
         {m.credits_libraries_texts_failed()}{' '}
         <button
           type="button"
@@ -42,7 +42,7 @@ export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number
   if (!texts)
     return (
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a loading message, not a result
-      <p className="gx-credits-status px-4 py-8 text-center" role="status">
+      <p className="px-4 py-8 text-center" role="status">
         {m.credits_libraries_texts_loading()}
       </p>
     );

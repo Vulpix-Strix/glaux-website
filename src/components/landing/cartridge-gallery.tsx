@@ -60,7 +60,7 @@ export function CartridgeGallery() {
               />
             </div>
             <div className="gx-game-body">
-              <div className="gx-tags flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="gx-tag gx-tag-gold">{m.landing_games_featured()}</span>
                 <span className="gx-tag">Luau</span>
                 <span className="gx-tag gx-tag-pink">{m.landing_games_genre()}</span>

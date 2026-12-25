@@ -38,8 +38,8 @@
   .gx-credits .gx-tag-orange {
     background: var(--gx-danger-subtle);
     color: var(--gx-danger-text);
-  } /* Fumadocs' theme toggle,
-drawn like the language switch next to it. */
+  }
+  /* Fumadocs' theme toggle, drawn like the language switch next to it. */
   .gx-credits [data-theme-toggle] {
     display: inline-flex;
     align-items: center;
@@ -65,7 +65,8 @@ drawn like the language switch next to it. */
   .gx-credits [data-theme-toggle] svg.bg-fd-accent {
     background: var(--gx-accent-subtle);
     color: var(--gx-text);
-  } /* Hero */
+  }
+  /* Hero */
   .gx-credits-crumbs ol {
     display: flex;
     flex-wrap: wrap;
@@ -129,8 +130,6 @@ drawn like the language switch next to it. */
     border-bottom: 2px dotted #7d7071;
     transform: translateY(-0.25em);
   }
-  /* Anchors */
-  /* Cards: people and art */
   .gx-credits summary {
     cursor: pointer;
     list-style: none;

@@ -45,7 +45,7 @@ export function LearningResources() {
               </li>
             ))}
           </ul>
-          <div className="gx-tags gx-categories flex flex-wrap items-center gap-2">
+          <div className="gx-categories flex flex-wrap items-center gap-2">
             {apiLinks.map(({ id, slug, tone }) => (
               <Link
                 to="/$lang/docs/$"

@@ -16,8 +16,7 @@
   .glaux-landing p + p {
     margin-top: 16px;
   }
-  .glaux-landing section[id],
-  .glaux-landing #credits {
+  .glaux-landing section[id] {
     scroll-margin-top: 24px;
   }
   .glaux-landing .gx-small {
@@ -58,7 +57,8 @@
     border: 2px solid var(--gx-border-strong);
     box-shadow: 4px 4px var(--gx-border);
     background: #181215;
-  } /*
+  }
+  /*
  * The shell capture is a 1448x1086 image whose text fills only its top-left corner.
  * Show that corner (1130x600) and let the browser smooth it: a nearest-neighbour
  * downscale of the whole image made the text unreadable.

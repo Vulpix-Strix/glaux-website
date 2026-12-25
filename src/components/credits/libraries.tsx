@@ -119,7 +119,7 @@ export function Libraries() {
           ))}
         </div>
 
-        <div className="gx-credits-toolbar my-6 flex flex-wrap items-center gap-4">
+        <div className="my-6 flex flex-wrap items-center gap-4">
           <div className="relative max-w-105 flex-[1_1_280px]">
             <label className="sr-only" htmlFor="credits-search">
               {m.credits_libraries_search_label()}
@@ -171,12 +171,12 @@ export function Libraries() {
           </p>
           {!files && (
             // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- a loading message, not a result
-            <p className="gx-credits-status px-4 py-8 text-center" role="status">
+            <p className="px-4 py-8 text-center" role="status">
               {m.credits_libraries_loading()}
             </p>
           )}
           {files === 'failed' && (
-            <p className="gx-credits-status px-4 py-8 text-center" role="alert">
+            <p className="px-4 py-8 text-center" role="alert">
               {m.credits_libraries_failed()}{' '}
               <button
                 type="button"
@@ -191,7 +191,7 @@ export function Libraries() {
             </p>
           )}
           {loaded && rows.length === 0 && (
-            <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
+            <div className="mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
               <h3>{m.credits_libraries_empty_title()}</h3>
               <p>{m.credits_libraries_empty_text()}</p>
             </div>
@@ -204,7 +204,7 @@ export function Libraries() {
             </ul>
           )}
           {rows.length > visible.length && (
-            <div className="gx-credits-more flex justify-center pt-4">
+            <div className="flex justify-center pt-4">
               <Button onClick={() => setShown(shown + NEXT_PAGE)}>
                 {m.credits_libraries_more({
                   count: Math.min(NEXT_PAGE, rows.length - visible.length),
@@ -244,7 +244,7 @@ function Row({ entry, source }: { entry: CreditEntry; source: TextsSource }) {
     <li>
       <details onToggle={(event) => event.currentTarget.open && setOpened(true)}>
         <summary className="gx-credits-row">
-          <span className="gx-credits-id flex min-w-0 flex-col">
+          <span className="flex min-w-0 flex-col">
             <span className="gx-credits-name">{entry.name}</span>
             {sub && <span className="gx-credits-sub">{sub}</span>}
           </span>

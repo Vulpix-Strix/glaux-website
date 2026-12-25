@@ -22,11 +22,7 @@ const artLooks: Record<string, { kind: ArtKind; tag: string }> = {
 
 export function Resources({ art }: { art: ArtEntry[] }) {
   return (
-    <section
-      className="gx-section gx-credits-resources"
-      id="resources"
-      aria-labelledby="resources-title"
-    >
+    <section className="gx-section" id="resources" aria-labelledby="resources-title">
       <Container>
         <p className="gx-eyebrow">{m.credits_resources_eyebrow()}</p>
         <h2 id="resources-title">{m.credits_resources_title()}</h2>
@@ -45,9 +41,9 @@ function ArtCard({ entry }: { entry: ArtEntry }) {
   const [opened, setOpened] = useState(false);
   const look = artLooks[entry.name];
   return (
-    <li className="gx-credits-art-card flex min-w-0 flex-col overflow-hidden rounded-lg border border-gx-border bg-gx-surface">
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-gx-border bg-gx-surface">
       <div
-        className="gx-credits-preview grid h-33 place-items-center border-b border-gx-border bg-[#181215] font-gx-pixel text-[54px] leading-none text-[#dff6f5]"
+        className="grid h-33 place-items-center border-b border-gx-border bg-[#181215] font-gx-pixel text-[54px] leading-none text-[#dff6f5]"
         aria-hidden="true"
       >
         {look?.kind === 'font' ? 'Aa' : Array.from(entry.name)[0]}

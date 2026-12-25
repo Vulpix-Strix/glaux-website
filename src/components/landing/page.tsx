@@ -30,7 +30,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
               <p className="gx-eyebrow">{m.landing_hero_eyebrow()}</p>
               <h1 id="hero-title">{m.landing_hero_title()}</h1>
               <p className="gx-lead">{m.landing_hero_lead()}</p>
-              <div className="gx-actions mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Action
                   href="#download"
                   primary
@@ -49,7 +49,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
                 </Action>
               </div>
               {lang === 'es' && <p className="gx-small mt-3">{m.landing_learn_docs_note()}</p>}
-              <div className="gx-hero-terminal mt-8 mb-3 max-w-90">
+              <div className="mt-8 mb-3 max-w-90">
                 <CodeBlock code={'> new my-game\n> run'} label="new my-game / run" terminal />
               </div>
               <p className="gx-small">{m.landing_hero_note()}</p>
@@ -94,7 +94,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
                 ))}
               </div>
             ) : (
-              <div className="gx-news-empty mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
+              <div className="mt-8 rounded-lg border border-dashed border-gx-border-strong bg-gx-surface p-10 phone-down:p-6">
                 <h3>{m.landing_news_empty()}</h3>
                 <p>{m.landing_news_text()}</p>
                 <div className="mt-6">
