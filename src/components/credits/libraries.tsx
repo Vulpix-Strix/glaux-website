@@ -121,7 +121,7 @@ export function Libraries() {
 
         <div className="gx-credits-toolbar my-6 flex flex-wrap items-center gap-4">
           <div className="gx-credits-search">
-            <label className="gx-sr" htmlFor="credits-search">
+            <label className="sr-only" htmlFor="credits-search">
               {m.credits_libraries_search_label()}
             </label>
             <Search size={16} />

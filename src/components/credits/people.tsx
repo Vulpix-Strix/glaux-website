@@ -16,7 +16,7 @@ export function People({ sections }: { sections: EditorialFile['sections'] }) {
   return (
     <section className="gx-section" id="people" aria-labelledby="people-title">
       <Container className="gx-wrap gx-credits-stack flex flex-col gap-14">
-        <h2 id="people-title" className="gx-sr">
+        <h2 id="people-title" className="sr-only">
           {m.credits_people_title()}
         </h2>
         {sections.map((section) => (

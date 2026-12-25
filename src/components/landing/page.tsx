@@ -2,6 +2,7 @@ import { articles } from 'virtual:editorial';
 
 import { ArticleCard } from '@/components/editorial/cards';
 import { Container } from '@/components/site/primitives';
+import { SkipLink } from '@/components/site/skip-link';
 import { articlesFor } from '@/lib/editorial/catalog';
 import { repositoryUrl } from '@/lib/landing/navigation';
 import { track } from '@/lib/posthog';
@@ -20,13 +21,11 @@ export function LandingPage({ lang }: { lang: Locale }) {
   const latestNews = articlesFor(articles, lang, 'news').slice(0, 3);
   return (
     <div className="glaux-landing" id="top">
-      <a className="gx-skip" href="#main">
-        {m.landing_skip()}
-      </a>
+      <SkipLink />
       <SiteHeader lang={lang} />
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="hero-title">
-          <Container className="gx-wrap gx-hero-grid relative grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-16 desktop-down:gap-8 tablet-down:grid-cols-1 tablet-down:gap-16 phone-down:gap-12">
+          <Container className="gx-wrap gx-hero-grid">
             <div>
               <p className="gx-eyebrow">{m.landing_hero_eyebrow()}</p>
               <h1 id="hero-title">{m.landing_hero_title()}</h1>

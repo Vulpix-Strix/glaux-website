@@ -24,7 +24,7 @@ export function DownloadOptions() {
               <p className="gx-small">{m.landing_get_binary()}</p>
               <Button className="min-h-12! px-6! text-base!" disabled>
                 {m.landing_get_unavailable()}
-                <span className="gx-sr">: {os}</span>
+                <span className="sr-only">: {os}</span>
               </Button>
             </article>
           ))}

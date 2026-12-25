@@ -116,22 +116,6 @@
   --color-fd-success: var(--gx-success);
   --color-fd-idea: var(--gx-warning);
 }
-
-.gx-wordmark {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 4px;
-  font: 400 27px/27px var(--gx-pixel);
-  color: var(--gx-text);
-  flex-shrink: 0;
-}
-
-.gx-wordmark-cursor {
-  width: 9px;
-  height: 18px;
-  margin-bottom: 1px;
-  background: var(--gx-accent);
-}
 /* Utilities resolve against the surface, so docs and editorial share light/dark tokens. */
 @theme inline {
   --color-gx-bg: var(--gx-bg);

@@ -1,0 +1,151 @@
+/* Page chrome shared by the landing and the credits page. */
+@layer components {
+  :is(.glaux-landing, .gx-credits) {
+    background: var(--gx-bg);
+    color: var(--gx-text);
+    font: 400 16px/26px var(--gx-sans);
+    -webkit-font-smoothing: antialiased;
+    width: 100%;
+    overflow-x: clip;
+  }
+  :is(.glaux-landing, .gx-credits) :focus-visible {
+    outline: 2px solid var(--gx-focus);
+    outline-offset: 4px;
+  }
+  :is(.glaux-landing, .gx-credits) h1 {
+    font: 400 72px/1 var(--gx-pixel);
+    margin-bottom: 24px;
+    text-wrap: balance;
+  }
+  :is(.glaux-landing, .gx-credits) main h2 {
+    font: 700 40px/44px var(--gx-sans);
+    letter-spacing: -0.02em;
+    max-width: 21ch;
+    margin-bottom: 20px;
+    text-wrap: balance;
+  }
+  :is(.glaux-landing, .gx-credits) p {
+    color: var(--gx-muted);
+  }
+  :is(.glaux-landing, .gx-credits) a {
+    text-decoration: none;
+  }
+  :is(.glaux-landing, .gx-credits) .gx-eyebrow {
+    font: 400 18px/24px var(--gx-pixel);
+    text-transform: uppercase;
+    color: var(--gx-accent);
+    margin-bottom: 16px;
+  }
+  :is(.glaux-landing, .gx-credits) .gx-lead {
+    font-size: 18px;
+    line-height: 30px;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+  .gx-section {
+    padding: 112px 0;
+    position: relative;
+  }
+  .gx-hero {
+    position: relative;
+    padding: 72px 0 112px;
+  }
+  .gx-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--gx-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--gx-border) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: -1px -1px;
+    mask-image: linear-gradient(#000, transparent 85%);
+  }
+  .gx-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 64px;
+  }
+  .gx-frame {
+    border: 8px solid #302c2e;
+    outline: 1px solid var(--gx-border-strong);
+    box-shadow: 4px 4px 0 var(--gx-border);
+    background: #181215;
+  }
+  .gx-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    background: #364043;
+    color: #8aebf1;
+    font: 600 12px/16px var(--gx-sans);
+    border-radius: 999px;
+  }
+  .gx-tag-gold {
+    background: #473721;
+    color: #f4b41b;
+  }
+  .gx-tag-pink {
+    background: #49363a;
+    color: #ffaeb6;
+  }
+  .gx-tag-lime {
+    background: #3d3c26;
+    color: #b6d53c;
+  }
+  .gx-tag-violet {
+    background: #413342;
+    color: #cc9ae7;
+  }
+  .gx-tag-orange {
+    background: #47332b;
+    color: #f79a5d;
+  }
+
+  @media (max-width: 1100px) {
+    .gx-hero-grid {
+      gap: 32px;
+    }
+    .glaux-landing h1 {
+      font-size: 60px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .gx-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 64px;
+    }
+    .gx-hero-grid > div:first-child {
+      max-width: 640px;
+    }
+    .gx-section {
+      padding: 80px 0;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .gx-hero-grid {
+      gap: 48px;
+    }
+    .gx-section {
+      padding: 64px 0;
+    }
+    :is(.glaux-landing, .gx-credits) h1 {
+      font-size: 45px;
+      line-height: 48px;
+    }
+    :is(.glaux-landing, .gx-credits) main h2 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+    .gx-hero {
+      padding: 48px 0 64px;
+    }
+  }
+}

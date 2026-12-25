@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { SiteFooter, SiteHeader } from '@/components/landing/navigation';
 import { Container } from '@/components/site/primitives';
+import { SkipLink } from '@/components/site/skip-link';
 import { SiteThemeSwitch } from '@/components/site/theme-switch';
 import { useSurfaceTheme } from '@/components/site/use-surface-theme';
 import type { EditorialFile } from '@/lib/credits/data';
@@ -20,15 +21,13 @@ export function CreditsPage({ lang, editorial }: { lang: Locale; editorial: Edit
   const current = useCurrentSection();
   return (
     <div className="glaux-theme gx-credits" id="top">
-      <a className="gx-skip" href="#main">
-        {m.landing_skip()}
-      </a>
+      <SkipLink />
       <SiteHeader lang={lang} page={PAGE}>
         <SiteThemeSwitch />
       </SiteHeader>
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="credits-title">
-          <Container className="gx-wrap gx-hero-grid relative grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-16 desktop-down:gap-8 tablet-down:grid-cols-1 tablet-down:gap-16 phone-down:gap-12">
+          <Container className="gx-wrap gx-hero-grid">
             <div>
               <nav className="gx-credits-crumbs" aria-label={m.credits_breadcrumb()}>
                 <ol>

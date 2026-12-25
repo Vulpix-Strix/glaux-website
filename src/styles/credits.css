@@ -1,69 +1,10 @@
 @layer components {
-  .gx-credits {
-    background: var(--gx-bg);
-    color: var(--gx-text);
-    font: 400 16px/26px var(--gx-sans);
-    -webkit-font-smoothing: antialiased;
-    width: 100%;
-    overflow-x: clip;
-  }
-  .gx-credits *,
-  .gx-credits *::before,
-  .gx-credits *::after {
-    box-sizing: border-box;
-  }
-  .gx-credits :focus-visible {
-    outline: 2px solid var(--gx-focus);
-    outline-offset: 4px;
-  }
-  .gx-credits h1,
-  .gx-credits h2,
-  .gx-credits h3,
-  .gx-credits p,
-  .gx-credits figure,
-  .gx-credits dl,
-  .gx-credits dd {
-    margin: 0;
-  }
-  .gx-credits h1 {
-    font: 400 72px/1 var(--gx-pixel);
-    margin-bottom: 24px;
-    text-wrap: balance;
-  }
-  .gx-credits main h2 {
-    font: 700 40px/44px var(--gx-sans);
-    letter-spacing: -0.02em;
-    max-width: 21ch;
-    margin-bottom: 20px;
-    text-wrap: balance;
-  }
   .gx-credits h3 {
     font: 650 20px/28px var(--gx-sans);
     margin-bottom: 8px;
   }
-  .gx-credits p {
-    color: var(--gx-muted);
-  }
-  .gx-credits a {
-    text-decoration: none;
-  }
-  .gx-credits button {
-    font-family: inherit;
-  }
   .gx-credits section[id] {
     scroll-margin-top: 56px;
-  }
-  .gx-credits .gx-eyebrow {
-    font: 400 18px/24px var(--gx-pixel);
-    text-transform: uppercase;
-    color: var(--gx-accent);
-    margin-bottom: 16px;
-  }
-  .gx-credits .gx-lead {
-    font-size: 18px;
-    line-height: 30px;
-    max-width: 60ch;
-    text-wrap: pretty;
   }
   .gx-credits .gx-small {
     font-size: 13px;
@@ -545,14 +486,6 @@ drawn like the language switch next to it. */
   @media (max-width: 600px) {
     .gx-credits .gx-section {
       padding: 56px 0;
-    }
-    .gx-credits h1 {
-      font-size: 45px;
-      line-height: 48px;
-    }
-    .gx-credits main h2 {
-      font-size: 30px;
-      line-height: 36px;
     }
     .gx-credits-anchors .gx-wrap {
       gap: 20px;

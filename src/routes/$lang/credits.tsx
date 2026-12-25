@@ -7,7 +7,7 @@ import { m } from '@/paraglide/messages';
 import { isLocale } from '@/paraglide/runtime';
 
 import creditsCss from '@/styles/credits.css?url';
-import landingCss from '@/styles/landing.css?url';
+import surfacesCss from '@/styles/surfaces.css?url';
 
 export const Route = createFileRoute('/$lang/credits')({
   component: Credits,
@@ -21,7 +21,7 @@ export const Route = createFileRoute('/$lang/credits')({
       ...head,
       links: [
         ...head.links,
-        { rel: 'stylesheet', href: landingCss },
+        { rel: 'stylesheet', href: surfacesCss },
         { rel: 'stylesheet', href: creditsCss },
       ],
     };
