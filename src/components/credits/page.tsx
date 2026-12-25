@@ -23,7 +23,7 @@ export function CreditsPage({ lang, editorial }: { lang: Locale; editorial: Edit
     <div className="glaux-theme gx-credits" id="top">
       <SkipLink />
       <SiteHeader lang={lang} page={PAGE}>
-        <SiteThemeSwitch />
+        <SiteThemeSwitch variant="credits" />
       </SiteHeader>
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="credits-title">

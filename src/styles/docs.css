@@ -78,8 +78,7 @@
   text-transform: uppercase;
 }
 
-.gx-docs-seg,
-.gx-docs-end [data-theme-toggle] {
+.gx-docs-seg {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--gx-border-strong);
@@ -112,29 +111,6 @@
 }
 
 .gx-docs-seg [aria-current='page'] {
-  background: var(--gx-accent-subtle);
-  color: var(--gx-text);
-}
-
-/* Fumadocs' theme toggle: two icons, the active one is filled. */
-.gx-docs-end [data-theme-toggle] {
-  gap: 0;
-}
-
-.gx-docs-end [data-theme-toggle] svg {
-  width: 38px;
-  height: 38px;
-  padding: 10px;
-  border-radius: 0;
-  color: var(--gx-muted);
-  background: transparent;
-}
-
-.gx-docs-end [data-theme-toggle] svg:first-child {
-  border-right: 1px solid var(--gx-border);
-}
-
-.gx-docs-end [data-theme-toggle] svg.bg-fd-accent {
   background: var(--gx-accent-subtle);
   color: var(--gx-text);
 }

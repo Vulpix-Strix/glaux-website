@@ -39,33 +39,6 @@
     background: var(--gx-danger-subtle);
     color: var(--gx-danger-text);
   }
-  /* Fumadocs' theme toggle, drawn like the language switch next to it. */
-  .gx-credits [data-theme-toggle] {
-    display: inline-flex;
-    align-items: center;
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
-    border: 1px solid var(--gx-border-strong);
-    border-radius: 4px;
-    background: transparent;
-    cursor: pointer;
-  }
-  .gx-credits [data-theme-toggle] svg {
-    width: 44px;
-    height: 44px;
-    padding: 12px;
-    border-radius: 0;
-    color: var(--gx-muted);
-    background: transparent;
-  }
-  .gx-credits [data-theme-toggle] svg:first-child {
-    border-right: 1px solid var(--gx-border);
-  }
-  .gx-credits [data-theme-toggle] svg.bg-fd-accent {
-    background: var(--gx-accent-subtle);
-    color: var(--gx-text);
-  }
   /* Hero */
   .gx-credits-crumbs ol {
     display: flex;

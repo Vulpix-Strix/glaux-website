@@ -24,7 +24,7 @@ export function EditorialShell({
     >
       <SkipLink />
       <SiteHeader lang={lang} page={page} languagePaths={languagePaths}>
-        <SiteThemeSwitch />
+        <SiteThemeSwitch variant="editorial" />
       </SiteHeader>
       {children}
       <SiteFooter lang={lang} page={page} />

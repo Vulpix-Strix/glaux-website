@@ -5,6 +5,7 @@ import type { ComponentProps } from 'react';
 
 import { Wordmark } from '@/components/brand/wordmark';
 import { LanguageLink } from '@/components/landing/navigation';
+import { SiteThemeSwitch } from '@/components/site/theme-switch';
 import { track } from '@/lib/posthog';
 import { downloadUrl, repositoryUrl, siteLinks } from '@/lib/site-nav';
 import { m } from '@/paraglide/messages';
@@ -34,7 +35,6 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
   const { slots } = useDocsLayout();
   const SidebarTrigger = slots.sidebar.trigger;
   const SearchTrigger = slots.searchTrigger ? slots.searchTrigger.sm : null;
-  const ThemeSwitch = slots.themeSwitch || null;
   const NavTitle = slots.navTitle;
   // Within the manual, Docs opens the start of the version being read.
   const [version] = (useParams({ strict: false })._splat ?? '').split('/');
@@ -86,7 +86,7 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
             <LanguageLink language="en" current="en" label="EN" />
             <LanguageLink language="es" current="en" label="ES" />
           </div>
-          {ThemeSwitch && <ThemeSwitch />}
+          <SiteThemeSwitch variant="docs" />
           <a
             className="gx-docs-iconbtn gx-docs-github"
             href={repositoryUrl}
