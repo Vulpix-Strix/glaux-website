@@ -145,7 +145,12 @@ export function Libraries() {
           </fieldset>
         </div>
 
-        <div role="tabpanel" id="credits-panel" aria-labelledby={`credits-tab-${tab}`}>
+        <div
+          role="tabpanel"
+          id="credits-panel"
+          aria-labelledby={`credits-tab-${tab}`}
+          tabIndex={-1}
+        >
           <p className="mb-3 min-h-5 text-[13px]/5" aria-live="polite">
             {loaded && m.credits_libraries_summary({ shown: visible.length, total: rows.length })}
           </p>
@@ -158,7 +163,15 @@ export function Libraries() {
           {files === 'failed' && (
             <p className="px-4 py-8 text-center" role="alert">
               {m.credits_libraries_failed()}{' '}
-              <button type="button" className="gx-credits-link" onClick={retry}>
+              <button
+                type="button"
+                className="gx-credits-link"
+                onClick={(event) => {
+                  // The button goes away while loading, so the focus stays on its panel.
+                  event.currentTarget.closest<HTMLElement>('[role="tabpanel"]')?.focus();
+                  retry();
+                }}
+              >
                 {m.credits_libraries_retry()}
               </button>
             </p>

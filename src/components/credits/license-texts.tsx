@@ -29,7 +29,9 @@ export function LicenseTexts({ source, ids }: { source: TextsSource; ids: number
         <button
           type="button"
           className="gx-credits-link"
-          onClick={() => {
+          onClick={(event) => {
+            // The button goes away while loading, so the focus returns to what opened the texts.
+            event.currentTarget.closest('details')?.querySelector('summary')?.focus();
             setTexts(null);
             setAttempt(attempt + 1);
           }}
