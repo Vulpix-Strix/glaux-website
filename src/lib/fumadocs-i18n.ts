@@ -39,10 +39,6 @@ const strings = (locale: Locale) => {
       { query: '{query}' },
       options,
     ),
-    'Page Not Found(404 not found page)': m.fumadocs_not_found_title({}, options),
-    'The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.(404 not found page)':
-      m.fumadocs_not_found_text({}, options),
-    'Back to Home(404 not found page)': m.fumadocs_not_found_home({}, options),
     'Toggle Menu(home layout header)(aria-label)': m.fumadocs_toggle_menu({}, options),
     'Choose a language(language switcher)': m.fumadocs_choose_language({}, options),
   };

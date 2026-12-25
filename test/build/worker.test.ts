@@ -190,7 +190,9 @@ test('Open Graph images are served as PNG', async () => {
 
 test('the not found page is translated', async () => {
   const response = await worker.request('/es/unknown', 404);
-  expect(await response.text()).toContain(m.fumadocs_not_found_title({}, { locale: 'es' }));
+  const body = await response.text();
+  expect(body).toContain(m.not_found_title({}, { locale: 'es' }));
+  expect(body).toContain('href="/es"');
 });
 
 test('unknown pages, versions and languages are not found', async () => {
