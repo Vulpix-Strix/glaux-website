@@ -1,4 +1,5 @@
-import { Link } from '@tanstack/react-router';
+import { createLink, Link } from '@tanstack/react-router';
+import type { ComponentPropsWithRef } from 'react';
 
 import { buttonClasses } from '@/components/site/primitives';
 import { validateArticleSearch, type ArticleSearch } from '@/lib/editorial/catalog';
@@ -37,6 +38,16 @@ export function ArticleSearchForm({ search }: { search: ArticleSearch }) {
   );
 }
 
+// The router marks any link to the current URL as `aria-current="page"`, which here belongs to the
+// pagination. An active filter is current in the plain sense.
+const FilterLink = createLink(
+  ({ selected, children, ...props }: ComponentPropsWithRef<'a'> & { selected: boolean }) => (
+    <a {...props} aria-current={selected ? 'true' : undefined}>
+      {children}
+    </a>
+  ),
+);
+
 /** Links to the topics the section has articles about, with how many there are of each. */
 export function CategoryFilter({
   lang,
@@ -55,19 +66,19 @@ export function CategoryFilter({
   return (
     <nav aria-label={m.editorial_categories()} className="mb-10 flex flex-wrap gap-2">
       {filters.map(({ category, count }) => (
-        <Link
+        <FilterLink
           key={category}
           to={`/$lang/${section}`}
           params={{ lang }}
           search={validateArticleSearch({ q: search.q, category, page: 1 })}
           // A partial match would also mark links whose search is a subset of the URL.
           activeOptions={{ exact: true }}
-          aria-current={search.category === category ? 'page' : undefined}
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gx-border-strong px-4 text-sm font-semibold hover:bg-gx-hover aria-[current=page]:border-gx-accent aria-[current=page]:bg-gx-accent-subtle aria-[current=page]:shadow-[inset_0_0_0_1px_var(--gx-accent)]"
+          selected={search.category === category}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-gx-border-strong px-4 text-sm font-semibold hover:bg-gx-hover aria-[current=true]:border-gx-accent aria-[current=true]:bg-gx-accent-subtle aria-[current=true]:shadow-[inset_0_0_0_1px_var(--gx-accent)]"
         >
           {category ? m[`editorial_topics_${category}`]() : m.editorial_all()}
           <span className="text-gx-muted">{count}</span>
-        </Link>
+        </FilterLink>
       ))}
     </nav>
   );
