@@ -111,6 +111,7 @@
   "landing_get_binary": "Sin descarga de binarios disponible.",
   "landing_get_source": "Compila desde el código fuente",
   "landing_get_source_text": "Glaux es un proyecto en Rust. Con mise y los requisitos de compilación nativa instalados, estos comandos inician la consola.",
+  "landing_get_trust": "mise pide que confíes en un clon nuevo antes de usar su configuración. mise trust lo hace para el mise.toml de Glaux.",
   "landing_get_prerequisites": "Consulta el proyecto y los requisitos de compilación",
   "landing_get_browser": "En el navegador",
   "landing_get_browser_text": "La versión para navegador no está disponible. Por ahora, Glaux se ejecuta en escritorio.",

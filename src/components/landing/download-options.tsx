@@ -37,6 +37,7 @@ export function DownloadOptions() {
             <h3>{m.landing_get_source()}</h3>
             <p>{m.landing_get_source_text()}</p>
             <CodeBlock code={buildCommands} label={m.landing_get_source()} terminal />
+            <p className="gx-small mt-3">{m.landing_get_trust()}</p>
             <a
               className="gx-text-link"
               href={repositoryUrl}
