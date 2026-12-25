@@ -15,7 +15,7 @@ export interface TitleFit {
   truncated: boolean;
 }
 
-// With a cover the title shares the card with a 520 px screenshot; below this it is not worth it.
+// With a cover the title shares the card with a screenshot; below this size it is not worth it.
 const minSizeWithCover = 40;
 const step = 2;
 

@@ -90,16 +90,14 @@ const stripParens = (license: string) =>
 
 function cleanRepository(url: string | undefined): string | undefined {
   if (!url) return undefined;
-  const https = url
+  return url
     .replace(/^git\+/, '')
     .replace(/^git:\/\//, 'https://')
     .replace(/^ssh:\/\/git@/, 'https://')
     .replace(/^git@([^:]+):/, 'https://$1/')
     .replace(/\.git$/, '');
-  return https;
 }
 
-/** Joins the SBOM (what is installed, dev or runtime, direct or not) with where each package lives. */
 /** The parts of a CycloneDX component this reads. */
 interface SbomComponent {
   'bom-ref': string;
@@ -112,6 +110,7 @@ interface SbomComponent {
   externalReferences?: { type: string; url: string }[];
 }
 
+/** Joins the SBOM (what is installed, dev or runtime, direct or not) with where each package lives. */
 export function readComponents(sbomJson: string, licensesJson: string): Component[] {
   const sbom = JSON.parse(sbomJson);
   const root = sbom.metadata.component['bom-ref'];
