@@ -4,20 +4,6 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test } from 'vitest';
 
 import { getMDXComponents } from '@/components/docs/mdx';
-import { ScriptLanguageFold, ScriptLanguageToggle } from '@/components/docs/script-language';
-
-test('Rhai is not offered, so the toggle is hidden and Rhai samples stay folded', () => {
-  expect(renderToStaticMarkup(createElement(ScriptLanguageToggle))).toBe('');
-  const folded = renderToStaticMarkup(
-    createElement(ScriptLanguageFold, { language: 'rhai' }, 'let x = 1;'),
-  );
-  expect(folded).toMatch(
-    /<details[^>]*><summary>Show Rhai · experimental sample<\/summary>let x = 1;<\/details>/,
-  );
-  expect(
-    renderToStaticMarkup(createElement(ScriptLanguageFold, { language: 'luau' }, 'local x = 1')),
-  ).toBe('local x = 1');
-});
 
 test('a figure is shown at twice its size where it fits, and one a phone shrinks can be enlarged', () => {
   const { Figure } = getMDXComponents();

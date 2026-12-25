@@ -1,7 +1,6 @@
 import { DocsLayout as FumadocsLayout } from 'fumadocs-ui/layouts/docs';
 import { type ComponentProps } from 'react';
 
-import { ScriptLanguageToggle } from '@/components/docs/script-language';
 import { DocsTopbar, DrawerLinks, HomeLink } from '@/components/docs/topbar';
 import { VersionSelect } from '@/components/docs/version-select';
 import { useSurfaceTheme } from '@/components/site/use-surface-theme';
@@ -29,7 +28,6 @@ export function DocsLayout({
           <>
             <DrawerLinks />
             <VersionSelect version={version} versions={versions} pageTitle={pageTitle} />
-            <ScriptLanguageToggle />
           </>
         ),
       }}

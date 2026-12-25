@@ -5,21 +5,6 @@ import type { MDXComponents } from 'mdx/types';
 import { m } from '@/paraglide/messages';
 
 import { Figure } from './figure';
-import { ScriptLanguageFold, type PreProps, type ScriptLanguage } from './script-language';
-
-const isScriptLanguage = (value: unknown): value is ScriptLanguage =>
-  value === 'luau' || value === 'rhai';
-
-/** Fumadocs' code block; a Luau or Rhai sample also follows the reader's script language. */
-function Pre(props: PreProps) {
-  const block = defaultMdxComponents.pre(props);
-  const language = props['data-language'];
-  return isScriptLanguage(language) ? (
-    <ScriptLanguageFold language={language}>{block}</ScriptLanguageFold>
-  ) : (
-    block
-  );
-}
 
 const alerts: Record<string, { title: () => string; Icon: typeof Info }> = {
   note: { title: m.docs_alert_note, Icon: Info },
@@ -50,7 +35,6 @@ function Callout(props: Parameters<typeof defaultMdxComponents.Callout>[0]) {
 export function getMDXComponents(components?: MDXComponents) {
   return {
     ...defaultMdxComponents,
-    pre: Pre,
     Callout,
     Figure,
     ...components,

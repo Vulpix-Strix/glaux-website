@@ -32,13 +32,6 @@ const highlighter = createShikiHighlighter(
   { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
 );
 
-/** The page tells Luau and Rhai samples apart by this attribute. */
-const languageAttribute: ShikiTransformer = {
-  pre(node) {
-    node.properties['data-language'] = this.options.lang;
-  },
-};
-
 /**
  * Syntax highlighting shared by the imported manual and local editorial MDX. It replaces the
  * plugin of the Fumadocs preset, which `rehypeCodeOptions: false` turns off.
@@ -46,7 +39,7 @@ const languageAttribute: ShikiTransformer = {
 export const glauxCodePlugin: Pluggable = [
   rehypeCodeFromHighlighter,
   ({ transformers }: { transformers: ShikiTransformer[] }) =>
-    highlighter.override({ transformers: [...transformers, languageAttribute] }),
+    highlighter.override({ transformers }),
 ];
 
 /**
