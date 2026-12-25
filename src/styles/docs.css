@@ -15,7 +15,7 @@
   font-family: var(--gx-sans);
 }
 
-.glaux-theme :focus-visible {
+:is(.glaux-theme, body:has(.glaux-landing)) :focus-visible {
   outline: 2px solid var(--gx-focus);
   outline-offset: 2px;
 }
@@ -568,15 +568,15 @@
   border-color: var(--gx-border);
 }
 
-.glaux-theme [data-fd-search-dialog-input] {
+:is(.glaux-theme, body:has(.glaux-landing)) [data-fd-search-dialog-input] {
   font-family: var(--gx-sans);
 }
 
-.glaux-theme [data-fd-search-dialog-input]:focus-visible {
+:is(.glaux-theme, body:has(.glaux-landing)) [data-fd-search-dialog-input]:focus-visible {
   outline: none;
 }
 
-.glaux-theme :is(#fd-search-dialog-content, [data-ramka-content]) {
+:is(.glaux-theme, body:has(.glaux-landing)) :is(#fd-search-dialog-content, [data-ramka-content]) {
   border-color: var(--gx-border);
   border-radius: 8px;
   box-shadow:
@@ -584,7 +584,7 @@
     0 0 0 1px var(--gx-border);
 }
 
-.glaux-theme .bg-fd-overlay {
+:is(.glaux-theme, body:has(.glaux-landing)) .bg-fd-overlay {
   background: var(--gx-scrim);
 }
 

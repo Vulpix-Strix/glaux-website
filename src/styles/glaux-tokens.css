@@ -17,7 +17,12 @@
  * (always dark) or `.glaux-theme` (light, dark under `.dark`).
  */
 
+/*
+ * Fumadocs portals the search dialog to `body`, outside the landing's wrapper, so
+ * `body:has(.glaux-landing)` gives it the landing's palette.
+ */
 .glaux-landing,
+body:has(.glaux-landing),
 .glaux-theme {
   --gx-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
   --gx-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -26,6 +31,7 @@
 
 /* Dark palette. */
 .glaux-landing,
+body:has(.glaux-landing),
 .dark .glaux-theme {
   --gx-bg: #181215;
   --gx-surface: #261f22;
@@ -95,7 +101,8 @@
 }
 
 /* Fumadocs reads its own `--color-fd-*` tokens; point them at the Glaux ones inside the docs only. */
-.glaux-theme {
+.glaux-theme,
+body:has(.glaux-landing) {
   --color-fd-background: var(--gx-bg);
   --color-fd-foreground: var(--gx-text);
   --color-fd-muted: var(--gx-sunken);
