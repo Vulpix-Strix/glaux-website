@@ -45,7 +45,7 @@
     padding: 16px;
     text-align: center;
     border: 1px dashed var(--gx-border);
-    background: #181215;
+    background: var(--gx-screen);
     color: #a0938e;
     font: 400 13px/20px var(--gx-mono);
   }
@@ -56,7 +56,7 @@
     bottom: -56px;
     border: 2px solid var(--gx-border-strong);
     box-shadow: 4px 4px var(--gx-border);
-    background: #181215;
+    background: var(--gx-screen);
   }
   /*
  * The shell capture is a 1448x1086 image whose text fills only its top-left corner.
@@ -136,7 +136,7 @@
   }
   .glaux-landing .gx-code {
     background: #302c2e;
-    color: #dff6f5;
+    color: var(--gx-screen-text);
     border: 1px solid #473f40;
     border-radius: 8px;
     padding: 20px;
@@ -166,7 +166,7 @@
     user-select: none;
   }
   .glaux-landing .gx-terminal {
-    background: #120d0f;
+    background: var(--gx-screen-sunken);
   }
   .gx-syn-keyword {
     color: #ffaeb6;
@@ -300,7 +300,7 @@
   }
   .gx-stage {
     aspect-ratio: 4/3;
-    background: #120d0f;
+    background: var(--gx-screen-sunken);
     display: grid;
     place-items: center;
   }

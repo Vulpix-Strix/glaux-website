@@ -43,7 +43,7 @@ function ArtCard({ entry }: { entry: ArtEntry }) {
   return (
     <li className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-gx-border bg-gx-surface">
       <div
-        className="grid h-33 place-items-center border-b border-gx-border bg-[#181215] font-gx-pixel text-[54px] leading-none text-[#dff6f5]"
+        className="grid h-33 place-items-center border-b border-gx-border bg-gx-screen font-gx-pixel text-[54px] leading-none text-gx-screen-text"
         aria-hidden="true"
       >
         {look?.kind === 'font' ? 'Aa' : Array.from(entry.name)[0]}

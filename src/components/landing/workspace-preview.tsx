@@ -78,7 +78,7 @@ export function WorkspacePreview() {
           </div>
           <div className="grid min-w-0 gap-6">
             <Panel icon="sprites" title={m.landing_create_tabs_sprites()} detail="128×136">
-              <div className="flex gap-5 bg-[#181215] p-5 phone-down:gap-4 phone-down:p-4">
+              <div className="flex gap-5 bg-gx-screen p-5 phone-down:gap-4 phone-down:p-4">
                 <PixelImage
                   file="signal-lost-sprites.png"
                   alt={m.landing_alt_sprites()}
@@ -101,7 +101,7 @@ export function WorkspacePreview() {
               </div>
             </Panel>
             <Panel icon="code" title={m.landing_create_run()} detail="F5">
-              <div className="bg-[#181215] p-4">
+              <div className="bg-gx-screen p-4">
                 <div className="gx-frame">
                   <PixelImage
                     file="signal-lost-title.png"

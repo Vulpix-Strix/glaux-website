@@ -29,6 +29,16 @@ body:has(.glaux-landing),
   --gx-pixel: 'Pixel Code', ui-monospace, monospace;
 }
 
+/*
+ * Screens stay dark in both themes, like the console they show. Use `--gx-bg` and `--gx-text`
+ * for anything that follows the theme.
+ */
+:root {
+  --gx-screen: #181215;
+  --gx-screen-sunken: #120d0f;
+  --gx-screen-text: #dff6f5;
+}
+
 /* Dark palette. */
 .glaux-landing,
 body:has(.glaux-landing),
@@ -128,6 +138,8 @@ body:has(.glaux-landing) {
 /* Utilities resolve against the surface, so docs and editorial share light/dark tokens. */
 @theme inline {
   --color-gx-bg: var(--gx-bg);
+  --color-gx-screen: var(--gx-screen);
+  --color-gx-screen-text: var(--gx-screen-text);
   --color-gx-surface: var(--gx-surface);
   --color-gx-raised: var(--gx-raised);
   --color-gx-sunken: var(--gx-sunken);
