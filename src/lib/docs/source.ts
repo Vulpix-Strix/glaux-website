@@ -2,7 +2,6 @@ import path from 'node:path';
 
 import type { Node, Root } from 'fumadocs-core/page-tree';
 import { llms, loader } from 'fumadocs-core/source';
-import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { applyMdxPreset } from 'fumadocs-mdx/config';
 import { defineDocs } from 'fumadocs-mdx/macro';
 
@@ -32,7 +31,6 @@ const createSource = (version: string) =>
     source: versionSource(files, version),
     baseUrl: `/docs/${version}`,
     i18n,
-    plugins: [lucideIconsPlugin()],
   });
 type DocsSource = ReturnType<typeof createSource>;
 
