@@ -7,11 +7,11 @@ export const consoleFacts = [
   { id: 'audio', value: '4' },
 ] as const;
 
+// What `new <name>` creates.
 export const cartridgeFiles = [
   { id: 'manifest', name: 'cartridge.ron' },
   { id: 'entry', name: 'code/main.luau' },
-  { id: 'module', name: 'code/sheet.luau' },
   { id: 'sprites', name: 'sprites.bin' },
-  { id: 'palette', name: 'palette.bin' },
+  { id: 'attributes', name: 'objattr.bin' },
   { id: 'object_palettes', name: 'obp.bin' },
 ] as const;
