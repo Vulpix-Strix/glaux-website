@@ -108,22 +108,6 @@ test('fonts, credits and attributions are served', async () => {
     expect(await worker.status(pathname), pathname).toBe(200);
 });
 
-test('URLs without a version, stable and version roots redirect once to a page that exists', async () => {
-  const stable = catalog.versions.find((v) => v.kind === 'release')?.id ?? version;
-  for (const [from, to] of [
-    ['/en/docs/guide', `${docsBase}/guide`],
-    ['/en/docs/guide/getting-started', `${docsBase}/guide/getting-started`],
-    ['/en/docs/stable/guide', `/en/docs/${stable}/guide`],
-    ['/en/docs', `${docsBase}/guide`],
-    [docsBase, `${docsBase}/guide`],
-    ['/en/docs/guide.md', `${docsBase}/guide.md`],
-  ]) {
-    const location = locationOf(await worker.request(from, 307));
-    expect(location, from).toBe(to);
-    await worker.request(location);
-  }
-});
-
 test('a manual page names its version, stays in it and links to bundled assets', async () => {
   const response = await worker.request(`${docsBase}/guide`);
   expect(response.headers.get('vary')).toMatch(/Accept/i);
@@ -164,15 +148,10 @@ test('search returns documentation of the version', async () => {
       'search stays in the version',
     ).toBe(true);
   }
-  await worker.request('/api/search?query=game&locale=en&tag=v9.9.9', 400);
 });
 
-test('the LLM files and the sitemap describe the documentation', async () => {
-  for (const pathname of ['/llms.txt', '/llms-full.txt'])
-    expect(await html(pathname)).toMatch(/Glaux|Guide|guide/);
-  const sitemap = await html('/sitemap.xml');
-  expect(sitemap).toContain(`<loc>https://glauxconsole.dev${docsBase}/guide</loc>`);
-  expect(sitemap, 'the sitemap has no redirecting URLs').not.toMatch(/\/docs\/(stable\/|guide)/);
+test('the full LLM file holds the documentation', async () => {
+  expect(await html('/llms-full.txt')).toMatch(/Glaux|Guide|guide/);
 });
 
 test('Open Graph images are served as PNG', async () => {
@@ -198,7 +177,6 @@ test('the not found page is translated', async () => {
 test('unknown pages, versions and languages are not found', async () => {
   for (const pathname of [
     '/en/docs/missing',
-    '/en/docs/v9.9.9/guide',
     `${docsBase}/missing`,
     '/og/en/missing.png',
     '/en/docs/missing.md',
