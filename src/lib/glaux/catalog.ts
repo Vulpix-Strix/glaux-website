@@ -24,7 +24,6 @@ export interface Catalog {
   versions: Version[];
 }
 
-/** The latest stable release, if there is one. */
 export const latestRelease = (catalog: Catalog): Version | undefined =>
   catalog.versions.find((v) => v.kind === 'release');
 

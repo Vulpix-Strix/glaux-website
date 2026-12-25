@@ -1,4 +1,4 @@
-/* MDX and library-owned DOM need scoped typography and theme-aware controls. */
+/* MDX output and library elements that utility classes cannot reach. */
 .gx-editorial :where(button, a, input, summary):focus-visible {
   outline: 2px solid var(--gx-focus);
   outline-offset: 4px;
@@ -54,7 +54,7 @@
   }
 }
 
-/* Native progress internals require vendor selectors to preserve the pixel treatment. */
+/* The parts of a progress bar can only be styled through vendor selectors. */
 .gx-reading-progress {
   appearance: none;
   border: 1px solid var(--gx-border-strong);

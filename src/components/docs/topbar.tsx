@@ -108,7 +108,7 @@ export function DocsTopbar(props: ComponentProps<'header'>) {
   );
 }
 
-/** The bar's links for the navigation drawer, which replaces the bar's links on narrow screens. */
+/** The bar's links, shown in the navigation drawer on narrow screens. */
 export function DrawerLinks() {
   return (
     <nav

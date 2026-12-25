@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
 
-/** The pixel wordmark: "glaux" followed by the cyan cursor block. */
 export function Wordmark(props: ComponentProps<'span'>) {
   return (
     <span

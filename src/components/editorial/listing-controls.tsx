@@ -48,7 +48,6 @@ const FilterLink = createLink(
   ),
 );
 
-/** Links to the topics the section has articles about, with how many there are of each. */
 export function CategoryFilter({
   lang,
   section,

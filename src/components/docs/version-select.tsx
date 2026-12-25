@@ -21,7 +21,7 @@ const hints: Record<VersionKind, () => string> = {
   development: m.docs_version_hint_development,
 };
 
-/** Picks the documentation version. The page and language are kept when the version has the page. */
+/** The page and language are kept when the chosen version has the page. */
 export function VersionSelect({
   version,
   versions,

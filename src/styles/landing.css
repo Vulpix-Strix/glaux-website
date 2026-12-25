@@ -525,8 +525,7 @@
     .gx-signature {
       margin: -16px 0 0 20px;
     }
-    /* On phones the shell joins the flow under the frame,
-wide enough to read. */
+    /* On phones the shell joins the flow under the frame, wide enough to read. */
     .gx-hero-shell {
       position: relative;
       width: 86%;

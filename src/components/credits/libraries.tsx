@@ -29,7 +29,7 @@ const familyLabels = {
 const FIRST_PAGE = 12;
 const NEXT_PAGE = 24;
 
-/** The generated lists of libraries, fetched in the browser. `retry` asks for them again. */
+/** The generated lists of libraries, fetched in the browser. */
 function useCreditFiles() {
   const [files, setFiles] = useState<Files | 'failed' | null>(null);
   const [attempt, setAttempt] = useState(0);

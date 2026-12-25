@@ -45,7 +45,6 @@ export function renderSitemap(paths: string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 
-/** Writes `sitemap.xml` into the client build. */
 export function sitemap(): Plugin {
   let root = process.cwd();
   return {

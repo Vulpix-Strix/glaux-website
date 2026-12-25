@@ -39,7 +39,6 @@
     background: var(--gx-danger-subtle);
     color: var(--gx-danger-text);
   }
-  /* Hero */
   .gx-credits-crumbs ol {
     display: flex;
     flex-wrap: wrap;
@@ -131,7 +130,6 @@
     background: var(--gx-warning-subtle);
     color: var(--gx-warning-text);
   }
-  /* Libraries */
   .gx-credits-link {
     padding: 0;
     border: 0;
