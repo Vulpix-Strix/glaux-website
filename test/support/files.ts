@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import { inject } from 'vitest';
 
 export const root = path.resolve(import.meta.dirname, '../..');
 export const fixtures = path.join(root, 'test/fixtures/docs');
 
-export const tempDir = () => mkdtempSync(path.join(tmpdir(), 'glaux-website-'));
+export const tempDir = () => mkdtempSync(path.join(inject('tempRoot'), 'dir-'));
 
 export function writeTree(dir: string, files: Record<string, string | Buffer>): string {
   for (const [file, text] of Object.entries(files)) {

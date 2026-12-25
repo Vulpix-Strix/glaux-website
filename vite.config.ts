@@ -101,6 +101,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     test: {
+      globalSetup: 'test/support/temp.ts',
       // Its image viewer imports CSS, which only Vite can load.
       server: { deps: { inline: [/fumadocs-ui/] } },
     },

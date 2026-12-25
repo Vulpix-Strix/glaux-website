@@ -4,7 +4,6 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
-  rmSync,
   symlinkSync,
   writeFileSync,
 } from 'node:fs';
@@ -134,10 +133,7 @@ beforeAll(async () => {
   worker = await startWorker(project);
 }, 600_000);
 
-afterAll(async () => {
-  await worker?.stop();
-  if (project) rmSync(path.dirname(project), { recursive: true, force: true });
-});
+afterAll(() => worker?.stop());
 
 const html = async (pathname: string) => (await worker.request(pathname)).text();
 const location = async (pathname: string) =>
