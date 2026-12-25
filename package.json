@@ -17,7 +17,7 @@
     "glaux:sync": "node scripts/sync-glaux.ts",
     "credits:sync": "node scripts/sync-credits.ts",
     "credits:check": "node scripts/sync-credits.ts --check",
-    "predev": "pnpm glaux:sync --reuse",
+    "predev": "pnpm i18n:compile && pnpm glaux:sync --reuse",
     "prebuild": "pnpm glaux:sync --reuse",
     "test": "vitest run",
     "test:build": "vitest run test/build"
