@@ -26,8 +26,7 @@ export function EditorialListing({
   const { featured, recent, filtered } = listing;
   // Every article of a short section can be highlighted above, which leaves the archive empty.
   const hasArchive = listing.items.length > 0;
-  const showSidebar =
-    section === 'blog' && (hasArchive || published.some((article) => article.series));
+  const showSidebar = section === 'blog' && published.some((article) => article.series);
   const drafts = import.meta.env.DEV
     ? articles.filter(
         (article) =>
