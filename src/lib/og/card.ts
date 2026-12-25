@@ -176,20 +176,19 @@ function footer(entry: OgEntry, withCover: boolean): Node {
   );
 }
 
-function coverFrame(file: Uint8Array): Node {
+function coverFrame(file: Uint8Array, [width, height]: readonly [number, number]): Node {
   const corner = (position: Declarations): Node =>
     container({
       style: { position: 'absolute', width: 6, height: 6, background: colors.bg, ...position },
     });
-  const [width, height] = layout.cover.inner;
   return flex(
     {
       position: 'relative',
       flexShrink: 0,
       alignSelf: 'center',
       width: layout.cover.frame,
-      height: layout.cover.height,
-      padding: 4,
+      height: height + 2 * layout.cover.border,
+      padding: layout.cover.border,
       background: colors.borderStrong,
     },
     [
@@ -275,7 +274,7 @@ export function buildCard(entry: OgEntry, { titleSize, cover }: CardPlan): Node 
               ...(entry.subtitle
                 ? [
                     text(entry.subtitle, {
-                      maxWidth: 820,
+                      maxWidth: 900,
                       fontSize: 30,
                       lineHeight: `${subtitleLine}px`,
                       color: colors.muted,
@@ -288,7 +287,9 @@ export function buildCard(entry: OgEntry, { titleSize, cover }: CardPlan): Node 
           footer(entry, withCover),
         ],
       ),
-      ...(cover ? [coverFrame(cover)] : []),
+      ...(cover
+        ? [coverFrame(cover, entry.kind === 'landing' ? layout.cover.screen : layout.cover.article)]
+        : []),
     ],
   );
 }

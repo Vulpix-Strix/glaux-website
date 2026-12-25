@@ -57,7 +57,13 @@ export const layout = {
   footer: 44,
   footerGap: 40,
   bodyGap: 22,
-  cover: { frame: 520, height: 488, inner: [512, 480] as const },
+  cover: {
+    frame: 520,
+    border: 4,
+    article: [512, 480] as const,
+    // The landing shows a 320×240 screen, which a squarer frame would crop.
+    screen: [512, 384] as const,
+  },
 } as const;
 
 const inner = {
