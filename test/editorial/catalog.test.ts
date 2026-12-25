@@ -13,6 +13,7 @@ import {
 } from '@/lib/editorial/catalog';
 import { articleHead } from '@/lib/editorial/metadata';
 import type { Article } from '@/lib/editorial/model';
+import { m } from '@/paraglide/messages';
 
 function article(overrides: Partial<Article> = {}): Article {
   return {
@@ -82,6 +83,11 @@ test('RSS escapes XML and never includes drafts', () => {
   expect(xml).toMatch(/A &amp; &lt;B&gt;/);
   expect(xml).not.toMatch(/Private sentinel/);
   expect((xml.match(/<item>/g) ?? []).length).toBe(1);
+});
+test('RSS channels are described in their language', () => {
+  const xml = rssFeed([], 'es', 'news', 'https://glauxconsole.dev');
+  expect(xml).toContain(`<title>Glaux · ${m.editorial_news({}, { locale: 'es' })}</title>`);
+  expect(xml).toContain(m.editorial_news_lead({}, { locale: 'es' }));
 });
 test('search defaults do not introduce redirects on canonical list URLs', () => {
   expect(validateArticleSearch({})).toStrictEqual({});

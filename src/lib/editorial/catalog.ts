@@ -1,3 +1,4 @@
+import { m } from '../../paraglide/messages.js';
 import type { Locale } from '../../paraglide/runtime.js';
 import { articleUrl, type Article, type EditorialSection } from './model.ts';
 
@@ -103,5 +104,7 @@ export function rssFeed(
         `<item><title>${escapeXml(article.title)}</title><description>${escapeXml(article.description)}</description><link>${origin}${articleUrl(article)}</link><guid>${origin}${articleUrl(article)}</guid><pubDate>${new Date(`${article.date}T12:00:00Z`).toUTCString()}</pubDate></item>`,
     )
     .join('');
-  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Glaux ${section === 'blog' ? 'Blog' : 'News'}</title><link>${url}</link><description>Glaux ${section}</description><language>${lang}</language>${items}</channel></rss>`;
+  const title = `Glaux · ${m[`editorial_${section}`]({}, { locale: lang })}`;
+  const description = m[`editorial_${section}_lead`]({}, { locale: lang });
+  return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${escapeXml(title)}</title><link>${url}</link><description>${escapeXml(description)}</description><language>${lang}</language>${items}</channel></rss>`;
 }
