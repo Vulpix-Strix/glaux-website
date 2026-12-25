@@ -140,8 +140,8 @@ export function CodeBlock({
         {/* oxlint-disable react/no-array-index-key */}
         {code.split('\n').map((line, lineNumber) => (
           <span className="gx-code-line" key={lineNumber}>
-            {line.split(tokens).map((part, tokenIndex) => {
-              const kind = tokenClass(part);
+            {(terminal ? [line] : line.split(tokens)).map((part, tokenIndex) => {
+              const kind = terminal ? undefined : tokenClass(part);
               return kind ? (
                 <span className={`gx-syn-${kind}`} key={tokenIndex}>
                   {part}
