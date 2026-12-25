@@ -204,6 +204,8 @@ test('unknown pages, versions and languages are not found', async () => {
     '/es/docs/guide',
     '/es/docs/guide.md',
     '/es/og/guide/image.webp',
+    '/fr/news/rss.xml',
+    '/fr/blog/rss.xml',
     '/unknown',
   ])
     expect(await worker.status(pathname), pathname).toBe(404);
