@@ -26,7 +26,13 @@ export function MachineFacts() {
   );
 }
 
-const editorItems = [0, 1, 2, 3, 4] as const;
+const editorItems = [
+  m.landing_features_items_0,
+  m.landing_features_items_1,
+  m.landing_features_items_2,
+  m.landing_features_items_3,
+  m.landing_features_items_4,
+];
 
 const capabilities = [
   { id: 'sprites', icon: 'sprites' },
@@ -52,7 +58,7 @@ export function ConsoleOverview() {
             <p>{m.landing_features_editor_lead()}</p>
             <ul className="gx-feature-list">
               {editorItems.map((item) => (
-                <li key={item}>{m[`landing_features_items_${item}`]()}</li>
+                <li key={item()}>{item()}</li>
               ))}
             </ul>
           </div>

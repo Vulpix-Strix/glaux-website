@@ -52,6 +52,7 @@ export function SiteHeader({
   languagePaths?: Partial<Record<Locale, string>>;
 }) {
   const home = page ? `/${lang}` : '';
+  const [, section] = page.split('/');
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   return (
@@ -107,7 +108,7 @@ export function SiteHeader({
               languagePaths && !languagePaths[language] ? (
                 <a
                   key={language}
-                  href={`/${language}/${page.split('/')[1]}`}
+                  href={`/${language}/${section}`}
                   title={m.editorial_unavailable()}
                   className="inline-grid min-h-11 min-w-11 place-items-center text-[13px] text-gx-muted"
                 >
@@ -143,6 +144,8 @@ const footerNav =
 export function SiteFooter({ lang, page = '' }: { lang: Locale; page?: string }) {
   const home = page ? `/${lang}` : '';
   const otherLanguage = lang === 'en' ? 'es' : 'en';
+  // The other language may not have this article, so the switch links to its section.
+  const [, section, article] = page.split('/');
   return (
     <footer className="border-t border-gx-border bg-gx-sunken pt-16 pb-10 [&_a:hover]:text-gx-accent [&_a:hover]:underline">
       <Container>
@@ -230,8 +233,8 @@ export function SiteFooter({ lang, page = '' }: { lang: Locale; page?: string })
                   language={otherLanguage}
                   current={lang}
                   label={otherLanguage === 'es' ? 'Español' : 'English'}
-                  preserveHash={page.split('/').length <= 2}
-                  page={page.split('/').length > 2 ? `/${page.split('/')[1]}` : page}
+                  preserveHash={!article}
+                  page={article ? `/${section}` : page}
                 />
               </li>
             </ul>

@@ -11,29 +11,29 @@ import { CodeBlock, PixelImage, SectionHeading } from './primitives';
 // Existing cartridges in Glaux's examples/ directory, with their original assets.
 const examples = [
   {
-    id: 'loot',
+    description: m.landing_games_rows_loot,
     name: 'Loot Rain',
     directory: 'loot-rain',
     image: 'loot-rain-gameplay.png',
-    alt: 'loot',
+    alt: m.landing_alt_loot,
     width: 320,
     height: 240,
   },
   {
-    id: 'sprites',
+    description: m.landing_games_rows_sprites,
     name: 'Sprites',
     directory: 'sprites',
     image: 'micro-asset-pack.png',
-    alt: 'micro',
+    alt: m.landing_alt_micro,
     width: 64,
     height: 64,
   },
   {
-    id: 'palettes',
+    description: m.landing_games_rows_palettes,
     name: 'Palettes',
     directory: 'palettes',
     image: 'palettes-sprites.png',
-    alt: 'palettes',
+    alt: m.landing_alt_palettes,
     width: 48,
     height: 16,
   },
@@ -79,11 +79,11 @@ export function CartridgeGallery() {
           </article>
           <div className="grid min-w-0 gap-6">
             {examples.map((example) => (
-              <article className="gx-game-row" key={example.id}>
+              <article className="gx-game-row" key={example.directory}>
                 <div className="gx-stage">
                   <PixelImage
                     file={example.image}
-                    alt={m[`landing_alt_${example.alt}`]()}
+                    alt={example.alt()}
                     width={example.width}
                     height={example.height}
                     pending={m.landing_missing()}
@@ -98,7 +98,7 @@ export function CartridgeGallery() {
                       {example.name}
                     </a>
                   </h3>
-                  <p>{m[`landing_games_rows_${example.id}`]()}</p>
+                  <p>{example.description()}</p>
                 </div>
               </article>
             ))}
