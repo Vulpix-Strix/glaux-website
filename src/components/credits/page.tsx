@@ -27,7 +27,7 @@ export function CreditsPage({ lang, editorial }: { lang: Locale; editorial: Edit
       </SiteHeader>
       <main id="main" tabIndex={-1}>
         <section className="gx-hero" aria-labelledby="credits-title">
-          <Container className="gx-wrap gx-hero-grid">
+          <Container className="gx-hero-grid">
             <div>
               <nav className="gx-credits-crumbs" aria-label={m.credits_breadcrumb()}>
                 <ol>
@@ -43,10 +43,18 @@ export function CreditsPage({ lang, editorial }: { lang: Locale; editorial: Edit
             <CreditsRoll sections={editorial.sections} caption={m.credits_hero_figure()} />
           </Container>
         </section>
-        <nav className="gx-credits-anchors" aria-label={m.credits_nav_label()}>
-          <Container className="gx-wrap">
+        <nav
+          className="sticky top-0 z-20 border-y border-gx-border bg-gx-bg"
+          aria-label={m.credits_nav_label()}
+        >
+          <Container className="flex gap-7 overflow-x-auto phone-down:gap-5">
             {sectionIds.map((id) => (
-              <a key={id} href={`#${id}`} aria-current={current === id ? 'location' : undefined}>
+              <a
+                key={id}
+                href={`#${id}`}
+                aria-current={current === id ? 'location' : undefined}
+                className="inline-flex min-h-12 flex-none items-center border-b-2 border-transparent text-[14px] font-semibold text-gx-muted hover:border-gx-border-strong hover:text-gx-text aria-[current]:border-gx-accent aria-[current]:text-gx-text"
+              >
                 {m[`credits_nav_${id}`]()}
               </a>
             ))}
@@ -75,7 +83,7 @@ function CreditsRoll({
     )
     .join('. ');
   return (
-    <figure className="gx-credits-figure">
+    <figure className="w-full max-w-120 min-w-0 justify-self-end tablet-down:justify-self-start">
       <div className="gx-frame">
         {/* One picture made of animated text, so it is announced as a single image. */}
         {/* oxlint-disable-next-line jsx-a11y/prefer-tag-over-role */}
@@ -100,7 +108,7 @@ function CreditsRoll({
           ))}
         </div>
       </div>
-      <figcaption>{caption}</figcaption>
+      <figcaption className="mt-4 text-xs text-gx-muted">{caption}</figcaption>
     </figure>
   );
 }

@@ -12,26 +12,26 @@ const sectionTitles: Record<string, () => string> = {
   'Special Thanks': m.credits_people_sections_special_thanks,
 };
 
+const personCard =
+  'flex min-w-0 items-center gap-4 rounded-lg border border-gx-border bg-gx-surface p-6';
+
 export function People({ sections }: { sections: EditorialFile['sections'] }) {
   return (
     <section className="gx-section" id="people" aria-labelledby="people-title">
-      <Container className="gx-wrap gx-credits-stack flex flex-col gap-14">
+      <Container className="flex flex-col gap-14">
         <h2 id="people-title" className="sr-only">
           {m.credits_people_title()}
         </h2>
         {sections.map((section) => (
           <div key={section.title}>
             <p className="gx-eyebrow">{sectionTitles[section.title]?.() ?? section.title}</p>
-            <ul className="gx-credits-people m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4 p-0">
+            <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-4 p-0">
               {section.items.map((item) =>
                 item.type === 'message' ? (
-                  <li
-                    className="gx-credits-card gx-credits-featured min-w-0 rounded-lg border border-gx-border bg-gx-surface"
-                    key={item.text}
-                  >
-                    <Initial name={item.text} />
-                    <div>
-                      <h3>{item.text}</h3>
+                  <li className={personCard} key={item.text}>
+                    <Initial name={item.text} featured />
+                    <div className="grid min-w-0 justify-items-start gap-2">
+                      <h3 className="m-0 text-[27px] leading-8 wrap-anywhere">{item.text}</h3>
                       <Action href={repositoryUrl}>
                         {m.credits_people_repository()}
                         <ExternalLink size={16} />
@@ -39,13 +39,10 @@ export function People({ sections }: { sections: EditorialFile['sections'] }) {
                     </div>
                   </li>
                 ) : (
-                  <li
-                    className="gx-credits-card min-w-0 rounded-lg border border-gx-border bg-gx-surface"
-                    key={`${item.role}/${item.name}`}
-                  >
+                  <li className={personCard} key={`${item.role}/${item.name}`}>
                     <Initial name={item.name} />
-                    <div>
-                      <h3>{item.name}</h3>
+                    <div className="grid min-w-0 justify-items-start gap-2">
+                      <h3 className="m-0 wrap-anywhere">{item.name}</h3>
                       <span className="gx-tag">{item.role}</span>
                     </div>
                   </li>
@@ -59,9 +56,12 @@ export function People({ sections }: { sections: EditorialFile['sections'] }) {
   );
 }
 
-function Initial({ name }: { name: string }) {
+function Initial({ name, featured = false }: { name: string; featured?: boolean }) {
   return (
-    <span className="gx-credits-initial" aria-hidden="true">
+    <span
+      className={`grid flex-none place-items-center border border-gx-border bg-gx-sunken font-gx-pixel leading-none font-normal text-gx-accent uppercase ${featured ? 'size-24 text-[54px]' : 'size-18 text-[36px]'}`}
+      aria-hidden="true"
+    >
       {Array.from(name)[0]}
     </span>
   );

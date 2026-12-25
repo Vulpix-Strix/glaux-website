@@ -87,11 +87,11 @@ export function Libraries() {
 
   return (
     <section
-      className="gx-section gx-credits-libraries border-t border-gx-border bg-gx-sunken"
+      className="gx-section border-t border-gx-border bg-gx-sunken"
       id="libraries"
       aria-labelledby="libraries-title"
     >
-      <Container className="gx-wrap">
+      <Container>
         <p className="gx-eyebrow">{m.credits_libraries_eyebrow()}</p>
         <h2 id="libraries-title">{m.credits_libraries_title()}</h2>
         <p className="gx-lead">{m.credits_libraries_lead()}</p>
@@ -120,14 +120,18 @@ export function Libraries() {
         </div>
 
         <div className="gx-credits-toolbar my-6 flex flex-wrap items-center gap-4">
-          <div className="gx-credits-search">
+          <div className="relative max-w-105 flex-[1_1_280px]">
             <label className="sr-only" htmlFor="credits-search">
               {m.credits_libraries_search_label()}
             </label>
-            <Search size={16} />
+            <Search
+              size={16}
+              className="pointer-events-none absolute top-3.5 left-3 text-gx-muted"
+            />
             <input
               id="credits-search"
               type="search"
+              className="min-h-11 w-full rounded-gx border border-gx-border-strong bg-gx-surface pr-3 pl-10 text-[15px]/6 text-gx-text placeholder:text-gx-muted"
               value={query}
               placeholder={m.credits_libraries_search_placeholder()}
               onChange={(event) => {
@@ -162,7 +166,7 @@ export function Libraries() {
         </div>
 
         <div role="tabpanel" id="credits-panel" aria-labelledby={`credits-tab-${tab}`}>
-          <p className="gx-credits-summary" aria-live="polite">
+          <p className="mb-3 min-h-5 text-[13px]/5" aria-live="polite">
             {loaded && m.credits_libraries_summary({ shown: visible.length, total: rows.length })}
           </p>
           {!files && (
