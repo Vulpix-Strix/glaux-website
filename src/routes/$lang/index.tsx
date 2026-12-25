@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { LandingPage } from '@/components/landing/page';
 import { landingHead } from '@/lib/landing/metadata';
-import { isLocale } from '@/paraglide/runtime';
+import { toSiteLocale } from '@/lib/locale';
 
 import landingCss from '@/styles/landing.css?url';
 import surfacesCss from '@/styles/surfaces.css?url';
@@ -10,7 +10,7 @@ import surfacesCss from '@/styles/surfaces.css?url';
 export const Route = createFileRoute('/$lang/')({
   component: Home,
   head: ({ params }) => {
-    const head = landingHead(isLocale(params.lang) ? params.lang : 'en');
+    const head = landingHead(toSiteLocale(params.lang));
     return {
       ...head,
       links: [
@@ -24,5 +24,5 @@ export const Route = createFileRoute('/$lang/')({
 
 function Home() {
   const { lang } = Route.useParams();
-  return <LandingPage lang={isLocale(lang) ? lang : 'en'} />;
+  return <LandingPage lang={toSiteLocale(lang)} />;
 }

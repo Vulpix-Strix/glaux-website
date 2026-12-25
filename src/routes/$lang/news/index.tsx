@@ -3,13 +3,13 @@ import { createFileRoute } from '@tanstack/react-router';
 import { EditorialListing } from '@/components/editorial/listing';
 import { parseArticleSearch, validateArticleSearch } from '@/lib/editorial/catalog';
 import { pageHead } from '@/lib/landing/metadata';
+import { toSiteLocale } from '@/lib/locale';
 import { m } from '@/paraglide/messages';
-import { isLocale } from '@/paraglide/runtime';
 
 export const Route = createFileRoute('/$lang/news/')({
   validateSearch: validateArticleSearch,
   head: ({ params }) => {
-    const lang = isLocale(params.lang) ? params.lang : 'en';
+    const lang = toSiteLocale(params.lang);
     const head = pageHead(lang, '/news', {
       title: `${m.editorial_news({}, { locale: lang })} — Glaux`,
       description: m.editorial_news_lead({}, { locale: lang }),
@@ -33,7 +33,7 @@ function Page() {
   const { lang } = Route.useParams();
   return (
     <EditorialListing
-      lang={isLocale(lang) ? lang : 'en'}
+      lang={toSiteLocale(lang)}
       section="news"
       search={parseArticleSearch(Route.useSearch())}
     />

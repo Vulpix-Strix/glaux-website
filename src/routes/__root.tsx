@@ -11,8 +11,8 @@ import * as React from 'react';
 
 import { searchVersion } from '@/lib/docs/catalog';
 import { siteI18nProvider } from '@/lib/fumadocs-i18n';
+import { toSiteLocale } from '@/lib/locale';
 import { initializePostHog } from '@/lib/posthog';
-import { baseLocale, isLocale } from '@/paraglide/runtime';
 
 import appCss from '@/styles/app.css?url';
 
@@ -48,7 +48,7 @@ function RootComponent() {
   // Reading the route param subscribes the root to navigation, so `<html lang>` follows client-side
   // transitions as well as direct loads.
   const params = useParams({ strict: false });
-  const lang = isLocale(params.lang) ? params.lang : baseLocale;
+  const lang = toSiteLocale(params.lang);
   // Search stays within the version of the manual page, so its results never lead to another one.
   const version = useRouterState({ select: (state) => searchVersion(state.location.pathname) });
 
