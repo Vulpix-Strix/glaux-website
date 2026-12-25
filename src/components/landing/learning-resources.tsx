@@ -14,7 +14,7 @@ const gettingStartedSteps = ['create', 'run', 'edit', 'play'] as const;
 export function LearningResources() {
   return (
     <section className="gx-section gx-paper gx-dither" id="learn">
-      <Container className="grid grid-cols-2 gap-16 desktop-down:gap-8 tablet-down:grid-cols-[1fr] tablet-down:gap-10">
+      <Container className="grid grid-cols-2 gap-16 desktop-down:gap-8 tablet-down:grid-cols-1 tablet-down:gap-10">
         <div>
           <SectionHeading
             eyebrow={m.landing_learn_eyebrow()}

@@ -32,7 +32,7 @@ export function DownloadOptions() {
             </article>
           ))}
         </div>
-        <div className="gx-download-details mt-12 grid grid-cols-2 gap-8 tablet-down:gap-6 phone-down:grid-cols-[1fr] phone-down:gap-10">
+        <div className="gx-download-details mt-12 grid grid-cols-2 gap-8 tablet-down:gap-6 phone-down:grid-cols-1 phone-down:gap-10">
           <div>
             <h3>{m.landing_get_source()}</h3>
             <p>{m.landing_get_source_text()}</p>
