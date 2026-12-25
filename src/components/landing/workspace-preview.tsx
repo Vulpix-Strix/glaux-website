@@ -5,11 +5,11 @@ import { m } from '@/paraglide/messages';
 
 import { CodeBlock, Icon, Panel, PixelImage, SectionHeading } from './primitives';
 
-// apps/glaux/src/system/workspace/render.rs renders placeholders for Map/SFX/Music.
+// apps/glaux/src/system/workspace/render.rs renders placeholders for SFX and Music.
 const workspaceTools = [
   { id: 'code', available: true },
   { id: 'sprites', available: true },
-  { id: 'map', available: false },
+  { id: 'map', available: true },
   { id: 'sfx', available: false },
   { id: 'music', available: false },
 ] as const;
