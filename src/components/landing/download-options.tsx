@@ -40,7 +40,7 @@ export function DownloadOptions() {
             <p className="gx-small mt-3">{m.landing_get_trust()}</p>
             <a
               className="gx-text-link"
-              href={repositoryUrl}
+              href={`${repositoryUrl}#build-from-source`}
               onClick={() => track('github_clicked', { source: 'download_source' })}
             >
               {m.landing_get_prerequisites()} <ArrowRight size={16} aria-hidden="true" />
